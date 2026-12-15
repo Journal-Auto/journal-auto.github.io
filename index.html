@@ -2,7 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Journal auto">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
 <title>Journal auto</title>
 <meta name="claude:search" content="Journal automobile quotidien en français : chaque jour quelques actualités courtes sur les nouveautés, l'électrique et le marché, avec la source de chaque information. On choisit une édition dans la liste, on cherche un mot, et on suit des sujets d'un jour à l'autre, on filtre par marque, on garde des favoris, avec un agenda des présentations, des fiches d'hypercars et un résumé de la semaine. Style sombre en fibre de carbone, titres chromés et accents rouges, comme un tableau de bord de supercar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,11 +17,11 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0c0e;--card:rgba(22,24,28,.86);--ink:#eeece8;--mute:#9a9fa7;--line:rgba(255,255,255,.09);--red:#ff3b30;--metal:linear-gradient(180deg,#ffffff 0%,#c9ccd2 45%,#8c9099 55%,#e6e8ec 100%)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 "Saira",system-ui,sans-serif;overflow-x:clip;background-color:#0b0c0e;
-background-image:linear-gradient(27deg,#151618 5px,transparent 5px),linear-gradient(207deg,#151618 5px,transparent 5px),linear-gradient(27deg,#1d1f22 5px,transparent 5px),linear-gradient(207deg,#1d1f22 5px,transparent 5px),linear-gradient(90deg,#1a1b1e 10px,transparent 10px),linear-gradient(#1c1d20 25%,#18191c 25%,#18191c 50%,transparent 50%,transparent 75%,#222326 75%,#222326);
-background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0;background-attachment:fixed}
+body{margin:0;color:var(--ink);font:16px/1.55 "Saira",system-ui,sans-serif;overflow-x:clip;background:#0b0c0e;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#0b0c0e;background-image:linear-gradient(27deg,#151618 5px,transparent 5px),linear-gradient(207deg,#151618 5px,transparent 5px),linear-gradient(27deg,#1d1f22 5px,transparent 5px),linear-gradient(207deg,#1d1f22 5px,transparent 5px),linear-gradient(90deg,#1a1b1e 10px,transparent 10px),linear-gradient(#1c1d20 25%,#18191c 25%,#18191c 50%,transparent 50%,transparent 75%,#222326 75%,#222326);
+background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
 a{color:#ff6b61}
-header{position:relative;padding:40px 16px 26px;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.25));border-bottom:1px solid var(--line);overflow:hidden}
+header{position:relative;padding:calc(40px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 26px max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.25));border-bottom:1px solid var(--line);overflow:hidden}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--red) 20%,#ff8a3d 50%,var(--red) 80%,transparent)}
 .w{max-width:1240px;margin:0 auto}
 h1{font:italic 800 clamp(40px,7vw,64px)/1 "Saira",sans-serif;margin:0;letter-spacing:-.01em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
@@ -23,7 +30,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 nav button{font:600 15px "Saira",sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#e8e6e2;cursor:pointer;transform:skewX(-10deg);transition:background .15s}
 nav button:hover{background:rgba(255,255,255,.1)}
 nav button[aria-pressed=true]{background:linear-gradient(180deg,#ff4a3d,#c3160d);border-color:#ff4a3d;color:#fff;box-shadow:0 0 18px rgba(255,59,48,.35)}
-main{padding:24px 16px 40px}
+main{padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
 .grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 aside input{width:100%;font:16px "Saira",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.5);color:var(--ink)}
@@ -54,8 +61,28 @@ h2{font:italic 800 clamp(28px,4vw,40px)/1.08 "Saira",sans-serif;margin:4px 0 16p
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .fc{border:1px solid var(--line);border-radius:8px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.3))}.fc h3{margin:0 0 8px;font-size:19px;color:#fff}.fc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:15px}.fc dt{color:var(--mute)}.fc dd{margin:0}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.ggrid figure{margin:0}.ggrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#000}.ggrid figcaption{font-size:15px;padding-top:6px}
-footer{color:var(--mute);font-size:14px;padding:0 16px 40px}
+footer{color:var(--mute);font-size:14px;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 footer p{max-width:75ch}
+/* iPad */
+@media(min-width:761px) and (max-width:1100px){.grid{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px}article{padding:20px 22px}}
+@media(min-width:761px){aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}}
+/* iPhone */
+@media(max-width:760px){
+ header{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:18px}
+ header p{font-size:15px}
+ nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:16px -16px 0;padding:4px 16px 8px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:none;scroll-snap-align:start}
+ main{padding-top:16px}
+ .grid{gap:14px}
+ aside ul{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
+ aside ul::-webkit-scrollbar{display:none}
+ aside li{flex:none;width:72%;max-width:280px;scroll-snap-align:start}
+ aside li button{height:100%;background:rgba(0,0,0,.45);border:1px solid var(--line)}
+ article{padding:18px 16px;border-radius:8px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,22,26,.94)}
+ .it h3{font-size:19px}
+ .star{margin:-8px -8px 0 0}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -139,7 +166,7 @@ function extra(j){
   $('fi').innerHTML=fi.map(f=>`<div class="fc"><span class="st">${e(f.marque)}</span><h3>${e(f.modele)}</h3><dl>${F.filter(([k])=>f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(f[k])}</dd>`).join('')}</dl><p class="src">${lien(f)}</p></div>`).join('');
 }
 $('q').addEventListener('input',list);
-$('list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-d]');if(b){show(b.dataset.d);if(innerWidth<760)$('ed').scrollIntoView({behavior:'smooth'})}});
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-d]');if(b){show(b.dataset.d);b.scrollIntoView({block:'nearest',inline:'nearest'});if(innerWidth<760)$('ed').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   D={editions:Array.isArray(j.editions)?j.editions:[],suivi:Array.isArray(j.suivi)?j.suivi:[]};
   $('maj').textContent=j.maj?`Dernière mise à jour : ${j.maj}.`:'';
