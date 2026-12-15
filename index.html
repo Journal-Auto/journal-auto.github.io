@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal auto</title>
+<meta name="claude:search" content="Journal automobile quotidien en français : chaque jour quelques actualités courtes sur les nouveautés, l'électrique et le marché, avec la source de chaque information. On choisit une édition dans la liste, on cherche un mot, et on suit des sujets d'un jour à l'autre, avec un agenda des présentations, des fiches d'hypercars et un résumé de la semaine. Mise en page de quotidien, bandeau sombre et accent rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#121315);--card:light-dark(#fff,#1b1d20);--ink:light-dark(#16181c,#eceae6);--mute:light-dark(#5d6168,#a3a7ad);--line:light-dark(#e2e0da,#2c2f34);--red:light-dark(#c8201a,#ff5a4e);--band:#16181c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+header{background:var(--band);color:#f3f1ec;padding:28px 16px 22px;border-bottom:6px solid #c8201a}
+.w{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:8px 0 0;color:#c9c6bf;max-width:62ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #4a4d53;background:transparent;color:#f3f1ec;cursor:pointer}
+nav button[aria-pressed=true]{background:#c8201a;border-color:#c8201a}
+main{padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside input{width:100%;font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+aside ul{list-style:none;margin:12px 0 0;padding:0}
+aside li button{width:100%;text-align:start;font:15px/1.35 Archivo,sans-serif;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+aside li button small{display:block;color:var(--mute);font-size:13px}
+aside li button[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px clamp(16px,3vw,32px)}
+.date{color:var(--red);font-weight:600;font-size:14px}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:4px 0 14px;font-weight:800}
+.ess{margin:0 0 18px;padding:14px 16px 14px 34px;background:var(--bg);border-radius:8px}
+.it{border-top:1px solid var(--line);padding:16px 0}
+.it h3{margin:0 0 6px;font-size:20px;line-height:1.25}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.it p{margin:4px 0;max-width:70ch}.it b{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+.suite{border-top:3px solid var(--ink);margin-top:10px;padding-top:12px}
+.suj{border-top:1px solid var(--line);padding:14px 0}
+.suj h3{margin:0;font-size:19px}.suj ol{margin:6px 0 0;padding-left:20px}
+.st{font-size:13px;font-weight:600;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:14px}.fc h3{margin:0 0 6px;font-size:18px}.fc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:15px}.fc dt{color:var(--mute)}.fc dd{margin:0}
+footer{color:var(--mute);font-size:14px;padding:0 16px 40px}
+footer p{max-width:75ch}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Journal auto</h1>
+<p>L'actualité automobile du jour en quelques minutes : nouveautés, électrique, marché. Chaque info renvoie à sa source.</p>
+<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button></nav>
+</div></header>
+<main class="w">
+<div id="v-ed" class="grid">
+<aside><input id="q" type="search" placeholder="Chercher (Bugatti, malus…)" aria-label="Chercher dans les éditions"><ul id="list"></ul></aside>
+<article id="ed"><p>Chargement…</p></article>
+</div>
+<div id="v-su" hidden><article><h2>Sujets suivis</h2><div id="su"></div></article></div>
+<div id="v-se" hidden><article><h2>Résumé de la semaine</h2><div id="se"></div></article></div>
+<div id="v-ag" hidden><article><h2>Agenda</h2><p class="st">Présentations, salons et dates à venir.</p><div id="ag"></div></article></div>
+<div id="v-fi" hidden><article><h2>Fiches hypercars</h2><div id="fi" class="fgrid"></div></article></div>
+</main>
+<footer class="w"><p>Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. <span id="maj"></span></p></footer>
+<script>
+{
+const R={nouveautes:'Nouveautés',electrique:'Électrique et technologies',marche:'Industrie et marché'};
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const u=s=>typeof s==='string'&&s.startsWith('https://')?e(s):'';
+const fd=d=>{const[y,m,j]=String(d).split('-').map(Number);if(!y)return e(d);return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+let D={editions:[],suivi:[]},cur=null;
+const $=id=>document.getElementById(id);
+function list(){
+  const q=$('q').value.trim().toLowerCase();
+  const eds=D.editions.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
+  $('list').innerHTML=eds.map(x=>`<li><button data-d="${e(x.date)}" aria-current="${x.date===cur}">${e(x.titre||'Édition')}<small>${fd(x.date)}</small></button></li>`).join('')||'<li class="st">Aucun résultat</li>';
+}
+function show(d){
+  const x=D.editions.find(y=>y.date===d);if(!x)return;cur=d;
+  const it=(x.items||[]).map(i=>`<div class="it"><span class="tag">${e(R[i.rubrique]||i.rubrique||'')}</span><h3>${e(i.titre)}</h3>
+<p>${e(i.quoi)}</p>${i.chiffres?`<p><b>Chiffres clés :</b> ${e(i.chiffres)}</p>`:''}${i.pourquoi?`<p><b>Pourquoi ça compte :</b> ${e(i.pourquoi)}</p>`:''}
+<p class="src">Source : ${u(i.url)?`<a href="${u(i.url)}" rel="noopener" target="_blank">${e(i.source||'lien')}</a>`:e(i.source)}</p></div>`).join('');
+  const su=(x.suite||[]).length?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:'';
+  $('ed').innerHTML=`<div class="date">${fd(x.date)}</div><h2>${e(x.titre)}</h2>${(x.essentiel||[]).length?`<ul class="ess">${x.essentiel.map(p=>`<li>${e(p)}</li>`).join('')}</ul>`:''}${it}${su}`;
+  list();
+}
+function suivi(){
+  $('su').innerHTML=D.suivi.map(s=>`<div class="suj"><span class="st">${e(R[s.rubrique]||'')} · ${s.statut==='clos'?'terminé':'en cours'} · mis à jour le ${e(s.maj)}</span><h3>${e(s.sujet)}</h3><ol>${(s.entrees||[]).map(n=>`<li><b>${e(n.date)}</b> : ${e(n.texte)}</li>`).join('')}</ol></div>`).join('')||'<p>Aucun sujet suivi.</p>';
+}
+const V=['ed','su','se','ag','fi'];
+function view(v){for(const k of V){$('v-'+k).hidden=k!==v;$('b-'+k).setAttribute('aria-pressed',k===v)}}
+for(const k of V)$('b-'+k).addEventListener('click',()=>view(k));
+const lien=(x)=>u(x.url)?`<a href="${u(x.url)}" rel="noopener" target="_blank">${e(x.source||'source')}</a>`:e(x.source);
+function extra(j){
+  const se=Array.isArray(j.semaines)?j.semaines:[],ag=Array.isArray(j.agenda)?j.agenda:[],fi=Array.isArray(j.fiches)?j.fiches:[];
+  const auj=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+  const agf=ag.filter(a=>(a.fin||a.date||'')>=auj);
+  $('b-se').hidden=!se.length;$('b-ag').hidden=!agf.length;$('b-fi').hidden=!fi.length;
+  $('se').innerHTML=se.map(w=>`<div class="suj"><span class="st">Du ${fd(w.du)} au ${fd(w.au)}</span><h3>${e(w.titre)}</h3><ol>${(w.top||[]).map(t=>`<li><b>${e(t.titre)}</b> : ${e(t.texte)} <span class="src">(${lien(t)})</span></li>`).join('')}</ol>${w.note?`<p>${e(w.note)}</p>`:''}</div>`).join('');
+  $('ag').innerHTML=agf.map(a=>`<div class="suj"><span class="st">${fd(a.date)}${a.fin&&a.fin!==a.date?' → '+fd(a.fin):''}${a.lieu?' · '+e(a.lieu):''}</span><h3>${e(a.titre)}</h3>${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${lien(a)}</p></div>`).join('');
+  const F=[['puissance','Puissance'],['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
+  $('fi').innerHTML=fi.map(f=>`<div class="fc"><span class="st">${e(f.marque)}</span><h3>${e(f.modele)}</h3><dl>${F.filter(([k])=>f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(f[k])}</dd>`).join('')}</dl><p class="src">${lien(f)}</p></div>`).join('');
+}
+$('q').addEventListener('input',list);
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-d]');if(b){show(b.dataset.d);if(innerWidth<760)$('ed').scrollIntoView({behavior:'smooth'})}});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  D={editions:Array.isArray(j.editions)?j.editions:[],suivi:Array.isArray(j.suivi)?j.suivi:[]};
+  $('maj').textContent=j.maj?`Dernière mise à jour : ${j.maj}.`:'';
+  suivi();extra(j);
+  if(D.editions[0])show(D.editions[0].date);else{$('ed').innerHTML='<p>Aucune édition pour le moment.</p>';list()}
+}).catch(()=>{$('ed').innerHTML='<p>Impossible de charger les éditions. Réessaie dans un instant.</p>'});
+}
+</script>
+</body>
+</html>
