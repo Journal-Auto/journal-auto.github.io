@@ -1,5 +1,5 @@
 """Construit data.json (version publique du Journal auto) a partir des exports db_list.
-Usage : python3 -I build_data.py <editions.txt> <suivi.txt> <sortie data.json> [agenda.txt fiches.txt semaines.txt]
+Usage : python3 -I build_data.py <editions.txt> <suivi.txt> <sortie data.json> [agenda.txt fiches.txt semaines.txt galerie.txt]
 Les trois derniers fichiers sont facultatifs (mettre - pour en sauter un).
 On ne garde que le texte (pas de photos, pas de spots, aucun identifiant)."""
 import json, sys, datetime
@@ -63,7 +63,19 @@ for _id, d in opt(6):
 semaines.sort(key=lambda x: x["id"] or "", reverse=True)
 
 from zoneinfo import ZoneInfo
+import os, re
+site = os.path.dirname(os.path.abspath(sys.argv[3]))
+galerie = []
+for _id, d in opt(7):
+    gid = d.get("id") or _id
+    if not (isinstance(gid, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", gid)):
+        continue
+    if not os.path.exists(os.path.join(site, "photos", gid + ".jpg")):
+        continue
+    galerie.append({"id": gid, "photo": "photos/" + gid + ".jpg", "voiture": s(d.get("voiture")), "lieu": s(d.get("lieu")), "date": s(d.get("date"), 10)})
+galerie.sort(key=lambda x: x["date"] or "", reverse=True)
+
 now = datetime.datetime.now(ZoneInfo("Europe/Paris"))
-json.dump({"maj": now.strftime("%d/%m/%Y à %Hh%M"), "editions": eds, "suivi": suivi, "agenda": agenda, "fiches": fiches, "semaines": semaines},
+json.dump({"maj": now.strftime("%d/%m/%Y à %Hh%M"), "editions": eds, "suivi": suivi, "agenda": agenda, "fiches": fiches, "semaines": semaines, "galerie": galerie},
           open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
 print("OK", len(eds), "éditions,", len(suivi), "sujets,", len(agenda), "agenda,", len(fiches), "fiches,", len(semaines), "semaines")

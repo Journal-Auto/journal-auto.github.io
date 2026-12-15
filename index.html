@@ -49,6 +49,7 @@ h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:4px 0 14px;font-weight:
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .star{float:right;font-size:22px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--mute);cursor:pointer}.star[aria-pressed=true]{color:#e0a100}
 .new{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:middle}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.ggrid figure{margin:0}.ggrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--bg)}.ggrid figcaption{font-size:15px;padding-top:6px}
 footer{color:var(--mute);font-size:14px;padding:0 16px 40px}
 footer p{max-width:75ch}
 </style>
@@ -57,7 +58,7 @@ footer p{max-width:75ch}
 <header><div class="w">
 <h1>Journal auto</h1>
 <p>L'actualité automobile du jour en quelques minutes : nouveautés, électrique, marché. Chaque info renvoie à sa source.</p>
-<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-ma" aria-pressed="false">Mes marques</button><button id="b-fa" aria-pressed="false">Favoris</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button></nav>
+<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-ma" aria-pressed="false">Mes marques</button><button id="b-fa" aria-pressed="false">Favoris</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button><button id="b-ga" aria-pressed="false" hidden>Galerie</button></nav>
 </div></header>
 <main class="w">
 <div id="v-ed" class="grid">
@@ -69,6 +70,7 @@ footer p{max-width:75ch}
 <div id="v-su" hidden><article><h2>Sujets suivis</h2><div id="su"></div></article></div>
 <div id="v-se" hidden><article><h2>Résumé de la semaine</h2><div id="se"></div></article></div>
 <div id="v-ag" hidden><article><h2>Agenda</h2><p class="st">Présentations, salons et dates à venir.</p><div id="ag"></div></article></div>
+<div id="v-ga" hidden><article><h2>Ma galerie</h2><p class="st">Mes propres photos.</p><div id="ga" class="ggrid"></div></article></div>
 <div id="v-fi" hidden><article><h2>Fiches hypercars</h2><div id="fi" class="fgrid"></div></article></div>
 </main>
 <footer class="w"><p>Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. <span id="maj"></span></p></footer>
@@ -115,7 +117,7 @@ document.addEventListener('click',ev=>{
 function suivi(){
   $('su').innerHTML=D.suivi.map(s=>`<div class="suj"><span class="st">${e(R[s.rubrique]||'')} · ${s.statut==='clos'?'terminé':'en cours'} · mis à jour le ${e(s.maj)}</span><h3>${e(s.sujet)}</h3><ol>${(s.entrees||[]).map(n=>`<li><b>${e(n.date)}</b> : ${e(n.texte)}</li>`).join('')}</ol></div>`).join('')||'<p>Aucun sujet suivi.</p>';
 }
-const V=['ed','ma','fa','su','se','ag','fi'];
+const V=['ed','ma','fa','su','se','ag','fi','ga'];
 function view(v){for(const k of V){$('v-'+k).hidden=k!==v;$('b-'+k).setAttribute('aria-pressed',k===v)}if(v==='ma')marques();if(v==='fa')favoris()}
 for(const k of V)$('b-'+k).addEventListener('click',()=>view(k));
 const lien=(x)=>u(x.url)?`<a href="${u(x.url)}" rel="noopener" target="_blank">${e(x.source||'source')}</a>`:e(x.source);
@@ -126,6 +128,8 @@ function extra(j){
   $('b-se').hidden=!se.length;$('b-ag').hidden=!agf.length;$('b-fi').hidden=!fi.length;
   $('se').innerHTML=se.map(w=>`<div class="suj"><span class="st">Du ${fd(w.du)} au ${fd(w.au)}</span><h3>${e(w.titre)}</h3><ol>${(w.top||[]).map(t=>`<li><b>${e(t.titre)}</b> : ${e(t.texte)} <span class="src">(${lien(t)})</span></li>`).join('')}</ol>${w.note?`<p>${e(w.note)}</p>`:''}</div>`).join('');
   $('ag').innerHTML=agf.map(a=>`<div class="suj"><span class="st">${fd(a.date)}${a.fin&&a.fin!==a.date?' → '+fd(a.fin):''}${a.lieu?' · '+e(a.lieu):''}</span><h3>${e(a.titre)}</h3>${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${lien(a)}</p></div>`).join('');
+  const ga=Array.isArray(j.galerie)?j.galerie:[];$('b-ga').hidden=!ga.length;
+  $('ga').innerHTML=ga.filter(g=>/^photos\/[A-Za-z0-9_-]+\.jpg$/.test(g.photo||'')).map(g=>`<figure><img src="${e(g.photo)}" alt="${e(g.voiture)}" loading="lazy"><figcaption><b>${e(g.voiture)}</b>${g.lieu?' · '+e(g.lieu):''}<br><span class="st">${g.date?fd(g.date):''}</span></figcaption></figure>`).join('');
   const F=[['puissance','Puissance'],['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
   $('fi').innerHTML=fi.map(f=>`<div class="fc"><span class="st">${e(f.marque)}</span><h3>${e(f.modele)}</h3><dl>${F.filter(([k])=>f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(f[k])}</dd>`).join('')}</dl><p class="src">${lien(f)}</p></div>`).join('');
 }
