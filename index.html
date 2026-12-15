@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journal auto</title>
-<meta name="claude:search" content="Journal automobile quotidien en français : chaque jour quelques actualités courtes sur les nouveautés, l'électrique et le marché, avec la source de chaque information. On choisit une édition dans la liste, on cherche un mot, et on suit des sujets d'un jour à l'autre, avec un agenda des présentations, des fiches d'hypercars et un résumé de la semaine. Mise en page de quotidien, bandeau sombre et accent rouge.">
+<meta name="claude:search" content="Journal automobile quotidien en français : chaque jour quelques actualités courtes sur les nouveautés, l'électrique et le marché, avec la source de chaque information. On choisit une édition dans la liste, on cherche un mot, et on suit des sujets d'un jour à l'autre, on filtre par marque, on garde des favoris, avec un agenda des présentations, des fiches d'hypercars et un résumé de la semaine. Mise en page de quotidien, bandeau sombre et accent rouge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,11 @@ h2{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:4px 0 14px;font-weight:
 .st{font-size:13px;font-weight:600;color:var(--mute)}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
 .fc{border:1px solid var(--line);border-radius:10px;padding:14px}.fc h3{margin:0 0 6px;font-size:18px}.fc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:15px}.fc dt{color:var(--mute)}.fc dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.star{float:right;font-size:22px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--mute);cursor:pointer}.star[aria-pressed=true]{color:#e0a100}
+.new{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:middle}
 footer{color:var(--mute);font-size:14px;padding:0 16px 40px}
 footer p{max-width:75ch}
 </style>
@@ -52,13 +57,15 @@ footer p{max-width:75ch}
 <header><div class="w">
 <h1>Journal auto</h1>
 <p>L'actualité automobile du jour en quelques minutes : nouveautés, électrique, marché. Chaque info renvoie à sa source.</p>
-<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button></nav>
+<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-ma" aria-pressed="false">Mes marques</button><button id="b-fa" aria-pressed="false">Favoris</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button></nav>
 </div></header>
 <main class="w">
 <div id="v-ed" class="grid">
 <aside><input id="q" type="search" placeholder="Chercher (Bugatti, malus…)" aria-label="Chercher dans les éditions"><ul id="list"></ul></aside>
 <article id="ed"><p>Chargement…</p></article>
 </div>
+<div id="v-ma" hidden><article><h2>Mes marques</h2><div id="chips" class="chips"></div><div id="ma"></div></article></div>
+<div id="v-fa" hidden><article><h2>Favoris</h2><p class="st">Touche l'étoile d'une actualité pour la garder ici. Tes favoris restent dans ce navigateur.</p><div id="fa"></div></article></div>
 <div id="v-su" hidden><article><h2>Sujets suivis</h2><div id="su"></div></article></div>
 <div id="v-se" hidden><article><h2>Résumé de la semaine</h2><div id="se"></div></article></div>
 <div id="v-ag" hidden><article><h2>Agenda</h2><p class="st">Présentations, salons et dates à venir.</p><div id="ag"></div></article></div>
@@ -72,26 +79,44 @@ const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const u=s=>typeof s==='string'&&s.startsWith('https://')?e(s):'';
 const fd=d=>{const[y,m,j]=String(d).split('-').map(Number);if(!y)return e(d);return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 let D={editions:[],suivi:[]},cur=null;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let lus=new Set(LS.get('ja-lus',[])),favs=new Set(LS.get('ja-favs',[]));
+const MARQUES=['Lamborghini','Koenigsegg','Mansory','Bugatti','Pagani','Rimac','McLaren','Ferrari','Aston Martin','Brabus','Novitec','Techart','Hennessey'];
+let marque=null;
 const $=id=>document.getElementById(id);
 function list(){
   const q=$('q').value.trim().toLowerCase();
   const eds=D.editions.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
-  $('list').innerHTML=eds.map(x=>`<li><button data-d="${e(x.date)}" aria-current="${x.date===cur}">${e(x.titre||'Édition')}<small>${fd(x.date)}</small></button></li>`).join('')||'<li class="st">Aucun résultat</li>';
+  $('list').innerHTML=eds.map(x=>`<li><button data-d="${e(x.date)}" aria-current="${x.date===cur}">${lus.has(x.date)?'':'<span class="new" title="Pas encore lue"></span>'}${e(x.titre||'Édition')}<small>${fd(x.date)}</small></button></li>`).join('')||'<li class="st">Aucun résultat</li>';
 }
 function show(d){
-  const x=D.editions.find(y=>y.date===d);if(!x)return;cur=d;
-  const it=(x.items||[]).map(i=>`<div class="it"><span class="tag">${e(R[i.rubrique]||i.rubrique||'')}</span><h3>${e(i.titre)}</h3>
+  const x=D.editions.find(y=>y.date===d);if(!x)return;cur=d;if(!lus.has(d)){lus.add(d);LS.set('ja-lus',[...lus])}
+  const it=(x.items||[]).map((i,n)=>`<div class="it">${star(x.date,n)}<span class="tag">${e(R[i.rubrique]||i.rubrique||'')}</span><h3>${e(i.titre)}</h3>
 <p>${e(i.quoi)}</p>${i.chiffres?`<p><b>Chiffres clés :</b> ${e(i.chiffres)}</p>`:''}${i.pourquoi?`<p><b>Pourquoi ça compte :</b> ${e(i.pourquoi)}</p>`:''}
 <p class="src">Source : ${u(i.url)?`<a href="${u(i.url)}" rel="noopener" target="_blank">${e(i.source||'lien')}</a>`:e(i.source)}</p></div>`).join('');
   const su=(x.suite||[]).length?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:'';
   $('ed').innerHTML=`<div class="date">${fd(x.date)}</div><h2>${e(x.titre)}</h2>${(x.essentiel||[]).length?`<ul class="ess">${x.essentiel.map(p=>`<li>${e(p)}</li>`).join('')}</ul>`:''}${it}${su}`;
   list();
 }
+function star(d,n){const k=d+'#'+n;return `<button class="star" data-f="${e(k)}" aria-pressed="${favs.has(k)}" aria-label="Favori">${favs.has(k)?'★':'☆'}</button>`}
+function carte(x,i,n){return `<div class="it">${star(x.date,n)}<span class="tag">${fd(x.date)}</span><h3>${e(i.titre)}</h3><p>${e(i.quoi)}</p><p class="src">Source : ${u(i.url)?`<a href="${u(i.url)}" rel="noopener" target="_blank">${e(i.source||'lien')}</a>`:e(i.source)}</p></div>`}
+function tous(){return D.editions.flatMap(x=>(x.items||[]).map((i,n)=>({x,i,n})))}
+function marques(){
+  $('chips').innerHTML=MARQUES.map(m=>`<button data-m="${e(m)}" aria-pressed="${m===marque}">${e(m)}</button>`).join('');
+  const L=tous().filter(({i})=>{const t=[i.titre,i.quoi,i.chiffres,i.pourquoi].join(' ').toLowerCase();return marque?t.includes(marque.toLowerCase()):MARQUES.some(m=>t.includes(m.toLowerCase()))});
+  $('ma').innerHTML=L.map(({x,i,n})=>carte(x,i,n)).join('')||'<p>Rien sur cette marque pour le moment.</p>';
+}
+function favoris(){const L=tous().filter(({x,n})=>favs.has(x.date+'#'+n));$('fa').innerHTML=L.map(({x,i,n})=>carte(x,i,n)).join('')||'<p>Aucun favori pour le moment.</p>'}
+document.addEventListener('click',ev=>{
+  const f=ev.target.closest('button[data-f]');
+  if(f){const k=f.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);document.querySelectorAll('button[data-f]').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'★':'☆'}});if(!$('v-fa').hidden)favoris();return}
+  const m=ev.target.closest('button[data-m]');if(m){marque=marque===m.dataset.m?null:m.dataset.m;marques()}
+});
 function suivi(){
   $('su').innerHTML=D.suivi.map(s=>`<div class="suj"><span class="st">${e(R[s.rubrique]||'')} · ${s.statut==='clos'?'terminé':'en cours'} · mis à jour le ${e(s.maj)}</span><h3>${e(s.sujet)}</h3><ol>${(s.entrees||[]).map(n=>`<li><b>${e(n.date)}</b> : ${e(n.texte)}</li>`).join('')}</ol></div>`).join('')||'<p>Aucun sujet suivi.</p>';
 }
-const V=['ed','su','se','ag','fi'];
-function view(v){for(const k of V){$('v-'+k).hidden=k!==v;$('b-'+k).setAttribute('aria-pressed',k===v)}}
+const V=['ed','ma','fa','su','se','ag','fi'];
+function view(v){for(const k of V){$('v-'+k).hidden=k!==v;$('b-'+k).setAttribute('aria-pressed',k===v)}if(v==='ma')marques();if(v==='fa')favoris()}
 for(const k of V)$('b-'+k).addEventListener('click',()=>view(k));
 const lien=(x)=>u(x.url)?`<a href="${u(x.url)}" rel="noopener" target="_blank">${e(x.source||'source')}</a>`:e(x.source);
 function extra(j){
