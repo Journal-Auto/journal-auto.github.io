@@ -172,6 +172,15 @@ header{align-items:center}
 .reve-f{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.reve-f .search{flex:1 1 240px;margin:0}
 .reve-f button{min-height:48px;padding:0 22px;border:0;background:var(--accent);color:var(--accent-fg);font:700 1rem var(--f-body);cursor:pointer}
 .chip.neuf{background:var(--accent);color:var(--accent-fg)}
+.nt-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);background:var(--bg)}
+.nt-row b{display:block;font:italic 800 1.1rem var(--f-display);text-transform:uppercase}.nt-row small{color:var(--muted);font-size:.9rem}
+.sw{position:relative;flex:none;width:72px;height:40px;border:0;border-radius:6px;cursor:pointer;transform:skewX(-10deg);
+ background:repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px);box-shadow:inset 0 2px 5px rgba(0,0,0,.5);transition:background .25s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:4px;background:linear-gradient(#fff,#d9dce1);box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.3,1.4,.5,1);
+ display:grid;place-items:center;font:900 18px/32px var(--f-body);color:var(--accent);text-align:center}
+.sw[aria-checked=true]{background:linear-gradient(90deg,#9e0000,var(--accent))}
+.sw[aria-checked=true]::after{content:'✓';transform:translateX(32px)}
+.sw:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -270,7 +279,7 @@ header{align-items:center}
 <div class="ov" id="ov-notif" hidden><div class="box">
  <h2>Notification du matin</h2>
  <p id="nt-msg">Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.</p>
- <button class="go" type="button" id="nt-go">Activer les notifications</button>
+ <div class="nt-row" id="nt-row"><div><b>Notification du matin</b><small id="nt-etat">Désactivée</small></div><button class="sw" type="button" id="nt-sw" role="switch" aria-checked="false" aria-label="Notification du matin"></button></div>
  <textarea id="nt-code" class="search" rows="4" readonly hidden style="font:12px monospace;min-height:90px"></textarea>
  <button class="go" type="button" id="nt-copy" hidden>Copier le code</button>
  <p><button class="lien" type="button" id="nt-x">Fermer</button></p>
@@ -501,24 +510,30 @@ async function ntSend(s){const C=crypto.subtle;
  const ct=await C.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(s)));
  const r=await fetch(ABO,{method:'POST',body:JSON.stringify({v:1,epk:b64u(await C.exportKey('raw',ep.publicKey)),iv:b64u(iv),ct:b64u(ct)})});
  if(!r.ok)throw new Error('envoi '+r.status);LS.set('ja-notif-envoi',new Date().toISOString().slice(0,10))}
-async function ntOk(s){try{await ntSend(s);$('nt-go').hidden=true;$('nt-code').hidden=true;$('nt-copy').hidden=true;ntMsg("C'est activé ✓ Tu recevras une notification chaque matin quand le journal est en ligne. Tu n'as rien d'autre à faire.")}catch{ntCode(s);ntMsg("Presque fini : l'envoi automatique n'a pas marché. Touche « Copier le code » et envoie-le moi.")}}
 function ntMsg(t){$('nt-msg').textContent=t}
-function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;$('nt-go').hidden=true;
- ntMsg("Dernière étape : touche « Copier le code » et envoie-le moi dans la conversation. Je le branche sur l'envoi du matin, et c'est fini.")}
-$('b-notif').addEventListener('click',async()=>{$('ov-notif').hidden=false;$('nt-go').hidden=false;$('nt-code').hidden=true;$('nt-copy').hidden=true;
+function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;ntMsg("L'inscription automatique n'a pas marché. Touche « Copier le code » et envoie-le moi.")}
+function ntEtat(on){$('nt-sw').setAttribute('aria-checked',on);$('nt-etat').textContent=on?'Activée':'Désactivée';$('b-notif').textContent=on?'🔔 Notif':'🔕 Notif';LS.set('ja-notif',on)}
+$('b-notif').addEventListener('click',async()=>{$('ov-notif').hidden=false;$('nt-code').hidden=true;$('nt-copy').hidden=true;$('nt-row').hidden=false;
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){$('nt-go').hidden=true;
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){$('nt-row').hidden=true;
   ntMsg(ios&&!app?"Sur iPhone, il faut d'abord installer le site : touche le bouton Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ». Ouvre ensuite le Journal auto depuis sa nouvelle icône et touche à nouveau 🔔 Notif.":"Ce navigateur ne sait pas recevoir les notifications du site.");return}
- try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();if(s&&Notification.permission==='granted'){$('nt-go').hidden=true;ntMsg("C'est activé ✓ Tu recevras une notification chaque matin sur cet appareil.")}else ntMsg("Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.")}catch{}
+ try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();const on=!!s&&Notification.permission==='granted';ntEtat(on);
+  ntMsg(on?"Tu reçois une notification chaque matin quand le journal est en ligne. Touche l'interrupteur pour l'arrêter.":"Touche l'interrupteur pour recevoir une notification chaque matin quand le journal est en ligne.")}catch{}
 });
-$('nt-go').addEventListener('click',async()=>{
- try{const p=await Notification.requestPermission();if(p!=='granted'){ntMsg("Les notifications sont refusées. Tu peux les autoriser dans Réglages > Notifications > Journal auto.");return}
-  const r=await navigator.serviceWorker.ready;const k=Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-  ntMsg('Un instant…');const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});await ntOk(s)}
- catch(err){ntMsg("Ça n'a pas marché ("+err.message+"). Réessaie dans un instant.")}});
+$('nt-sw').addEventListener('click',async()=>{const sw=$('nt-sw');if(sw.disabled)return;sw.disabled=true;
+ try{const r=await navigator.serviceWorker.ready;
+  if(sw.getAttribute('aria-checked')==='true'){
+   const s=await r.pushManager.getSubscription();if(s){ntSend({retirer:s.endpoint}).catch(()=>{});await s.unsubscribe()}
+   ntEtat(false);ntMsg("Notifications coupées sur cet appareil. Tu peux les remettre quand tu veux.")}
+  else{const p=await Notification.requestPermission();if(p!=='granted'){ntMsg("Les notifications sont refusées. Tu peux les autoriser dans Réglages > Notifications > Journal auto.");return}
+   ntMsg('Un instant…');const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+   ntEtat(true);try{await ntSend(s);ntMsg("C'est activé ✓ Tu recevras une notification chaque matin quand le journal est en ligne.")}catch{ntCode(s)}}}
+ catch(err){ntMsg("Ça n'a pas marché ("+err.message+"). Réessaie dans un instant.")}
+ finally{sw.disabled=false}});
 $('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nt-code').value);$('nt-copy').textContent='Copié ✓'}catch{$('nt-code').select()}});
 $('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
+if(LS.get('ja-notif',null)===false)$('b-notif').textContent='🔕 Notif';
 if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&LS.get('ja-notif-envoi','')!==new Date().toISOString().slice(0,10))ntSend(s).catch(()=>{})}).catch(()=>{});
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

@@ -12,11 +12,18 @@ data = json.dumps({"title": sys.argv[2], "body": sys.argv[3],
                    "url": sys.argv[4] if len(sys.argv) > 4 else "https://martin02014.github.io/journal-auto/"})
 key = os.environ["VAPID_PRIVATE"]
 ok = 0
+garder = []
 for s in subs:
     try:
         r = webpush(s, data, vapid_private_key=key, ttl=43200,
                     vapid_claims={"sub": "mailto:Martin02014@users.noreply.github.com"})
-        print("OK", r.status_code, s["endpoint"][:40]); ok += 1
+        print("OK", r.status_code, s["endpoint"][:40]); ok += 1; garder.append(s)
     except WebPushException as e:
-        print("ECHEC", e.response.status_code if e.response is not None else "", s.get("endpoint", "")[:40], str(e)[:200])
+        code = e.response.status_code if e.response is not None else None
+        if code in (404, 410):  # notifs coupées sur l'appareil : on le retire, ce n'est pas une erreur
+            print("RETIRÉ (notifs coupées sur cet appareil)", s["endpoint"][:40]); ok += 1
+        else:
+            print("ECHEC", code, s.get("endpoint", "")[:40], str(e)[:200]); garder.append(s)
+if len(garder) != len(subs):
+    json.dump(garder, open(sys.argv[1], "w"))
 sys.exit(0 if ok == len(subs) else 1)

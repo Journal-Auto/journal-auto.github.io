@@ -16,13 +16,17 @@ connus = {s["endpoint"] for s in subs}
 u = lambda t: base64.urlsafe_b64decode(t + "=" * (-len(t) % 4))
 OK = ("https://web.push.apple.com/", "https://fcm.googleapis.com/", "https://updates.push.services.mozilla.com/", "https://wns2-")
 raw = urllib.request.urlopen(f"https://ntfy.sh/{topic}/json?poll=1&since=all", timeout=30).read().decode()
-neufs = 0
+neufs = retires = 0
 for ligne in raw.splitlines():
     try:
         m = json.loads(json.loads(ligne).get("message", ""))
         epk = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), u(m["epk"]))
         cle = hashlib.sha256(priv.exchange(ec.ECDH(), epk)).digest()
         s = json.loads(AESGCM(cle).decrypt(u(m["iv"]), u(m["ct"]), None))
+        if "retirer" in s:  # l'appareil a coupé les notifs avec l'interrupteur
+            if s["retirer"] in connus:
+                subs = [x for x in subs if x["endpoint"] != s["retirer"]]; connus.discard(s["retirer"]); retires += 1
+            continue
         e = s["endpoint"]
         if not e.startswith(OK) or not s["keys"]["p256dh"] or not s["keys"]["auth"]: continue
         if e not in connus:
@@ -31,4 +35,4 @@ for ligne in raw.splitlines():
     except Exception:
         continue
 json.dump(subs, open(fichier, "w"))
-print(f"{neufs} nouvel(s) appareil(s), {len(subs)} au total")
+print(f"{neufs} ajouté(s), {retires} retiré(s), {len(subs)} appareil(s) au total")
