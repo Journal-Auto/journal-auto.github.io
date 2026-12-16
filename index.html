@@ -180,7 +180,7 @@ header{align-items:center}
   <img class="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -267,6 +267,14 @@ header{align-items:center}
  <button class="go" type="submit">C'est parti</button>
  <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Je ne suis pas Philippe</button></p>
 </form></div>
+<div class="ov" id="ov-notif" hidden><div class="box">
+ <h2>Notification du matin</h2>
+ <p id="nt-msg">Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.</p>
+ <button class="go" type="button" id="nt-go">Activer les notifications</button>
+ <textarea id="nt-code" class="search" rows="4" readonly hidden style="font:12px monospace;min-height:90px"></textarea>
+ <button class="go" type="button" id="nt-copy" hidden>Copier le code</button>
+ <p><button class="lien" type="button" id="nt-x">Fermer</button></p>
+</div></div>
 <script>
 {
 const RUB={nouveautes:'Nouveautés',electrique:'Électrique',marche:'Industrie et marché'};
@@ -481,6 +489,24 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  if(user==='philippe'&&!prefsPhilippe()&&!later)prefForm();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 }
+const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
+function ntMsg(t){$('nt-msg').textContent=t}
+function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;$('nt-go').hidden=true;
+ ntMsg("Dernière étape : touche « Copier le code » et envoie-le moi dans la conversation. Je le branche sur l'envoi du matin, et c'est fini.")}
+$('b-notif').addEventListener('click',async()=>{$('ov-notif').hidden=false;$('nt-go').hidden=false;$('nt-code').hidden=true;$('nt-copy').hidden=true;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){$('nt-go').hidden=true;
+  ntMsg(ios&&!app?"Sur iPhone, il faut d'abord installer le site : touche le bouton Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ». Ouvre ensuite le Journal auto depuis sa nouvelle icône et touche à nouveau 🔔 Notif.":"Ce navigateur ne sait pas recevoir les notifications du site.");return}
+ try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();if(s&&Notification.permission==='granted'){ntMsg('Les notifications sont activées sur cet appareil.');ntCode(s);ntMsg("Les notifications sont activées. Si tu ne m'as pas encore envoyé le code, touche « Copier le code » et envoie-le moi.")}else ntMsg("Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.")}catch{}
+});
+$('nt-go').addEventListener('click',async()=>{
+ try{const p=await Notification.requestPermission();if(p!=='granted'){ntMsg("Les notifications sont refusées. Tu peux les autoriser dans Réglages > Notifications > Journal auto.");return}
+  const r=await navigator.serviceWorker.ready;const k=Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});ntCode(s)}
+ catch(err){ntMsg("Ça n'a pas marché ("+err.message+"). Réessaie dans un instant.")}});
+$('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nt-code').value);$('nt-copy').textContent='Copié ✓'}catch{$('nt-code').select()}});
+$('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
