@@ -11,7 +11,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal auto">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Saira:wght@400;500;600;700&display=swap">
 <style>
@@ -114,9 +118,51 @@ header p{margin:0;color:var(--muted)}
 .gal figcaption span{color:var(--muted);font-size:.88rem}
 .note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:28px}
 [hidden]{display:none!important}
+html{background:var(--bg)}
+body{-webkit-font-smoothing:antialiased}
+button,a,.day{touch-action:manipulation}
+header{align-items:center}
+.logo{width:64px;height:64px;flex:none;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.photo img,.gal img{border-radius:0}
+.bar,.sheet,.voile{display:none}
+@media (max-width:760px){
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ header{gap:4px 12px;padding-bottom:16px}
+ .logo{width:48px;height:48px;border-radius:11px}
+ h1{font-size:2.1rem}
+ header p{flex-basis:100%;font-size:.9rem}
+ .status{flex-basis:100%;font-size:.85rem}
+ .tabs{display:none}
+ .bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;
+  background:color-mix(in srgb,var(--panel) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px 4px}
+ .bar a,.bar button{all:unset;display:grid;justify-items:center;gap:2px;min-height:48px;padding:4px 0;border-radius:16px;color:var(--muted);font:600 10.5px var(--f-body);letter-spacing:.01em;cursor:pointer;-webkit-user-select:none;user-select:none}
+ .bar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .bar [aria-current=page],.bar .sur{color:var(--accent)}
+ .bar [aria-current=page] svg{fill:color-mix(in srgb,var(--accent) 15%,transparent)}
+ .bar a:active,.bar button:active{transform:scale(.92)}
+ .voile{display:block;position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+ .sheet{display:grid;gap:4px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;background:var(--panel);border-radius:22px;padding:10px 10px 12px;
+  box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(120%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .sheet::before{content:"";justify-self:center;width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 0 6px}
+ .sheet a,.sheet button{all:unset;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;font:italic 700 1.15rem var(--f-display);text-transform:uppercase;letter-spacing:.03em;color:var(--fg);cursor:pointer}
+ .sheet a:active,.sheet button:active{background:var(--bg)}
+ .sheet svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ body.ouvert .sheet{transform:none}
+ body.ouvert .voile{opacity:1;pointer-events:auto}
+ .item,.card,.topic,.ag,.marque,.ess,.days li .day,.sem-top li,.gal figure{border-radius:14px}
+ .item{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+ .filtres button,.tabs a{min-height:44px}
+ .fav{border-radius:12px}
+ .search{border-radius:12px;min-height:48px}
+ .fav:active,.filtres button:active,.day:active,.go:active{transform:scale(.96)}
+ .ov{padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+ .box{border-radius:20px}
+}
+@media (prefers-reduced-motion:reduce){.sheet,.voile{transition:none}}
 .lien{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
-.box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
+.box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 5px 0 var(--accent),0 20px 50px rgba(0,0,0,.18);overflow:hidden;padding:28px 24px;display:grid;gap:12px}
 .box h2{font:italic 800 2.4rem/1 var(--f-display);text-transform:uppercase;margin:0}
 .box p{margin:0;color:var(--muted)}.box .search{margin:0}
 .go{min-height:48px;border:0;background:var(--accent);color:#fff;font:italic 800 1.1rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
@@ -150,6 +196,7 @@ header p{margin:0;color:var(--muted)}
 <body>
 <div class="wrap">
  <header>
+  <img class="logo" src="logo.svg" alt="" width="64" height="64">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button></span>
@@ -211,7 +258,23 @@ header p{margin:0;color:var(--muted)}
  </section>
  <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : constructeurs et médias cités. <span id="maj"></span></p>
 </div>
+<nav class="bar" aria-label="Navigation">
+ <a href="#" data-v="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1"/><path d="M7 8h7M7 12h7M7 15h4"/></svg>Journal</a>
+ <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</a>
+ <a href="#fiches" data-v="fiches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-4c1-2 3-3 5-3h5c2 0 3 1 4 2l2 2v3H3z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>Hypercars</a>
+ <a href="#favoris" data-v="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>Favoris</a>
+ <button type="button" id="b-plus" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>Plus</button>
+</nav>
+<div class="voile" id="voile"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Plus de rubriques">
+ <a href="#semaine" data-v="semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg>La semaine</a>
+ <a href="#galerie" data-v="galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Ma galerie</a>
+ <a href="#perso" data-v="perso" id="s-perso" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></svg>iPhone &amp; sneakers</a>
+ <button type="button" id="s-pref" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l2-4c1-2 3-3 5-3h5c2 0 3 1 4 2l2 2v3H3z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>Mes voitures</button>
+ <button type="button" id="s-qui"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Changer de profil</button>
+</div>
 <div class="ov" id="ov-login" hidden><form class="box" id="f-login">
+ <img class="logo" src="logo.svg" alt="" width="72" height="72" style="width:72px;height:72px">
  <h2>Journal auto</h2><p>Qui es-tu ?</p>
  <input id="nom" class="search" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required>
  <button class="go" type="submit">Entrer</button>
@@ -331,7 +394,8 @@ const VUES={journal,semaine,agenda,fiches,favoris,galerie,perso};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
- document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('.tabs a,.bar a,.sheet a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('b-plus').classList.toggle('sur',['semaine','galerie','perso'].includes(k));
  VUES[k]();
 }
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
@@ -355,6 +419,8 @@ function appliquer(){
  $('qui').textContent=U?'Bonjour '+U.nom:'Visiteur';
  $('t-perso').hidden=!(U&&U.perso);
  $('b-pref').hidden=user!=='philippe';
+ $('s-pref').hidden=user!=='philippe';
+ $('s-perso').hidden=!(U&&U.perso);
  document.querySelector('#marques-sec .sec-t').textContent=user==='philippe'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
  if(!U||!U.perso){if(location.hash==='#perso')location.hash=''}
  route();
@@ -378,6 +444,13 @@ $('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=norm($('
 $('b-invite').addEventListener('click',()=>{user=null;LS.set('ja-user','invite');$('ov-login').hidden=true;appliquer()});
 $('b-qui').addEventListener('click',()=>{$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
 $('b-pref').addEventListener('click',prefForm);
+const fermer=()=>{document.body.classList.remove('ouvert');$('b-plus').setAttribute('aria-expanded','false')};
+$('b-plus').addEventListener('click',()=>{const o=document.body.classList.toggle('ouvert');$('b-plus').setAttribute('aria-expanded',o)});
+$('voile').addEventListener('click',fermer);
+document.querySelectorAll('.sheet a').forEach(a=>a.addEventListener('click',fermer));
+$('s-pref').addEventListener('click',()=>{fermer();prefForm()});
+$('s-qui').addEventListener('click',()=>{fermer();$('b-qui').click()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape')fermer()});
 {const u=LS.get('ja-user',null);if(u&&USERS[u])user=u;else if(u!=='invite')$('ov-login').hidden=false}
 fetch('perso.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(Array.isArray(j.iphone))PERSO.iphone=j.iphone;if(Array.isArray(j.sneakers))PERSO.sneakers=j.sneakers;if(location.hash==='#perso')perso()}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
