@@ -205,7 +205,6 @@ header{align-items:center}
   <a href="#agenda" data-v="agenda">Agenda</a>
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
   <a href="#favoris" data-v="favoris">Favoris</a>
-  <a href="#reve" data-v="reve" id="t-reve">Ma voiture de rêve<span class="bdg" id="reve-bdg" hidden></span></a>
   <a href="#quiz" data-v="quiz">Quiz</a>
   <a href="#perso" data-v="perso" id="t-perso" hidden>iPhone &amp; sneakers</a>
  </nav>
@@ -245,12 +244,6 @@ header{align-items:center}
   <div class="cards" id="fav-list"></div>
  </section>
 
- <section class="view" id="v-reve" hidden>
-  <h2>Ma voiture de rêve</h2>
-  <p class="lead">Choisis ton modèle préféré : toutes ses nouvelles sont réunies ici, et un badge rouge sur l'onglet te prévient quand il y a du neuf.</p>
-  <form class="reve-f" id="f-reve"><input class="search" id="reve-in" list="reve-dl" placeholder="Ex. : Lamborghini Temerario" aria-label="Ta voiture de rêve" autocomplete="off"><datalist id="reve-dl"></datalist><button>Choisir</button></form>
-  <div id="reve-box"></div>
- </section>
  <section class="view" id="v-quiz" hidden>
   <h2>Le quiz de la semaine</h2>
   <p class="lead">5 questions sur les actus de la semaine, chaque vendredi. Touche une réponse : tu vois tout de suite si c'est juste.</p>
@@ -416,35 +409,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi],[dat
  const Q=QUIZ.find(q=>q.id===qzSel),R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;R[b.dataset.qi]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();
  if(Object.keys(R).length===Q.questions.length)$('qz-box').scrollIntoView({behavior:'smooth'})});
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz()}).catch(()=>{});
-const rKey=k=>'ja-reve'+k+'-'+(user||'invite');
-function reveMots(m){return m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>1)}
-function reveListe(){
- const m=LS.get(rKey(''),'');if(!m)return [];const W=reveMots(m);if(!W.length)return [];
- const ok=t=>{const T=' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';return W.every(w=>T.includes(' '+w+' '))};
- const L=[];
- D.editions.forEach(x=>(x.items||[]).forEach((it,n)=>{if(ok(txt(it)))L.push({k:x.date+'#'+n,date:x.date,go:x.date,n,titre:it.titre,quoi:it.quoi,chip:RUB[it.rubrique]||'Actu',it})}));
- D.suivi.forEach(t=>(t.entrees||[]).forEach((en,i)=>{if(ok(t.sujet+' '+en.texte))L.push({k:'s:'+t.sujet+'#'+i,date:en.date,titre:t.sujet,quoi:en.texte,chip:'Suivi',it:{}})}));
- D.agenda.forEach(a=>{if(ok(JSON.stringify(a)))L.push({k:'a:'+a.titre+a.date,date:a.date,titre:a.titre,quoi:[a.date&&fd(a.date),a.lieu,a.details].filter(Boolean).join(' · '),chip:'Agenda',it:a})});
- D.fiches.forEach(f=>{if(ok(f.marque+' '+f.modele))L.push({k:'f:'+f.modele+f.maj,date:f.maj||'',titre:f.marque+' '+f.modele,quoi:[f.puissance,f.moteur,f.prix].filter(Boolean).join(' · '),chip:'Fiche',it:f})});
- return L.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-}
-function reveBadge(){const vu=new Set(LS.get(rKey('-vu'),[]));const n=reveListe().filter(o=>!vu.has(o.k)).length;const b=$('reve-bdg');b.hidden=!n;b.textContent=n}
-function reve(){
- const m=LS.get(rKey(''),'');
- $('reve-dl').innerHTML=[...new Set([...D.fiches.map(f=>(f.marque+' '+f.modele).trim()),...JM.map(m=>m[0])])].map(v=>`<option value="${e(v)}">`).join('');
- if(document.activeElement!==$('reve-in'))$('reve-in').value=m;
- if(!m){$('reve-box').innerHTML='<p class="vide">Écris le nom de ta voiture de rêve au-dessus (ou choisis-la dans la liste), puis touche « Choisir ».</p>';reveBadge();return}
- const L=reveListe(),vu=new Set(LS.get(rKey('-vu'),[]));
- $('reve-box').innerHTML=`<h3 class="sec-t">${e(m)} · ${L.length} nouvelle${L.length>1?'s':''}</h3><div class="cards">${L.map(o=>`<div class="card">${o.it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(o.it.photo)?`<figure class="photo"><img src="${e(o.it.photo)}" alt="${e(o.titre)}" loading="lazy"></figure>`:''}${vu.has(o.k)?'':'<span class="chip neuf">Nouveau</span> '}<span class="chip nouveautes">${e(o.chip)}</span><h4>${e(o.titre)}</h4><p>${e(o.quoi||'')}</p><p class="meta">${o.date?court(o.date)+' · ':''}${o.go?`<button class="lien" data-go="${e(o.go)}" data-n="${o.n}">Lire dans le journal</button>`:src(o.it)}</p></div>`).join('')}</div>`+(L.length?'':'<p class="vide">Rien pour ce modèle dans les éditions pour l\'instant. Dès qu\'il apparaît, un badge rouge s\'affiche sur l\'onglet.</p>');
- LS.set(rKey('-vu'),[...new Set([...vu,...L.map(o=>o.k)])]);reveBadge();
-}
-$('f-reve').addEventListener('submit',ev=>{ev.preventDefault();const v=$('reve-in').value.trim().slice(0,60);LS.set(rKey(''),v);LS.set(rKey('-vu'),[]);$('reve-in').blur();reve()});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
 function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
  const c=t==='dark'?'#0C0D0F':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#0C0D0F';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
 theme(LS.get('ja-theme','auto'));
 $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
-const VUES={journal,semaine,agenda,fiches,favoris,perso,quiz,reve};
+const VUES={journal,semaine,agenda,fiches,favoris,perso,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
@@ -473,7 +443,7 @@ function appliquer(){
  $('b-pref').hidden=user!=='philippe';
  document.querySelector('#marques-sec .sec-t').textContent=user==='philippe'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
  if(!U||!U.perso){if(location.hash==='#perso')location.hash=''}
- route();reveBadge();
+ route();
 }
 function prefForm(){
  const p=prefsPhilippe()||{marques:[],autres:[]};
