@@ -488,7 +488,6 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  let later=false;try{later=sessionStorage.getItem('ja-pref-later')==='1'}catch{}
  if(user==='philippe'&&!prefsPhilippe()&&!later)prefForm();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
-}
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
 function ntMsg(t){$('nt-msg').textContent=t}
 function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;$('nt-go').hidden=true;
@@ -507,6 +506,7 @@ $('nt-go').addEventListener('click',async()=>{
  catch(err){ntMsg("Ça n'a pas marché ("+err.message+"). Réessaie dans un instant.")}});
 $('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nt-code').value);$('nt-copy').textContent='Copié ✓'}catch{$('nt-code').select()}});
 $('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
+}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
