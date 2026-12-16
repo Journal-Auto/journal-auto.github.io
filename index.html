@@ -183,15 +183,15 @@ header{align-items:center}
 .sw:disabled{opacity:.6}
 .cmp{margin:0 0 26px}.cmp-sel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
 .cmp-sel select{width:100%;min-width:0;min-height:48px;font:600 16px var(--f-body);padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:2px}
-.cmp-sel .vs{position:relative;display:grid;place-items:center;width:58px;height:58px;transform:skewX(-12deg);
- background:linear-gradient(135deg,#ff2a2a 0%,#d50000 45%,#7a0000 100%);border:2px solid transparent;border-radius:6px;
- box-shadow:0 0 0 2px #c9ccd1,0 0 0 4px #2a2d33,0 6px 18px rgba(213,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45);overflow:hidden}
+.cmp-sel .vs{position:relative;display:grid;place-items:center;width:36px;height:30px;transform:skewX(-12deg);
+ background:linear-gradient(135deg,#ff2a2a 0%,#d50000 45%,#7a0000 100%);border:0;border-radius:4px;
+ box-shadow:0 0 0 1.5px #c9ccd1,0 0 0 3px #2a2d33,0 3px 8px rgba(213,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);overflow:hidden}
 .cmp-sel .vs::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);animation:vsb 3.2s ease-in-out infinite}
-.cmp-sel .vs b{position:relative;transform:skewX(12deg);font:italic 900 1.7rem/1 var(--f-display);letter-spacing:-1px;color:#fff;
- text-shadow:0 2px 0 #5a0000,0 0 10px rgba(255,255,255,.35)}
+.cmp-sel .vs b{position:relative;transform:skewX(12deg);font:italic 900 .95rem/1 var(--f-display);letter-spacing:0;color:#fff;
+ text-shadow:0 1px 0 #5a0000}
 @keyframes vsb{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.cmp-sel .vs::before{animation:none}}
-.cmp-sel{padding:8px 0}@media (max-width:520px){.cmp-sel{grid-template-columns:1fr;justify-items:center;gap:14px}.cmp-sel select{width:100%}}
+.cmp-sel{padding:8px 0}@media (max-width:520px){.cmp-sel{grid-template-columns:1fr;justify-items:center;gap:8px}.cmp-sel select{width:100%}}
 .cmp-t{width:100%;border-collapse:collapse;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);table-layout:fixed}
 .cmp-t th,.cmp-t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
 .cmp-t thead th{font:600 .8rem var(--f-body);color:var(--muted);text-transform:uppercase}.cmp-t thead b{display:block;font:italic 800 1.15rem var(--f-display);color:var(--fg)}
