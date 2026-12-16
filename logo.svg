@@ -1,24 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Journal auto">
  <defs>
-  <linearGradient id="pap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#E7E1D4"/></linearGradient>
-  <linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B30"/><stop offset="1" stop-color="#A80000"/></linearGradient>
-  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B6470"/><stop offset="1" stop-color="#111317"/></linearGradient>
+  <radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2A2D33"/><stop offset="1" stop-color="#08090B"/></radialGradient>
+  <linearGradient id="pap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".6" stop-color="#F1ECE1"/><stop offset="1" stop-color="#DCD4C3"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset=".28" stop-color="#E3140A"/><stop offset=".55" stop-color="#B00000"/><stop offset=".75" stop-color="#7A0000"/><stop offset="1" stop-color="#3A0000"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA3B8"/><stop offset=".35" stop-color="#2B3440"/><stop offset="1" stop-color="#07090C"/></linearGradient>
+  <radialGradient id="rim" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".55" stop-color="#A9AEB6"/><stop offset="1" stop-color="#4B5058"/></radialGradient>
+  <radialGradient id="tyre" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#1A1B1E"/><stop offset=".9" stop-color="#2C2E33"/><stop offset="1" stop-color="#0C0D0F"/></radialGradient>
+  <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".5"/></filter>
+  <symbol id="w" viewBox="-10 -10 20 20">
+   <circle r="9.6" fill="url(#tyre)"/>
+   <circle r="6.6" fill="url(#rim)"/>
+   <g stroke="#2E3238" stroke-width="1.5" stroke-linecap="round">
+    <path d="M0-1.6V-6M1.5-.5L5.7-1.9M.9 1.3L3.5 5.3M-.9 1.3L-3.5 5.3M-1.5-.5L-5.7-1.9"/></g>
+   <path d="M-4.8-3.2a5.8 5.8 0 0 1 3.4-2.6" stroke="#E3140A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <circle r="1.7" fill="#3A3E45"/><circle r="0.7" fill="#C9CDD3"/>
+   <circle r="6.6" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width=".5"/>
+  </symbol>
  </defs>
- <rect width="120" height="120" rx="26" fill="#111317"/>
- <g transform="rotate(-6 60 60)">
-  <path d="M24 22h60l12 12v60a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="url(#pap)"/>
-  <path d="M84 22v8a4 4 0 0 0 4 4h8z" fill="#CFC7B6"/>
-  <rect x="31" y="29" width="40" height="7" rx="1.5" fill="#111317"/>
-  <rect x="31" y="39" width="58" height="2.4" fill="#D50000"/>
-  <g fill="#9A9488"><rect x="31" y="45" width="26" height="2"/><rect x="31" y="50" width="26" height="2"/><rect x="31" y="55" width="20" height="2"/><rect x="62" y="45" width="27" height="2"/><rect x="62" y="50" width="27" height="2"/><rect x="62" y="55" width="22" height="2"/></g>
+ <rect width="120" height="120" rx="26" fill="url(#bg)"/>
+ <g transform="rotate(-7 58 52)" filter="url(#ds)">
+  <path d="M22 14h58l14 14v54a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3z" fill="url(#pap)"/>
+  <path d="M80 14v10a4 4 0 0 0 4 4h10z" fill="#C9C0AD"/>
+  <path d="M80 14l14 14H84a4 4 0 0 1-4-4z" fill="#000" opacity=".08" transform="translate(-1 1)"/>
+  <text x="28" y="27.5" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="11" letter-spacing=".2" fill="#15171B">JOURNAL</text>
+  <rect x="28" y="30.5" width="60" height="1" fill="#15171B"/>
+  <rect x="28" y="32.4" width="60" height="2.2" fill="#D50000"/>
+  <text x="28" y="40" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="5.2" fill="#D50000" letter-spacing="1.2">AUTOMOBILE</text>
+  <g fill="#8E887C">
+   <rect x="28" y="44" width="28" height="1.6"/><rect x="28" y="47.5" width="28" height="1.6"/><rect x="28" y="51" width="28" height="1.6"/><rect x="28" y="54.5" width="22" height="1.6"/>
+   <rect x="60" y="44" width="28" height="1.6"/><rect x="60" y="47.5" width="28" height="1.6"/><rect x="60" y="51" width="28" height="1.6"/><rect x="60" y="54.5" width="25" height="1.6"/>
+  </g>
+  <path d="M22 70h72" stroke="#000" stroke-opacity=".06" stroke-width="1"/>
  </g>
- <g>
-  <path d="M6 84h20M2 90h18M10 96h14" stroke="#D50000" stroke-width="3" stroke-linecap="round"/>
-  <path d="M16 97l1-7c1-4 5-6 11-7l22-8c11-5 23-6 34-3l20 8c6 2 10 4 12 7l1 10z" fill="url(#car)"/>
-  <path d="M58 76l9-4c7-3 15-3 22 0l9 5z" fill="url(#glass)"/>
-  <path d="M60 86l14-3 6 4z" fill="#111317" opacity=".55"/>
-    <path d="M22 89h92" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.2"/>
-  <circle cx="38" cy="98" r="9" fill="#111317"/><circle cx="38" cy="98" r="4.5" fill="#C9CCD2"/>
-  <circle cx="96" cy="98" r="9" fill="#111317"/><circle cx="96" cy="98" r="4.5" fill="#C9CCD2"/>
+ <ellipse cx="62" cy="104" rx="54" ry="4.5" fill="url(#sh)"/>
+ <g stroke-linecap="round" opacity=".9">
+  <path d="M2 80h12" stroke="#FF3B30" stroke-width="1.6"/><path d="M0 86h10" stroke="#FF3B30" stroke-width="1.2" opacity=".7"/><path d="M4 92h8" stroke="#FF3B30" stroke-width="1" opacity=".5"/>
  </g>
+ <path d="M9 94c-.5-3 0-5.6 2.5-6.6l2-2.6c1-1.3 2.6-2 4.3-2.3l12-2.2c3.5-.7 7-2 10.3-3.9l9.4-5.3c4.4-2.5 9.4-3.8 14.4-3.8h6.4c5.6 0 11 1.4 15.8 4.2l12.6 7.3c1.6.9 3.4 1.5 5.2 1.8l7.4 1.2c2.6.4 4.6 2.4 5 5l.6 4.4c.2 1.4-.3 2.8-1.3 3.7l-1.6 1.4h-5.7a10.6 10.6 0 0 0-21 0H48.6a10.6 10.6 0 0 0-21 0H13c-2.2 0-3.8-1.3-4-3.3z" fill="url(#body)"/>
+ <path d="M14 84.6c10-1.4 20-3 30-6.4M78 70.5c8 1.2 14 4.6 20 8.6 4 2.6 9 3.6 14 4.4" stroke="#FFC2BB" stroke-opacity=".75" stroke-width=".8" fill="none"/>
+ <path d="M52 76.8l7.6-4.4c4-2.2 8.4-3.3 12.9-3.3h3.2c4.4 0 8.6 1.2 12.3 3.5l5.4 3.4c.6.4.3 1.3-.4 1.3H52.6c-.7 0-1-.3-.6-.5z" fill="url(#win)"/>
+ <path d="M58 75l6-3.4c2.4-1.2 5-1.8 7.6-1.9l-6.8 5.3z" fill="#fff" opacity=".35"/>
+ <path d="M73 69.6v7.6" stroke="#1A0000" stroke-width="1.2"/>
+ <path d="M54 83.5c5.5-1.8 11.5-2.3 17-1.3l-2.6 5.2H56.8z" fill="#140000" opacity=".85"/>
+ <path d="M56 84.4c4-1 8.4-1.3 12.2-.9" stroke="#fff" stroke-opacity=".25" stroke-width=".5" fill="none"/>
+ <path d="M106.5 83.2l6.8 1.1c.8.1 1.2.9.9 1.5l-.3.6-7.7-1.6z" fill="#EAF4FF"/>
+ <path d="M106 84.6l8 1.7" stroke="#9FD3FF" stroke-width=".5" opacity=".8"/>
+ <path d="M9.6 88.6l3.4-.5.2 2-3.8.4z" fill="#FF2A1F"/><path d="M9.4 89l4-.6" stroke="#FFB3AD" stroke-width=".5"/>
+ <path d="M30 96.5h-17M48 96.5h39.6" stroke="#000" stroke-opacity=".45" stroke-width="1.6"/>
+ <use href="#w" x="28.6" y="88.4" width="19.2" height="19.2"/>
+ <use href="#w" x="88" y="88.4" width="19.2" height="19.2"/>
 </svg>
