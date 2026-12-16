@@ -39,7 +39,7 @@ for _id, d in lire(sys.argv[1]):
         im = it.get("image")
         if not (isinstance(im, str) and re.fullmatch(r"[0-9-]{1,20}", im)):
             im = "%s-%d" % (str(d.get("date") or _id)[:10], len(items))
-        if it.get("rubrique") == "nouveautes" and re.fullmatch(r"[0-9-]{1,20}", im) \
+        if re.fullmatch(r"[0-9-]{1,20}", im) \
                 and os.path.exists(os.path.join(SITE, "photos-actu", im + ".jpg")):
             x["photo"] = "photos-actu/" + im + ".jpg"
             x["credit"] = s(it.get("credit_photo"), 200) or (("Photo : via " + CREDITS[im]) if im in CREDITS else None)
