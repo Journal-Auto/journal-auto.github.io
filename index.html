@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Journal auto</title>
 <meta name="description" content="L'actualité automobile du jour, archivée et suivie : nouveautés, électrique, industrie et marché, avec la source de chaque information.">
-<meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0D0F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)" id="tc1">
+<meta name="theme-color" content="#0C0D0F" media="(prefers-color-scheme: dark)" id="tc2">
+<script>try{var t=JSON.parse(localStorage.getItem('ja-theme'));if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var c=t==='dark'?'#0C0D0F':'#E9EBEE';document.getElementById('tc1').content=c;document.getElementById('tc2').content=c}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal auto">
@@ -18,8 +19,10 @@
 :root{--bg:#E9EBEE;--panel:#FFFFFF;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000;--accent-fg:#FFFFFF;--c-new:#D50000;--c-ev:#00806A;--c-mkt:#3F4650;
  --f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
  --tex:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
  --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
+ --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;
@@ -114,6 +117,20 @@ header p{margin:0;color:var(--muted)}
 .gal figcaption span{color:var(--muted);font-size:.88rem}
 .note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:28px}
 [hidden]{display:none!important}
+.theme{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1.5px solid var(--line);background:var(--panel);color:var(--fg);font:italic 700 .85rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.qz{display:grid;gap:14px}
+.qq{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.qq h4{font:700 1.35rem/1.2 var(--f-display);margin:0 0 12px}
+.qq .num{font:italic 800 1rem var(--f-display);color:var(--accent);margin-right:6px}
+.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.rep button{min-height:48px;padding:8px 14px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:600 1rem var(--f-body);cursor:pointer}
+.rep button:disabled{cursor:default}
+.rep .ok{border-color:#00806A;background:color-mix(in srgb,#00806A 16%,var(--panel));color:var(--fg)}
+.rep .ko{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
+.expl{margin:10px 0 0;color:var(--muted)}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;background:var(--fg);color:var(--bg);padding:16px 20px}
+.score b{font:italic 800 2.6rem/1 var(--f-display)}
+.score button{all:unset;cursor:pointer;text-decoration:underline;font-weight:600;margin-left:auto}
 .lien{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
@@ -152,7 +169,7 @@ header p{margin:0;color:var(--muted)}
  <header>
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -160,6 +177,7 @@ header p{margin:0;color:var(--muted)}
   <a href="#agenda" data-v="agenda">Agenda</a>
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
   <a href="#favoris" data-v="favoris">Favoris</a>
+  <a href="#quiz" data-v="quiz">Quiz</a>
   <a href="#galerie" data-v="galerie">Ma galerie</a>
   <a href="#perso" data-v="perso" id="t-perso" hidden>iPhone &amp; sneakers</a>
  </nav>
@@ -203,6 +221,12 @@ header p{margin:0;color:var(--muted)}
   <div class="gal" id="gal-list"></div>
  </section>
 
+ <section class="view" id="v-quiz" hidden>
+  <h2>Le quiz de la semaine</h2>
+  <p class="lead">5 questions sur les actus de la semaine, chaque vendredi. Touche une réponse : tu vois tout de suite si c'est juste.</p>
+  <div class="filtres" id="qz-nav"></div>
+  <div id="qz-box"></div>
+ </section>
  <section class="view" id="v-perso" hidden>
   <h2>iPhone &amp; sneakers</h2>
   <p class="lead">Ma page à moi : les dernières nouvelles de l'iPhone, et une sneaker marquante chaque mois.</p>
@@ -328,7 +352,30 @@ function perso(){
  $('ip-list').innerHTML=PERSO.iphone.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>carteP(x,court(x.date))).join('')||'<p class="vide">Pas encore de news iPhone.</p>';
  $('sn-list').innerHTML=PERSO.sneakers.slice().sort((a,b)=>(b.mois||'').localeCompare(a.mois||'')).map(x=>carteP(x,fd((x.mois||'')+'-01',{month:'long',year:'numeric'}))).join('')||'<p class="vide">La première sneaker du mois arrive bientôt.</p>';
 }
-const VUES={journal,semaine,agenda,fiches,favoris,galerie,perso};
+let QUIZ=[],qzSel=null;
+const qKey=id=>'ja-quiz-'+(user||'invite')+'-'+id;
+function quiz(){
+ if(!QUIZ.length){$('qz-nav').innerHTML='';$('qz-box').innerHTML='<p class="vide">Le premier quiz arrive vendredi.</p>';return}
+ if(!QUIZ.some(q=>q.id===qzSel))qzSel=QUIZ[0].id;
+ $('qz-nav').innerHTML=QUIZ.length>1?QUIZ.map(q=>{const r=LS.get(qKey(q.id),{});const n=Object.keys(r).length;return `<button data-qz="${e(q.id)}" aria-pressed="${q.id===qzSel}">${court(q.id)}${n===q.questions.length?`<small>(${q.questions.filter((x,i)=>r[i]===x.bonne).length}/${n})</small>`:''}</button>`}).join(''):'';
+ const Q=QUIZ.find(q=>q.id===qzSel),R=LS.get(qKey(Q.id),{});
+ const fini=Object.keys(R).length===Q.questions.length,pts=Q.questions.filter((x,i)=>R[i]===x.bonne).length;
+ const mots=['Aïe, la semaine prochaine sera la bonne !','Il faut relire le journal 😉','Pas mal !','Bien joué !','Très fort !','Sans faute, champion !'];
+ $('qz-box').innerHTML=`<h3 class="sec-t">${e(Q.titre)}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span><button data-qreset="${e(Q.id)}">Rejouer</button></div>`:''}
+ <div class="qz">${Q.questions.map((x,i)=>{const r=R[i];const rep=r!=null;return `<div class="qq"><h4><span class="num">${i+1}.</span>${e(x.q)}</h4><div class="rep">${x.choix.map((c,k)=>`<button data-qi="${i}" data-qc="${k}" ${rep?'disabled':''} class="${rep&&k===x.bonne?'ok':rep&&k===r?'ko':''}">${e(c)}</button>`).join('')}</div>${rep?`<p class="expl">${r===x.bonne?'✓ Bonne réponse. ':'✗ Raté. '}${e(x.explication)}</p>`:''}</div>`}).join('')}</div>`;
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi],[data-qz],[data-qreset]');if(!b)return;
+ if(b.dataset.qz){qzSel=b.dataset.qz;quiz();return}
+ if(b.dataset.qreset){LS.set(qKey(b.dataset.qreset),{});quiz();return}
+ const Q=QUIZ.find(q=>q.id===qzSel),R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;R[b.dataset.qi]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();
+ if(Object.keys(R).length===Q.questions.length)$('qz-box').scrollIntoView({behavior:'smooth'})});
+fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz()}).catch(()=>{});
+const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
+function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
+ const c=t==='dark'?'#0C0D0F':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#0C0D0F';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
+theme(LS.get('ja-theme','auto'));
+$('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
+const VUES={journal,semaine,agenda,fiches,favoris,galerie,perso,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}

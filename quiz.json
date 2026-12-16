@@ -1,0 +1,9 @@
+{"quiz":[
+ {"id":"2026-12-18","titre":"Le quiz de la semaine du 13 au 18 décembre","questions":[
+  {"q":"À quelle puissance Brabus a-t-il poussé la Porsche 911 Turbo S ?","choix":["700 ch","800 ch","900 ch","1 000 ch"],"bonne":2,"explication":"900 ch, et seulement 25 exemplaires dans le monde.","date":"2026-12-15"},
+  {"q":"Combien de Lamborghini Temerario sont concernées par le rappel annoncé le 16 décembre ?","choix":["7","47","147","470"],"bonne":1,"explication":"47 Temerario, à cause d'un risque de fuite de carburant.","date":"2026-12-16"},
+  {"q":"Quand la première BMW M3 électrique sera-t-elle dévoilée ?","choix":["Le 24 décembre","Le 6 janvier","Le 14 février","Au printemps"],"bonne":1,"explication":"Le 6 janvier 2027, au salon CES de Las Vegas.","date":"2026-12-15"},
+  {"q":"Quelle note la Dacia Striker a-t-elle obtenue au crash-test Euro NCAP ?","choix":["1 étoile","3 étoiles","4 étoiles","5 étoiles"],"bonne":1,"explication":"3 étoiles seulement, surtout à cause d'aides à la conduite manquantes.","date":"2026-12-16"},
+  {"q":"Quelle boîte de vitesses la nouvelle Nissan Skyline propose-t-elle encore ?","choix":["Une boîte manuelle","Aucune, elle est électrique","Une boîte à 2 rapports","Une boîte séquentielle de course"],"bonne":0,"explication":"Une manuelle à 6 rapports, en plus d'une automatique à 9 rapports.","date":"2026-12-15"}
+ ]}
+]}
