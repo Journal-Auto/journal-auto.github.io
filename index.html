@@ -3,176 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0e">
+<title>Journal auto</title>
+<meta name="description" content="L'actualité automobile du jour, archivée et suivie : nouveautés, électrique, industrie et marché, avec la source de chaque information.">
+<meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0D0F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Journal auto">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<title>Journal auto</title>
-<meta name="claude:search" content="Journal automobile quotidien en français : chaque jour quelques actualités courtes sur les nouveautés, l'électrique et le marché, avec la source de chaque information. On choisit une édition dans la liste, on cherche un mot, et on suit des sujets d'un jour à l'autre, on filtre par marque, on garde des favoris, avec un agenda des présentations, des fiches d'hypercars et un résumé de la semaine. Style sombre en fibre de carbone, titres chromés et accents rouges, comme un tableau de bord de supercar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Saira:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0b0c0e;--card:rgba(22,24,28,.86);--ink:#eeece8;--mute:#9a9fa7;--line:rgba(255,255,255,.09);--red:#ff3b30;--metal:linear-gradient(180deg,#ffffff 0%,#c9ccd2 45%,#8c9099 55%,#e6e8ec 100%)}
+:root{--bg:#E9EBEE;--panel:#FFFFFF;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000;--accent-fg:#FFFFFF;--c-new:#D50000;--c-ev:#00806A;--c-mkt:#3F4650;
+ --f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --tex:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
+ --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.55 "Saira",system-ui,sans-serif;overflow-x:clip;background:#0b0c0e;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#0b0c0e;background-image:linear-gradient(27deg,#151618 5px,transparent 5px),linear-gradient(207deg,#151618 5px,transparent 5px),linear-gradient(27deg,#1d1f22 5px,transparent 5px),linear-gradient(207deg,#1d1f22 5px,transparent 5px),linear-gradient(90deg,#1a1b1e 10px,transparent 10px),linear-gradient(#1c1d20 25%,#18191c 25%,#18191c 50%,transparent 50%,transparent 75%,#222326 75%,#222326);
-background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
-a{color:#ff6b61}
-header{position:relative;padding:calc(40px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 26px max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.25));border-bottom:1px solid var(--line);overflow:hidden}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--red) 20%,#ff8a3d 50%,var(--red) 80%,transparent)}
-.w{max-width:1240px;margin:0 auto}
-h1{font:italic 800 clamp(40px,7vw,64px)/1 "Saira",sans-serif;margin:0;letter-spacing:-.01em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
-header p{margin:10px 0 0;color:#b9bcc2;max-width:62ch}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-nav button{font:600 15px "Saira",sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#e8e6e2;cursor:pointer;transform:skewX(-10deg);transition:background .15s}
-nav button:hover{background:rgba(255,255,255,.1)}
-nav button[aria-pressed=true]{background:linear-gradient(180deg,#ff4a3d,#c3160d);border-color:#ff4a3d;color:#fff;box-shadow:0 0 18px rgba(255,59,48,.35)}
-main{padding:24px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-.grid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-aside input{width:100%;font:16px "Saira",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.5);color:var(--ink)}
-aside ul{list-style:none;margin:12px 0 0;padding:0}
-aside li button{width:100%;text-align:start;font:15px/1.35 "Saira",sans-serif;min-height:44px;padding:9px 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
-aside li button:hover{background:rgba(255,255,255,.05)}
-aside li button small{display:block;color:var(--mute);font-size:13px}
-aside li button[aria-current=true]{background:var(--card);box-shadow:inset 3px 0 0 var(--red)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-article{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:24px clamp(16px,3vw,34px);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
-.date{color:var(--red);font-weight:600;font-size:14px;text-transform:capitalize}
-h2{font:italic 800 clamp(28px,4vw,40px)/1.08 "Saira",sans-serif;margin:4px 0 16px;color:#fff}
-.ess{margin:0 0 20px;padding:14px 16px 14px 34px;background:rgba(0,0,0,.35);border-left:3px solid var(--red);border-radius:4px}
-.it{border-top:1px solid var(--line);padding:18px 0}
-.it h3{margin:0 0 6px;font-size:21px;line-height:1.25;color:#fff}
-.tag{display:inline-block;font-size:12px;font-weight:600;color:#ff8a80;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
-.it p{margin:4px 0;max-width:70ch}.it b{font-weight:600;color:#fff}
-.src{font-size:14px;color:var(--mute)}
-.suite{border-top:2px solid var(--red);margin-top:10px;padding-top:12px}
-.suj{border-top:1px solid var(--line);padding:14px 0}
-.suj h3{margin:0;font-size:19px;color:#fff}.suj ol{margin:6px 0 0;padding-left:20px}
-.st{font-size:13px;font-weight:600;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chips button{font:600 14px "Saira",sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--ink);cursor:pointer;transform:skewX(-10deg)}
-.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.star{float:right;font-size:22px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--mute);cursor:pointer}.star[aria-pressed=true]{color:#ffc53d;text-shadow:0 0 10px rgba(255,197,61,.5)}
-.new{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);margin-inline-end:6px;vertical-align:middle}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
-.fc{border:1px solid var(--line);border-radius:8px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(0,0,0,.3))}.fc h3{margin:0 0 8px;font-size:19px;color:#fff}.fc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:15px}.fc dt{color:var(--mute)}.fc dd{margin:0}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}.ggrid figure{margin:0}.ggrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#000}.ggrid figcaption{font-size:15px;padding-top:6px}
-footer{color:var(--mute);font-size:14px;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-footer p{max-width:75ch}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;
+ padding:calc(24px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);background-image:var(--tex)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px;padding-bottom:22px;
+ background:linear-gradient(var(--accent),var(--accent)) left bottom/100% 5px no-repeat,linear-gradient(var(--fg),var(--fg)) left calc(100% - 9px)/100% 2px no-repeat}
+h1{font:italic 800 clamp(2.4rem,6vw,3.6rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+header p{margin:0;color:var(--muted)}
+.status{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 24px;padding:2px 2px 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a,.filtres button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 22px;background:var(--panel);border:1.5px solid var(--line);color:var(--fg);text-decoration:none;
+ font:italic 700 1rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tabs a[aria-current=page],.filtres button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filtres button{min-height:40px;padding:6px 16px;font-size:.92rem}
+.filtres small{font-weight:500;opacity:.8;margin-left:4px}
+.filtres .sep{width:1px;background:var(--line);margin:0 4px}
+.grid{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:start}
+.search{width:100%;font:16px var(--f-body);min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--fg);margin-bottom:12px}
+.days{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.day{position:relative;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:12px 30px 12px 16px;cursor:pointer}
+.days li:last-child .day{border-bottom:0}
+.day:hover,.day[aria-current=true]{background:var(--bg)}
+.day[aria-current=true]{box-shadow:inset 5px 0 0 var(--accent)}
+.day b{display:block;font:italic 700 1.1rem var(--f-display);text-transform:uppercase}
+.day span{display:block;color:var(--muted);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day .dot{position:absolute;top:16px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.sec-t{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 8px}
+.marques{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 24px}
+.marque{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:14px 16px}
+.marque h3{font:italic 800 1.35rem/1.1 var(--f-display);text-transform:uppercase;margin:0 0 10px}
+.marque ul{list-style:none;margin:0;padding:0}
+.marque li{margin:0 0 10px;font-size:.95rem;line-height:1.35}
+.marque li button{all:unset;cursor:pointer;font-weight:600}
+.marque li button:hover{text-decoration:underline}
+.marque small{display:block;color:var(--muted);font-size:.82rem}
+.marque .rien{color:var(--muted);font-size:.9rem;margin:0}
+.when{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:700;color:var(--muted)}
+.ed-h h2,.view h2{font:italic 800 clamp(1.9rem,4.5vw,2.8rem)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:4px 0 18px;text-wrap:balance}
+.ess{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);padding:14px 20px;margin-bottom:22px}
+.ess h3,.suite h3,.suivi>h3{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.ess ul{margin:0;padding-left:20px}
+.item{background:var(--panel);border:1px solid var(--line);margin-bottom:16px;overflow:hidden}
+.item .body{padding:16px 20px 18px}
+.photo{margin:0;background:var(--line)}
+.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+.photo figcaption{font-size:.8rem;color:var(--muted);padding:6px 20px 0;background:var(--panel)}
+.chip{display:inline-block;font:italic 700 .75rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;padding:1px 8px;border:1.5px solid currentColor}
+.chip.nouveautes{color:var(--c-new)}.chip.electrique{color:var(--c-ev)}.chip.marche{color:var(--c-mkt)}
+.item h4,.card h4,.ag h4,.topic h4,.sem-top h4{font:700 1.55rem/1.15 var(--f-display);letter-spacing:.01em;margin:8px 0;text-wrap:balance}
+.item dl,.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
+.item dt,.card dt{text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;font-weight:700;color:var(--muted);padding-top:3px}
+.item dd,.card dd{margin:0}
+.src{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.fav{float:right;margin:-4px -6px 0 10px;min-width:44px;min-height:44px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font-size:1.35rem;line-height:1;cursor:pointer}
+.fav[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.suite{margin:22px 0}
+.suivi{margin-top:36px}
+.suivi-grid,.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.topic,.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.topic ol{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.topic li{margin:0 0 8px;font-size:.95rem}
+.topic li b{font:italic 700 .95rem var(--f-display);text-transform:uppercase;margin-right:6px}
+.closed{opacity:.7}
+.view .lead{max-width:70ch;color:var(--muted);margin:0 0 20px}
+.vide{border:1px dashed var(--line);padding:24px 20px;color:var(--muted);background:var(--panel)}
+.card .big{font:italic 800 1.5rem/1.1 var(--f-display);color:var(--accent)}
+.card .meta{color:var(--muted);font-size:.9rem;margin:6px 0}
+.ag-list,.sem-top{display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);padding:14px 18px}
+.ag .d{text-align:center;border-right:2px solid var(--accent);padding-right:14px}
+.ag .d b{display:block;font:italic 800 2.4rem/1 var(--f-display)}
+.ag .d span{display:block;text-transform:uppercase;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.ag p{margin:0 0 4px}
+.ag .quand{font-weight:700;color:var(--accent);font-size:.9rem}
+.sem-top{list-style:none;margin:0;padding:0;counter-reset:t}
+.sem-top li{counter-increment:t;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);padding:14px 18px}
+.sem-top li::before{content:counter(t);font:italic 800 2.4rem/1 var(--f-display);color:var(--accent)}
+.sem-top p{margin:0 0 4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.gal figure{margin:0;background:var(--panel);border:1px solid var(--line)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:var(--line)}
+.gal figure.grand{grid-column:1/-1}.gal figure.grand img{aspect-ratio:auto;max-height:80vh;object-fit:contain;cursor:zoom-out}
+.gal figcaption{padding:10px 14px 12px}
+.gal figcaption b{display:block;font:700 1.15rem/1.2 var(--f-display)}
+.gal figcaption span{color:var(--muted);font-size:.88rem}
+.note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:28px}
+[hidden]{display:none!important}
 /* iPad */
-@media(min-width:761px) and (max-width:1100px){.grid{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px}article{padding:20px 22px}}
-@media(min-width:761px){aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto}}
+@media (min-width:761px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+@media (min-width:761px) and (max-width:1100px){.grid{grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px}.marques{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* iPhone */
-@media(max-width:760px){
- header{padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:18px}
- header p{font-size:15px}
- nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin:16px -16px 0;padding:4px 22px 8px;scrollbar-width:none}
- nav::-webkit-scrollbar{display:none}
- nav button{flex:none;scroll-snap-align:start}
- main{padding-top:16px}
- .grid{gap:14px}
- aside ul{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:2px 16px 6px;scrollbar-width:none}
- aside ul::-webkit-scrollbar{display:none}
- aside li{flex:none;width:72%;max-width:280px;scroll-snap-align:start}
- aside li button{height:100%;background:rgba(0,0,0,.45);border:1px solid var(--line)}
- article{padding:18px 16px;border-radius:8px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,22,26,.94)}
- .it h3{font-size:19px}
- .star{margin:-8px -8px 0 0}
+@media (max-width:760px){
+ body{padding-top:calc(16px + env(safe-area-inset-top))}
+ header{padding-bottom:18px}h1{font-size:2.4rem}header p{font-size:.95rem}.status{margin-left:0}
+ .tabs{margin:0 -16px 18px;padding:2px 16px 6px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border:0;background:none;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+ .days::-webkit-scrollbar{display:none}
+ .days li{flex:none;width:70%;max-width:260px;scroll-snap-align:start}
+ .day,.days li:last-child .day{height:100%;border:1px solid var(--line);background:var(--panel)}
+ .marques{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 20px;padding:0 16px 4px;scrollbar-width:none}
+ .marques::-webkit-scrollbar{display:none}
+ .marque{flex:none;width:78%;scroll-snap-align:start}
+ .filtres{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+ .filtres::-webkit-scrollbar{display:none}
+ .item .body{padding:14px 16px 16px}.item h4{font-size:1.35rem}
+ .item dl,.card dl{grid-template-columns:minmax(0,1fr)}.item dd{margin-bottom:6px}
+ .ag{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 14px}.ag .d b{font-size:1.9rem}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:no-preference){.day{transition:background .15s}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1>Journal auto</h1>
-<p>L'actualité automobile du jour en quelques minutes : nouveautés, électrique, marché. Chaque info renvoie à sa source.</p>
-<nav><button id="b-ed" aria-pressed="true">Éditions</button><button id="b-ma" aria-pressed="false">Mes marques</button><button id="b-fa" aria-pressed="false">Favoris</button><button id="b-su" aria-pressed="false">Sujets suivis</button><button id="b-se" aria-pressed="false" hidden>La semaine</button><button id="b-ag" aria-pressed="false" hidden>Agenda</button><button id="b-fi" aria-pressed="false" hidden>Hypercars</button><button id="b-ga" aria-pressed="false" hidden>Galerie</button></nav>
-</div></header>
-<main class="w">
-<div id="v-ed" class="grid">
-<aside><input id="q" type="search" placeholder="Chercher (Bugatti, malus…)" aria-label="Chercher dans les éditions"><ul id="list"></ul></aside>
-<article id="ed"><p>Chargement…</p></article>
+<div class="wrap">
+ <header>
+  <h1>Journal auto</h1>
+  <p>L'actualité automobile du jour, archivée et suivie.</p>
+  <span class="status" id="status" role="status">Chargement…</span>
+ </header>
+ <nav class="tabs" aria-label="Rubriques">
+  <a href="#" data-v="journal">Journal</a>
+  <a href="#semaine" data-v="semaine">La semaine</a>
+  <a href="#agenda" data-v="agenda">Agenda</a>
+  <a href="#fiches" data-v="fiches">Fiches hypercars</a>
+  <a href="#favoris" data-v="favoris">Favoris</a>
+  <a href="#galerie" data-v="galerie">Ma galerie</a>
+ </nav>
+
+ <div class="grid view-j" id="v-journal">
+  <aside>
+   <input class="search" id="q" type="search" placeholder="Chercher dans les éditions" aria-label="Chercher dans les éditions">
+   <ul class="days" id="days"></ul>
+  </aside>
+  <main>
+   <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
+   <div class="filtres" id="filtres" role="group" aria-label="Filtrer le journal"></div>
+   <div id="edition"></div>
+   <section class="suivi" id="suivi-sec" hidden><h3>Sujets suivis</h3><div class="suivi-grid" id="suivi"></div></section>
+  </main>
+ </div>
+
+ <section class="view" id="v-semaine" hidden>
+  <h2>Le résumé de la semaine</h2>
+  <p class="lead">Chaque dimanche, les 5 infos les plus importantes des 7 derniers jours.</p>
+  <div class="filtres" id="sem-nav"></div><div id="sem-box"></div>
+ </section>
+ <section class="view" id="v-agenda" hidden>
+  <h2>Agenda des présentations</h2>
+  <p class="lead">Salons, révélations de modèles et livraisons annoncées. Seules les dates confirmées par une source figurent ici.</p>
+  <div class="ag-list" id="ag-list"></div>
+ </section>
+ <section class="view" id="v-fiches" hidden>
+  <h2>Fiches hypercars</h2>
+  <p class="lead">Les chiffres clés des modèles d'exception croisés dans le journal. « Non communiqué » veut dire que la source ne donne pas l'info.</p>
+  <div class="filtres" id="fi-filtres"></div><div class="cards" id="fi-list"></div>
+ </section>
+ <section class="view" id="v-favoris" hidden>
+  <h2>Mes favoris</h2>
+  <p class="lead">Les actualités gardées avec l'étoile ☆. Elles restent dans ce navigateur, sur cet appareil.</p>
+  <div class="cards" id="fav-list"></div>
+ </section>
+ <section class="view" id="v-galerie" hidden>
+  <h2>Ma galerie de spotting</h2>
+  <p class="lead">Mes propres photos de voitures, avec le lieu et la date. Touche une photo pour l'agrandir.</p>
+  <div class="gal" id="gal-list"></div>
+ </section>
+
+ <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : constructeurs et médias cités. <span id="maj"></span></p>
 </div>
-<div id="v-ma" hidden><article><h2>Mes marques</h2><div id="chips" class="chips"></div><div id="ma"></div></article></div>
-<div id="v-fa" hidden><article><h2>Favoris</h2><p class="st">Touche l'étoile d'une actualité pour la garder ici. Tes favoris restent dans ce navigateur.</p><div id="fa"></div></article></div>
-<div id="v-su" hidden><article><h2>Sujets suivis</h2><div id="su"></div></article></div>
-<div id="v-se" hidden><article><h2>Résumé de la semaine</h2><div id="se"></div></article></div>
-<div id="v-ag" hidden><article><h2>Agenda</h2><p class="st">Présentations, salons et dates à venir.</p><div id="ag"></div></article></div>
-<div id="v-ga" hidden><article><h2>Ma galerie</h2><p class="st">Mes propres photos.</p><div id="ga" class="ggrid"></div></article></div>
-<div id="v-fi" hidden><article><h2>Fiches hypercars</h2><div id="fi" class="fgrid"></div></article></div>
-</main>
-<footer class="w"><p>Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. <span id="maj"></span></p></footer>
 <script>
 {
-const R={nouveautes:'Nouveautés',electrique:'Électrique et technologies',marche:'Industrie et marché'};
+const RUB={nouveautes:'Nouveautés',electrique:'Électrique',marche:'Industrie et marché'};
+const MES=['Lamborghini','Koenigsegg','Mansory','Bugatti'];
+const JM=[['Lamborghini',/lamborghini/i],['Ferrari',/ferrari/i],['Bugatti',/bugatti/i],['Koenigsegg',/koenigsegg/i],['Pagani',/pagani/i],['McLaren',/mc ?laren/i],['Mansory',/mansory/i],['Brabus',/brabus/i],['Aston Martin',/aston martin/i],['Rimac',/rimac/i],['Novitec',/novitec/i],['Techart',/techart/i],['Hennessey',/hennessey/i],['Porsche',/porsche/i],['Rolls-Royce',/rolls/i],['Bentley',/bentley/i]];
+const re=m=>(JM.find(x=>x[0]===m)||[0,/$^/])[1];
+const $=id=>document.getElementById(id);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const u=s=>typeof s==='string'&&s.startsWith('https://')?e(s):'';
-const fd=d=>{const[y,m,j]=String(d).split('-').map(Number);if(!y)return e(d);return new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-let D={editions:[],suivi:[]},cur=null;
+const P=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,(m||1)-1,d||1):null};
+const fd=(s,o)=>{const d=P(s);return d?d.toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long',year:'numeric'}):e(s)};
+const court=s=>fd(s,{day:'numeric',month:'short'});
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lus=new Set(LS.get('ja-lus',[])),favs=new Set(LS.get('ja-favs',[]));
-const MARQUES=['Lamborghini','Koenigsegg','Mansory','Bugatti','Pagani','Rimac','McLaren','Ferrari','Aston Martin','Brabus','Novitec','Techart','Hennessey'];
-let marque=null;
-const $=id=>document.getElementById(id);
-function list(){
-  const q=$('q').value.trim().toLowerCase();
-  const eds=D.editions.filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
-  $('list').innerHTML=eds.map(x=>`<li><button data-d="${e(x.date)}" aria-current="${x.date===cur}">${lus.has(x.date)?'':'<span class="new" title="Pas encore lue"></span>'}${e(x.titre||'Édition')}<small>${fd(x.date)}</small></button></li>`).join('')||'<li class="st">Aucun résultat</li>';
+let D={editions:[],suivi:[],agenda:[],fiches:[],semaines:[],galerie:[]},sel=null,f={rub:'',marque:''},fiM='',semSel=null;
+const txt=it=>[it.titre,it.quoi,it.chiffres,it.pourquoi].join(' ');
+const okIt=it=>(!f.rub||it.rubrique===f.rub)&&(!f.marque||re(f.marque).test(txt(it)));
+const actif=()=>!!(f.rub||f.marque);
+const src=x=>u(x.url)?`<a href="${u(x.url)}" target="_blank" rel="noopener">${e(x.source||'Source')}</a>`:e(x.source);
+const favB=k=>`<button class="fav" data-f="${e(k)}" aria-pressed="${favs.has(k)}" aria-label="${favs.has(k)?'Retirer des favoris':'Ajouter aux favoris'}">${favs.has(k)?'★':'☆'}</button>`;
+
+function liste(){
+ const q=$('q').value.trim().toLowerCase();
+ return D.editions.filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!actif()||(x.items||[]).some(okIt)));
 }
-function show(d){
-  const x=D.editions.find(y=>y.date===d);if(!x)return;cur=d;if(!lus.has(d)){lus.add(d);LS.set('ja-lus',[...lus])}
-  const it=(x.items||[]).map((i,n)=>`<div class="it">${star(x.date,n)}<span class="tag">${e(R[i.rubrique]||i.rubrique||'')}</span><h3>${e(i.titre)}</h3>
-<p>${e(i.quoi)}</p>${i.chiffres?`<p><b>Chiffres clés :</b> ${e(i.chiffres)}</p>`:''}${i.pourquoi?`<p><b>Pourquoi ça compte :</b> ${e(i.pourquoi)}</p>`:''}
-<p class="src">Source : ${u(i.url)?`<a href="${u(i.url)}" rel="noopener" target="_blank">${e(i.source||'lien')}</a>`:e(i.source)}</p></div>`).join('');
-  const su=(x.suite||[]).length?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:'';
-  $('ed').innerHTML=`<div class="date">${fd(x.date)}</div><h2>${e(x.titre)}</h2>${(x.essentiel||[]).length?`<ul class="ess">${x.essentiel.map(p=>`<li>${e(p)}</li>`).join('')}</ul>`:''}${it}${su}`;
-  list();
+function jours(){
+ const L=liste();
+ $('days').innerHTML=L.map(x=>`<li><button class="day" data-d="${e(x.date)}" aria-current="${x.date===sel}"><b>${court(x.date)}</b><span>${e(x.titre)}</span>${lus.has(x.date)?'':'<i class="dot" title="Pas encore lue"></i>'}</button></li>`).join('')||'<li class="vide">Aucun résultat</li>';
 }
-function star(d,n){const k=d+'#'+n;return `<button class="star" data-f="${e(k)}" aria-pressed="${favs.has(k)}" aria-label="Favori">${favs.has(k)?'★':'☆'}</button>`}
-function carte(x,i,n){return `<div class="it">${star(x.date,n)}<span class="tag">${fd(x.date)}</span><h3>${e(i.titre)}</h3><p>${e(i.quoi)}</p><p class="src">Source : ${u(i.url)?`<a href="${u(i.url)}" rel="noopener" target="_blank">${e(i.source||'lien')}</a>`:e(i.source)}</p></div>`}
-function tous(){return D.editions.flatMap(x=>(x.items||[]).map((i,n)=>({x,i,n})))}
 function marques(){
-  $('chips').innerHTML=MARQUES.map(m=>`<button data-m="${e(m)}" aria-pressed="${m===marque}">${e(m)}</button>`).join('');
-  const L=tous().filter(({i})=>{const t=[i.titre,i.quoi,i.chiffres,i.pourquoi].join(' ').toLowerCase();return marque?t.includes(marque.toLowerCase()):MARQUES.some(m=>t.includes(m.toLowerCase()))});
-  $('ma').innerHTML=L.map(({x,i,n})=>carte(x,i,n)).join('')||'<p>Rien sur cette marque pour le moment.</p>';
+ const all=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n})));
+ $('marques-sec').hidden=!all.length;
+ $('marques').innerHTML=MES.map(m=>{const L=all.filter(o=>re(m).test(txt(o.it))).slice(0,3);
+  return `<div class="marque"><h3>${e(m)}</h3>${L.length?`<ul>${L.map(o=>`<li><button data-go="${e(o.x.date)}" data-n="${o.n}">${e(o.it.titre)}</button><small>${court(o.x.date)}</small></li>`).join('')}</ul>`:'<p class="rien">Rien de neuf dans les éditions archivées.</p>'}</div>`}).join('');
 }
-function favoris(){const L=tous().filter(({x,n})=>favs.has(x.date+'#'+n));$('fa').innerHTML=L.map(({x,i,n})=>carte(x,i,n)).join('')||'<p>Aucun favori pour le moment.</p>'}
-document.addEventListener('click',ev=>{
-  const f=ev.target.closest('button[data-f]');
-  if(f){const k=f.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);document.querySelectorAll('button[data-f]').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'★':'☆'}});if(!$('v-fa').hidden)favoris();return}
-  const m=ev.target.closest('button[data-m]');if(m){marque=marque===m.dataset.m?null:m.dataset.m;marques()}
-});
+function filtres(){
+ const items=D.editions.flatMap(x=>x.items||[]);
+ const b=(t,n,p,a)=>`<button data-fa="${e(a)}" aria-pressed="${p}">${e(t)}${n!=null?`<small>(${n})</small>`:''}</button>`;
+ let h=b('Tout',null,!actif(),'tout');
+ for(const r in RUB){const n=items.filter(i=>i.rubrique===r).length;if(n)h+=b(RUB[r],n,f.rub===r,'r:'+r)}
+ const ms=JM.map(m=>[m[0],items.filter(i=>m[1].test(txt(i))).length]).filter(m=>m[1]);
+ if(ms.length)h+='<span class="sep"></span>'+ms.map(m=>b(m[0],m[1],f.marque===m[0],'m:'+m[0])).join('');
+ $('filtres').innerHTML=h;
+}
+function edition(){
+ const x=D.editions.find(y=>y.date===sel);
+ if(!x){$('edition').innerHTML='<p class="vide">Aucune édition pour le moment.</p>';return}
+ if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
+ const its=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));
+ $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2></div>
+ ${(x.essentiel||[]).length&&!actif()?`<div class="ess"><h3>L'essentiel</h3><ul>${x.essentiel.map(p=>`<li>${e(p)}</li>`).join('')}</ul></div>`:''}
+ ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
+  ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy">${it.credit?`<figcaption>${e(it.credit)}</figcaption>`:''}</figure>`:''}
+  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
+  <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
+  <p class="src">Source : ${src(it)}</p></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
+ ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
+}
 function suivi(){
-  $('su').innerHTML=D.suivi.map(s=>`<div class="suj"><span class="st">${e(R[s.rubrique]||'')} · ${s.statut==='clos'?'terminé':'en cours'} · mis à jour le ${e(s.maj)}</span><h3>${e(s.sujet)}</h3><ol>${(s.entrees||[]).map(n=>`<li><b>${e(n.date)}</b> : ${e(n.texte)}</li>`).join('')}</ol></div>`).join('')||'<p>Aucun sujet suivi.</p>';
+ const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' '))));
+ $('suivi-sec').hidden=!L.length;
+ $('suivi').innerHTML=L.map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span><h4>${e(t.sujet)}</h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
 }
-const V=['ed','ma','fa','su','se','ag','fi','ga'];
-function view(v){for(const k of V){$('v-'+k).hidden=k!==v;$('b-'+k).setAttribute('aria-pressed',k===v)}if(v==='ma')marques();if(v==='fa')favoris()}
-for(const k of V)$('b-'+k).addEventListener('click',()=>view(k));
-const lien=(x)=>u(x.url)?`<a href="${u(x.url)}" rel="noopener" target="_blank">${e(x.source||'source')}</a>`:e(x.source);
-function extra(j){
-  const se=Array.isArray(j.semaines)?j.semaines:[],ag=Array.isArray(j.agenda)?j.agenda:[],fi=Array.isArray(j.fiches)?j.fiches:[];
-  const auj=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
-  const agf=ag.filter(a=>(a.fin||a.date||'')>=auj);
-  $('b-se').hidden=!se.length;$('b-ag').hidden=!agf.length;$('b-fi').hidden=!fi.length;
-  $('se').innerHTML=se.map(w=>`<div class="suj"><span class="st">Du ${fd(w.du)} au ${fd(w.au)}</span><h3>${e(w.titre)}</h3><ol>${(w.top||[]).map(t=>`<li><b>${e(t.titre)}</b> : ${e(t.texte)} <span class="src">(${lien(t)})</span></li>`).join('')}</ol>${w.note?`<p>${e(w.note)}</p>`:''}</div>`).join('');
-  $('ag').innerHTML=agf.map(a=>`<div class="suj"><span class="st">${fd(a.date)}${a.fin&&a.fin!==a.date?' → '+fd(a.fin):''}${a.lieu?' · '+e(a.lieu):''}</span><h3>${e(a.titre)}</h3>${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${lien(a)}</p></div>`).join('');
-  const ga=Array.isArray(j.galerie)?j.galerie:[];$('b-ga').hidden=!ga.length;
-  $('ga').innerHTML=ga.filter(g=>/^photos\/[A-Za-z0-9_-]+\.jpg$/.test(g.photo||'')).map(g=>`<figure><img src="${e(g.photo)}" alt="${e(g.voiture)}" loading="lazy"><figcaption><b>${e(g.voiture)}</b>${g.lieu?' · '+e(g.lieu):''}<br><span class="st">${g.date?fd(g.date):''}</span></figcaption></figure>`).join('');
-  const F=[['puissance','Puissance'],['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
-  $('fi').innerHTML=fi.map(f=>`<div class="fc"><span class="st">${e(f.marque)}</span><h3>${e(f.modele)}</h3><dl>${F.filter(([k])=>f[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(f[k])}</dd>`).join('')}</dl><p class="src">${lien(f)}</p></div>`).join('');
+function journal(){const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
+
+function semaine(){
+ const S=D.semaines;
+ if(!S.length){$('sem-nav').innerHTML='';$('sem-box').innerHTML='<p class="vide">Le premier résumé arrive dimanche matin.</p>';return}
+ if(!S.some(w=>w.id===semSel))semSel=S[0].id;
+ $('sem-nav').innerHTML=S.map(w=>`<button data-sem="${e(w.id)}" aria-pressed="${w.id===semSel}">Du ${court(w.du)} au ${court(w.au)}</button>`).join('');
+ const w=S.find(x=>x.id===semSel);
+ $('sem-box').innerHTML=`<h3 class="sec-t">${e(w.titre)}</h3><ol class="sem-top">${(w.top||[]).map(t=>`<li><div><h4>${e(t.titre)}</h4><p>${e(t.texte)}</p><p class="src">${t.date?court(t.date)+' · ':''}${src(t)}</p></div></li>`).join('')}</ol>${w.note?`<p class="note">${e(w.note)}</p>`:''}`;
 }
-$('q').addEventListener('input',list);
-$('list').addEventListener('click',ev=>{const b=ev.target.closest('button[data-d]');if(b){show(b.dataset.d);b.scrollIntoView({block:'nearest',inline:'nearest'});if(innerWidth<760)$('ed').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+function agenda(){
+ const d=new Date(),auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const L=D.agenda.filter(a=>(a.fin||a.date||'')>=auj);
+ $('ag-list').innerHTML=L.map(a=>{const p=P(a.date);return `<div class="ag"><div class="d"><b>${p?p.getDate():'?'}</b><span>${p?p.toLocaleDateString('fr-FR',{month:'short'}):''}</span></div><div>
+ <span class="chip nouveautes">${e(a.type||a.marque||'')}</span><h4>${e(a.titre)}</h4>${a.fin&&a.fin!==a.date?`<p class="quand">Jusqu'au ${fd(a.fin)}</p>`:`<p class="quand">${fd(a.date)}</p>`}
+ ${a.lieu?`<p>${e(a.lieu)}</p>`:''}${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${src(a)}</p></div></div>`}).join('')||'<p class="vide">Aucune date à venir pour le moment.</p>';
+}
+function fiches(){
+ const marq=[...new Set(D.fiches.map(x=>x.marque).filter(Boolean))];
+ $('fi-filtres').innerHTML=marq.length>1?[`<button data-fi="" aria-pressed="${!fiM}">Toutes</button>`,...marq.map(m=>`<button data-fi="${e(m)}" aria-pressed="${fiM===m}">${e(m)}</button>`)].join(''):'';
+ const F=[['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
+ $('fi-list').innerHTML=D.fiches.filter(x=>!fiM||x.marque===fiM).map(x=>`<div class="card"><span class="chip nouveautes">${e(x.marque)}</span><h4>${e(x.modele)}</h4>${x.puissance?`<div class="big">${e(x.puissance)}</div>`:''}
+ <dl>${F.filter(([k])=>x[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(x[k])}</dd>`).join('')}</dl><p class="meta">${x.maj?'Mis à jour le '+court(x.maj)+' · ':''}${src(x)}</p></div>`).join('')||'<p class="vide">Aucune fiche pour le moment.</p>';
+}
+function favoris(){
+ const L=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n}))).filter(o=>favs.has(o.x.date+'#'+o.n));
+ $('fav-list').innerHTML=L.map(({x,it,n})=>`<div class="card">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||'')}</span><h4>${e(it.titre)}</h4><p>${e(it.quoi)}</p><p class="meta">${court(x.date)} · ${src(it)}</p></div>`).join('')||'<p class="vide">Aucun favori pour le moment. Touche l\'étoile ☆ d\'une actualité pour la garder ici.</p>';
+}
+function galerie(){
+ $('gal-list').innerHTML=D.galerie.filter(g=>/^photos\/[A-Za-z0-9_-]+\.jpg$/.test(g.photo||'')).map(g=>`<figure><img src="${e(g.photo)}" alt="${e(g.voiture)}" loading="lazy"><figcaption><b>${e(g.voiture)}</b><span>${[g.lieu?e(g.lieu):'',g.date?fd(g.date):''].filter(Boolean).join(' · ')}</span></figcaption></figure>`).join('')||'<p class="vide">Pas encore de photo dans la galerie.</p>';
+}
+const VUES={journal,semaine,agenda,fiches,favoris,galerie};
+function route(){
+ const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
+ for(const n in VUES){$('v-'+n).hidden=n!==k}
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ VUES[k]();
+}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});
+$('q').addEventListener('input',()=>{jours();const L=liste();if(L[0]&&!L.some(x=>x.date===sel)){sel=L[0].date;edition()}});
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.f!==undefined){const k=t.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);
+  document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'★':'☆'}});if(location.hash==='#favoris')favoris();return}
+ if(t.dataset.d){sel=t.dataset.d;jours();edition();t.scrollIntoView({block:'nearest',inline:'nearest'});if(innerWidth<=760)$('edition').scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.go){f={rub:'',marque:''};sel=t.dataset.go;journal();document.getElementById('it-'+t.dataset.go+'-'+t.dataset.n)?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.dataset.fa){const a=t.dataset.fa;if(a==='tout')f={rub:'',marque:''};else if(a.startsWith('r:')){const r=a.slice(2);f.rub=f.rub===r?'':r}else{const m=a.slice(2);f.marque=f.marque===m?'':m}journal();return}
+ if(t.dataset.sem){semSel=t.dataset.sem;semaine();return}
+ if(t.dataset.fi!==undefined){fiM=t.dataset.fi;fiches();return}
+});
+$('gal-list').addEventListener('click',ev=>{const fg=ev.target.closest('figure');if(fg&&ev.target.tagName==='IMG')fg.classList.toggle('grand')});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  D={editions:Array.isArray(j.editions)?j.editions:[],suivi:Array.isArray(j.suivi)?j.suivi:[]};
-  $('maj').textContent=j.maj?`Dernière mise à jour : ${j.maj}.`:'';
-  suivi();extra(j);
-  if(D.editions[0])show(D.editions[0].date);else{$('ed').innerHTML='<p>Aucune édition pour le moment.</p>';list()}
-}).catch(()=>{$('ed').innerHTML='<p>Impossible de charger les éditions. Réessaie dans un instant.</p>'});
+ for(const k in D)if(Array.isArray(j[k]))D[k]=j[k];
+ sel=D.editions[0]?.date??null;
+ $('status').textContent=D.editions.length+' édition'+(D.editions.length>1?'s':'');
+ $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
+ route();
+}).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 }
 </script>
 </body>
