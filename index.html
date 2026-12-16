@@ -181,6 +181,14 @@ header{align-items:center}
 .sw[aria-checked=true]{background:linear-gradient(90deg,#9e0000,var(--accent))}
 .sw[aria-checked=true]::after{content:'✓';transform:translateX(32px)}
 .sw:disabled{opacity:.6}
+.cmp{margin:0 0 26px}.cmp-sel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.cmp-sel select{width:100%;min-width:0;min-height:48px;font:600 16px var(--f-body);padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:2px}
+.cmp-sel span{font:italic 900 1.4rem var(--f-display);color:var(--accent)}
+.cmp-t{width:100%;border-collapse:collapse;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);table-layout:fixed}
+.cmp-t th,.cmp-t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95rem}
+.cmp-t thead th{font:600 .8rem var(--f-body);color:var(--muted);text-transform:uppercase}.cmp-t thead b{display:block;font:italic 800 1.15rem var(--f-display);color:var(--fg)}
+.cmp-t tbody th{width:28%;color:var(--muted);font-weight:600}.cmp-t td.win{color:var(--accent);font-weight:800}
+.sem-top details summary{cursor:pointer;list-style:none}.sem-top details summary::-webkit-details-marker{display:none}.sem-top details summary h4{display:inline}
 </style>
 </head>
 <body>
@@ -217,7 +225,7 @@ header{align-items:center}
 
  <section class="view" id="v-semaine" hidden>
   <h2>Le résumé de la semaine</h2>
-  <p class="lead">Chaque dimanche, les 5 infos les plus importantes des 7 derniers jours.</p>
+  <p class="lead">Les 5 infos à retenir de la semaine. Touche une ligne pour le détail.</p>
   <div class="filtres" id="sem-nav"></div><div id="sem-box"></div>
  </section>
  <section class="view" id="v-agenda" hidden>
@@ -228,6 +236,7 @@ header{align-items:center}
  <section class="view" id="v-fiches" hidden>
   <h2>Fiches hypercars</h2>
   <p class="lead">Les chiffres clés des modèles d'exception croisés dans le journal. « Non communiqué » veut dire que la source ne donne pas l'info.</p>
+  <div class="cmp" id="cmp"><h3 class="sec-t">Comparer 2 hypercars</h3><div class="cmp-sel"><select id="cmp-a" aria-label="Première voiture"></select><span>VS</span><select id="cmp-b" aria-label="Deuxième voiture"></select></div><div id="cmp-box"></div></div>
   <div class="filtres" id="fi-filtres"></div><div class="cards" id="fi-list"></div>
  </section>
  <section class="view" id="v-favoris" hidden>
@@ -319,9 +328,8 @@ function filtres(){
  const items=D.editions.flatMap(x=>x.items||[]);
  const b=(t,n,p,a)=>`<button data-fa="${e(a)}" aria-pressed="${p}">${e(t)}${n!=null?`<small>(${n})</small>`:''}</button>`;
  let h=b('Tout',null,!actif(),'tout');
- for(const r in RUB){const n=items.filter(i=>i.rubrique===r).length;if(n)h+=b(RUB[r],n,f.rub===r,'r:'+r)}
  const ms=JM.map(m=>[m[0],items.filter(i=>m[1].test(txt(i))).length]).filter(m=>m[1]);
- if(ms.length)h+='<span class="sep"></span>'+ms.map(m=>b(m[0],m[1],f.marque===m[0],'m:'+m[0])).join('');
+ if(ms.length)h+=ms.map(m=>b(m[0],m[1],f.marque===m[0],'m:'+m[0])).join('');
  $('filtres').innerHTML=h;
 }
 function edition(){
@@ -351,7 +359,7 @@ function semaine(){
  if(!S.some(w=>w.id===semSel))semSel=S[0].id;
  $('sem-nav').innerHTML=S.map(w=>`<button data-sem="${e(w.id)}" aria-pressed="${w.id===semSel}">Du ${court(w.du)} au ${court(w.au)}</button>`).join('');
  const w=S.find(x=>x.id===semSel);
- $('sem-box').innerHTML=`<h3 class="sec-t">${e(w.titre)}</h3><ol class="sem-top">${(w.top||[]).map(t=>`<li><div><h4>${e(t.titre)}</h4><p>${e(t.texte)}</p><p class="src">${t.date?court(t.date)+' · ':''}${src(t)}</p></div></li>`).join('')}</ol>${w.note?`<p class="note">${e(w.note)}</p>`:''}`;
+ $('sem-box').innerHTML=`<h3 class="sec-t">${e(w.titre)}</h3><ol class="sem-top">${(w.top||[]).slice(0,5).map(t=>`<li><details><summary><h4>${e(t.titre)}</h4></summary><p>${e(t.texte)}</p><p class="src">${t.date?court(t.date)+' · ':''}${src(t)}</p></details></li>`).join('')}</ol>`;
 }
 function agenda(){
  const d=new Date(),auj=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -361,12 +369,24 @@ function agenda(){
  ${a.lieu?`<p>${e(a.lieu)}</p>`:''}${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${src(a)}</p></div></div>`}).join('')||'<p class="vide">Aucune date à venir pour le moment.</p>';
 }
 function fiches(){
+ cmp();
  const marq=[...new Set(D.fiches.map(x=>x.marque).filter(Boolean))];
  $('fi-filtres').innerHTML=marq.length>1?[`<button data-fi="" aria-pressed="${!fiM}">Toutes</button>`,...marq.map(m=>`<button data-fi="${e(m)}" aria-pressed="${fiM===m}">${e(m)}</button>`)].join(''):'';
  const F=[['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
  $('fi-list').innerHTML=D.fiches.filter(x=>!fiM||x.marque===fiM).map(x=>`<div class="card"><span class="chip nouveautes">${e(x.marque)}</span><h4>${e(x.modele)}</h4>${x.puissance?`<div class="big">${e(x.puissance)}</div>`:''}
  <dl>${F.filter(([k])=>x[k]).map(([k,l])=>`<dt>${l}</dt><dd>${e(x[k])}</dd>`).join('')}</dl><p class="meta">${x.maj?'Mis à jour le '+court(x.maj)+' · ':''}${src(x)}</p></div>`).join('')||'<p class="vide">Aucune fiche pour le moment.</p>';
 }
+function cmp(){
+ const F=D.fiches;$('cmp').hidden=F.length<2;if(F.length<2)return;
+ const opt=i=>F.map((x,k)=>`<option value="${k}"${k===i?' selected':''}>${e(x.marque+' '+x.modele)}</option>`).join('');
+ const a=+($('cmp-a').value||0),b=+($('cmp-b').value||1);$('cmp-a').innerHTML=opt(a);$('cmp-b').innerHTML=opt(b);
+ const A=F[a],B=F[b],L=[['puissance','Puissance'],['moteur','Moteur'],['prix','Prix'],['exemplaires','Exemplaires'],['autres','À savoir']];
+ const n=v=>{const m=String(v||'').replace(/\s/g,'').match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):NaN};
+ $('cmp-box').innerHTML=`<table class="cmp-t"><thead><tr><th></th><th>${e(A.marque)}<b>${e(A.modele)}</b></th><th>${e(B.marque)}<b>${e(B.modele)}</b></th></tr></thead><tbody>${L.filter(([k])=>A[k]||B[k]).map(([k,l])=>{
+  const x=n(A[k]),y=n(B[k]);const wa=k==='puissance'&&x>y,wb=k==='puissance'&&y>x;
+  return `<tr><th>${l}</th><td${wa?' class="win"':''}>${e(A[k]||'Non communiqué')}</td><td${wb?' class="win"':''}>${e(B[k]||'Non communiqué')}</td></tr>`}).join('')}</tbody></table>`;
+}
+document.addEventListener('change',ev=>{if(ev.target.id==='cmp-a'||ev.target.id==='cmp-b')cmp()});
 function favoris(){
  const L=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n}))).filter(o=>favs.has(o.x.date+'#'+o.n));
  $('fav-list').innerHTML=L.map(({x,it,n})=>`<div class="card">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||'')}</span><h4>${e(it.titre)}</h4><p>${e(it.quoi)}</p><p class="meta">${court(x.date)} · ${src(it)}</p></div>`).join('')||'<p class="vide">Aucun favori pour le moment. Touche l\'étoile ☆ d\'une actualité pour la garder ici.</p>';
