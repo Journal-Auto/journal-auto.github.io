@@ -199,7 +199,6 @@ header{align-items:center}
   <a href="#favoris" data-v="favoris">Favoris</a>
   <a href="#reve" data-v="reve" id="t-reve">Ma voiture de rêve<span class="bdg" id="reve-bdg" hidden></span></a>
   <a href="#quiz" data-v="quiz">Quiz</a>
-  <a href="#galerie" data-v="galerie">Ma galerie</a>
   <a href="#perso" data-v="perso" id="t-perso" hidden>iPhone &amp; sneakers</a>
  </nav>
 
@@ -235,11 +234,6 @@ header{align-items:center}
   <h2>Mes favoris</h2>
   <p class="lead">Les actualités gardées avec l'étoile ☆. Elles restent dans ce navigateur, sur cet appareil.</p>
   <div class="cards" id="fav-list"></div>
- </section>
- <section class="view" id="v-galerie" hidden>
-  <h2>Ma galerie de spotting</h2>
-  <p class="lead">Mes propres photos de voitures, avec le lieu et la date. Touche une photo pour l'agrandir.</p>
-  <div class="gal" id="gal-list"></div>
  </section>
 
  <section class="view" id="v-reve" hidden>
@@ -377,9 +371,6 @@ function favoris(){
  const L=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n}))).filter(o=>favs.has(o.x.date+'#'+o.n));
  $('fav-list').innerHTML=L.map(({x,it,n})=>`<div class="card">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||'')}</span><h4>${e(it.titre)}</h4><p>${e(it.quoi)}</p><p class="meta">${court(x.date)} · ${src(it)}</p></div>`).join('')||'<p class="vide">Aucun favori pour le moment. Touche l\'étoile ☆ d\'une actualité pour la garder ici.</p>';
 }
-function galerie(){
- $('gal-list').innerHTML=D.galerie.filter(g=>/^photos\/[A-Za-z0-9_-]+\.jpg$/.test(g.photo||'')).map(g=>`<figure><img src="${e(g.photo)}" alt="${e(g.voiture)}" loading="lazy"><figcaption><b>${e(g.voiture)}</b><span>${[g.lieu?e(g.lieu):'',g.date?fd(g.date):''].filter(Boolean).join(' · ')}</span></figcaption></figure>`).join('')||'<p class="vide">Pas encore de photo dans la galerie.</p>';
-}
 let PERSO={iphone:[],sneakers:[]};
 function carteP(x,quand){return `<div class="card"><span class="chip nouveautes">${quand}</span><h4>${e(x.titre)}</h4><p>${e(x.quoi)}</p>${x.chiffres?`<p class="big" style="font-size:1.1rem">${e(x.chiffres)}</p>`:''}${x.pourquoi?`<p class="meta">${e(x.pourquoi)}</p>`:''}<p class="meta">${src(x)}</p></div>`}
 function perso(){
@@ -433,7 +424,7 @@ function theme(t){const r=document.documentElement;if(t==='auto')delete r.datase
  const c=t==='dark'?'#0C0D0F':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#0C0D0F';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
 theme(LS.get('ja-theme','auto'));
 $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
-const VUES={journal,semaine,agenda,fiches,favoris,galerie,perso,quiz,reve};
+const VUES={journal,semaine,agenda,fiches,favoris,perso,quiz,reve};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
@@ -452,7 +443,6 @@ document.addEventListener('click',ev=>{
  if(t.dataset.sem){semSel=t.dataset.sem;semaine();return}
  if(t.dataset.fi!==undefined){fiM=t.dataset.fi;fiches();return}
 });
-$('gal-list').addEventListener('click',ev=>{const fg=ev.target.closest('figure');if(fg&&ev.target.tagName==='IMG')fg.classList.toggle('grand')});
 function prefsPhilippe(){return LS.get('ja-pref-philippe',null)}
 function appliquer(){
  const U=user&&USERS[user];
