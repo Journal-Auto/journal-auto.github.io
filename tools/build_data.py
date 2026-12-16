@@ -52,6 +52,9 @@ for _id, d in lire(sys.argv[1]):
         "suite": [{"sujet": s(x.get("sujet")), "texte": s(x.get("texte"))} for x in d.get("suite") or [] if isinstance(x, dict)],
     })
 eds.sort(key=lambda e: e["date"] or "", reverse=True)
+# Demandé par Elliot : le site ne garde que les éditions du dernier mois (31 jours), pour rester rapide.
+_limite = (datetime.datetime.now(ZoneInfo("Europe/Paris")).date() - datetime.timedelta(days=31)).isoformat()
+eds = [e for e in eds if (e["date"] or "") >= _limite]
 
 suivi = []
 for _id, d in lire(sys.argv[2]):
