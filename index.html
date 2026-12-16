@@ -273,7 +273,7 @@ const RUB={nouveautes:'Nouveautés',electrique:'Électrique',marche:'Industrie e
 const USERS={elliot:{nom:'Elliot',marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'],perso:true},philippe:{nom:'Philippe',perso:false}};
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
 let user=null,MES=[],extraRe={};
-const JM=[['Lamborghini',/lamborghini/i],['Ferrari',/ferrari/i],['Bugatti',/bugatti/i],['Koenigsegg',/koenigsegg/i],['Pagani',/pagani/i],['McLaren',/mc ?laren/i],['Mansory',/mansory/i],['Brabus',/brabus/i],['Aston Martin',/aston martin/i],['Rimac',/rimac/i],['Novitec',/novitec/i],['Techart',/techart/i],['Hennessey',/hennessey/i],['Porsche',/porsche/i],['Rolls-Royce',/rolls/i],['Bentley',/bentley/i]];
+const JM=[['Lamborghini',/lamborghini/i],['Ferrari',/ferrari/i],['Bugatti',/bugatti/i],['Koenigsegg',/koenigsegg/i],['Pagani',/pagani/i],['McLaren',/mc ?laren/i],['Mansory',/mansory/i],['Brabus',/brabus/i],['Aston Martin',/aston martin/i],['Rimac',/rimac/i],['Novitec',/novitec/i],['Techart',/techart/i],['Hennessey',/hennessey/i],['Porsche',/porsche/i],['Rolls-Royce',/rolls/i],['Bentley',/bentley/i],['Mercedes',/mercedes/i],['BMW',/\bbmw\b/i],['Audi',/\baudi\b/i],['Volkswagen',/volkswagen|\bvw\b/i],['Renault',/renault/i],['Peugeot',/peugeot/i],['Citroën',/citro[eë]n/i],['Dacia',/dacia/i],['Alpine',/\balpine\b/i],['Toyota',/toyota/i],['Nissan',/nissan/i],['Honda',/honda/i],['Mazda',/mazda/i],['Tesla',/tesla/i],['BYD',/\bbyd\b/i],['Hyundai',/hyundai/i],['Kia',/\bkia\b/i],['Ford',/\bford\b/i],['Fiat',/\bfiat\b/i],['Skoda',/[sš]koda/i],['Volvo',/volvo/i],['Opel',/\bopel\b/i]];
 const re=m=>(JM.find(x=>x[0]===m)||[0,extraRe[m]||/$^/])[1];
 const $=id=>document.getElementById(id);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -403,7 +403,7 @@ function reveListe(){
 function reveBadge(){const vu=new Set(LS.get(rKey('-vu'),[]));const n=reveListe().filter(o=>!vu.has(o.k)).length;const b=$('reve-bdg');b.hidden=!n;b.textContent=n}
 function reve(){
  const m=LS.get(rKey(''),'');
- $('reve-dl').innerHTML=[...new Set(D.fiches.map(f=>(f.marque+' '+f.modele).trim()))].map(v=>`<option value="${e(v)}">`).join('');
+ $('reve-dl').innerHTML=[...new Set([...D.fiches.map(f=>(f.marque+' '+f.modele).trim()),...JM.map(m=>m[0])])].map(v=>`<option value="${e(v)}">`).join('');
  if(document.activeElement!==$('reve-in'))$('reve-in').value=m;
  if(!m){$('reve-box').innerHTML='<p class="vide">Écris le nom de ta voiture de rêve au-dessus (ou choisis-la dans la liste), puis touche « Choisir ».</p>';reveBadge();return}
  const L=reveListe(),vu=new Set(LS.get(rKey('-vu'),[]));
