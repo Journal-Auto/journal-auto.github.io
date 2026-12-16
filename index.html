@@ -12,7 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal auto">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Saira:wght@400;500;600;700&display=swap">
 <style>
@@ -117,6 +119,9 @@ header p{margin:0;color:var(--muted)}
 .gal figcaption span{color:var(--muted);font-size:.88rem}
 .note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:28px}
 [hidden]{display:none!important}
+header{align-items:center}
+.logo{width:60px;height:60px;flex:none;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (max-width:760px){.logo{width:46px;height:46px;border-radius:11px}}
 .theme{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:1.5px solid var(--line);background:var(--panel);color:var(--fg);font:italic 700 .85rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
 .qz{display:grid;gap:14px}
 .qq{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
@@ -167,6 +172,7 @@ header p{margin:0;color:var(--muted)}
 <body>
 <div class="wrap">
  <header>
+  <img class="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
