@@ -470,6 +470,9 @@ $('p-pas-moi').addEventListener('click',()=>{$('ov-pref').hidden=true;user=null;
 fetch('perso.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(Array.isArray(j.iphone))PERSO.iphone=j.iphone;if(Array.isArray(j.sneakers))PERSO.sneakers=j.sneakers;if(location.hash==='#perso')perso()}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  for(const k in D)if(Array.isArray(j[k]))D[k]=j[k];
+ fetch('fiches-complement.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{D.fiches.forEach(f=>{const x=c[f.marque+'|'+f.modele];if(!x)return;
+  const aj=['puissance','moteur','prix','exemplaires'].filter(k=>!f[k]&&x[k]);aj.forEach(k=>f[k]=String(x[k]));
+  if(aj.length&&x.sources&&x.sources!=='—')f.source=(f.source||'')+' · compléments : '+x.sources});if(location.hash==='#fiches')fiches()}).catch(()=>{});
  sel=D.editions[0]?.date??null;
  $('status').textContent=D.editions.length+' édition'+(D.editions.length>1?'s':'');
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
