@@ -133,7 +133,6 @@ header{align-items:center}
  h1{font-size:2.1rem}
  header p{flex-basis:100%;font-size:.9rem}
  .status{flex-basis:100%;font-size:.85rem}
- .tabs{display:none}
  .bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;
   background:color-mix(in srgb,var(--panel) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px 4px}
@@ -197,7 +196,6 @@ header{align-items:center}
 <body>
 <div class="wrap">
  <header>
-  <img class="logo" src="logo.svg" alt="" width="64" height="64">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button></span>
@@ -275,7 +273,6 @@ header{align-items:center}
  <button type="button" id="s-qui"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Changer de profil</button>
 </div>
 <div class="ov" id="ov-login" hidden><form class="box" id="f-login">
- <img class="logo" src="logo.svg" alt="" width="72" height="72" style="width:72px;height:72px">
  <h2>Journal auto</h2><p>Qui es-tu ?</p>
  <input id="nom" class="search" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required>
  <button class="go" type="submit">Entrer</button>
