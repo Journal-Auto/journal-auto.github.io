@@ -287,6 +287,7 @@ header{align-items:center}
  <div class="filtres" id="pref-ch"></div>
  <input id="pref-autre" class="search" placeholder="Autres marques ou modèles, séparés par des virgules" aria-label="Autres marques ou modèles">
  <button class="go" type="submit">C'est parti</button>
+ <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Je ne suis pas Philippe</button></p>
 </form></div>
 <script>
 {
@@ -445,6 +446,8 @@ $('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=norm($('
 $('b-invite').addEventListener('click',()=>{user=null;LS.set('ja-user','invite');$('ov-login').hidden=true;appliquer()});
 $('b-qui').addEventListener('click',()=>{$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
 $('b-pref').addEventListener('click',prefForm);
+$('p-plus-tard').addEventListener('click',()=>{$('ov-pref').hidden=true;sessionStorage.setItem('ja-pref-later','1');appliquer()});
+$('p-pas-moi').addEventListener('click',()=>{$('ov-pref').hidden=true;user=null;LS.set('ja-user',null);$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
 const fermer=()=>{document.body.classList.remove('ouvert');$('b-plus').setAttribute('aria-expanded','false')};
 $('b-plus').addEventListener('click',()=>{const o=document.body.classList.toggle('ouvert');$('b-plus').setAttribute('aria-expanded',o)});
 $('voile').addEventListener('click',fermer);
@@ -460,7 +463,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('status').textContent=D.editions.length+' édition'+(D.editions.length>1?'s':'');
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
- if(user==='philippe'&&!prefsPhilippe())prefForm();
+ let later=false;try{later=sessionStorage.getItem('ja-pref-later')==='1'}catch{}
+ if(user==='philippe'&&!prefsPhilippe()&&!later)prefForm();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 }
 </script>
