@@ -1,0 +1,21 @@
+"""Récupère la photo (og:image) d'un article pour une nouveauté sans photo.
+Usage : python3 -I og_photo.py <url article> <sortie .jpg> <credits.json> <clé AAAA-MM-JJ-n>
+Ne contourne aucun refus : si le site répond 403 ou n'a pas d'og:image, on abandonne."""
+import sys, re, html, subprocess, io, json, os
+from PIL import Image
+url, out, cred, key = sys.argv[1:5]
+if not url.startswith("https://"): sys.exit("url non https")
+r = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", "Mozilla/5.0", "-w", "\\n%{http_code}", url], capture_output=True).stdout.decode("utf-8", "ignore")
+page, code = r.rsplit("\n", 1)
+if code != "200": sys.exit("refus " + code)
+m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)', page) or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', page)
+if not m: sys.exit("pas d'og:image")
+img = html.unescape(m.group(1))
+if not img.startswith("https://"): sys.exit("image non https")
+raw = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", "Mozilla/5.0", img], capture_output=True).stdout
+im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1200, 1200))
+c = Image.new("RGB", im.size); c.paste(im); c.save(out, "JPEG", quality=82, optimize=True)
+try: d = json.load(open(cred, encoding="utf-8"))
+except Exception: d = {}
+d[key] = re.sub(r"^www\.", "", url.split("/")[2]); json.dump(d, open(cred, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("OK", c.size)

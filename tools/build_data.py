@@ -4,6 +4,10 @@ Les trois derniers fichiers sont facultatifs (mettre - pour en sauter un).
 On ne garde que le texte (pas de photos, pas de spots, aucun identifiant)."""
 import json, sys, datetime, os, re
 SITE = os.path.dirname(os.path.abspath(sys.argv[3]))
+try:
+    CREDITS = json.load(open(os.path.join(SITE, "photos-actu", "credits.json"), encoding="utf-8"))
+except Exception:
+    CREDITS = {}
 
 def lire(path):
     out = []
@@ -33,10 +37,12 @@ for _id, d in lire(sys.argv[1]):
             continue
         x = {k: s(it.get(k)) for k in ("rubrique", "titre", "quoi", "chiffres", "pourquoi", "source")} | {"url": url(it.get("url"))}
         im = it.get("image")
-        if it.get("rubrique") == "nouveautes" and isinstance(im, str) and re.fullmatch(r"[0-9-]{1,20}", im) \
+        if not (isinstance(im, str) and re.fullmatch(r"[0-9-]{1,20}", im)):
+            im = "%s-%d" % (str(d.get("date") or _id)[:10], len(items))
+        if it.get("rubrique") == "nouveautes" and re.fullmatch(r"[0-9-]{1,20}", im) \
                 and os.path.exists(os.path.join(SITE, "photos-actu", im + ".jpg")):
             x["photo"] = "photos-actu/" + im + ".jpg"
-            x["credit"] = s(it.get("credit_photo"), 200)
+            x["credit"] = s(it.get("credit_photo"), 200) or (("Photo : via " + CREDITS[im]) if im in CREDITS else None)
         items.append(x)
     eds.append({
         "date": s(d.get("date") or _id, 10),
