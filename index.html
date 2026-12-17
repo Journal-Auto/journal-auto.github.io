@@ -228,6 +228,7 @@ header{align-items:center}
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
   <a href="#favoris" data-v="favoris">Top &amp; favoris</a>
   <a href="#quiz" data-v="quiz">Quiz</a>
+  <a href="jeu.html">Course 🏁</a>
   <a href="#perso" data-v="perso" id="t-perso" hidden>iPhone &amp; sneakers</a>
  </nav>
 
@@ -402,7 +403,8 @@ function cmp(){
   const x=n(A[k]),y=n(B[k]);const wa=k==='puissance'&&x>y,wb=k==='puissance'&&y>x;
   return `<tr><th>${l}</th><td${wa?' class="win"':''}>${e(A[k]||'Non communiqué')}</td><td${wb?' class="win"':''}>${e(B[k]||'Non communiqué')}</td></tr>`}).join('')}${A.z100||B.z100?`<tr><th>0 à 100 km/h</th><td${A.z100&&(!B.z100||A.z100<B.z100)?' class="win"':''}>${A.z100?e(A.z100t):'Non publié'}</td><td${B.z100&&(!A.z100||B.z100<A.z100)?' class="win"':''}>${B.z100?e(B.z100t):'Non publié'}</td></tr>`:''}</tbody></table>
  ${A.z100&&B.z100?`<div class="race" id="race"><div class="race-h"><b>Chrono 0 à 100 km/h</b><button type="button" id="race-go">Lancer la course 🏁</button></div>
- ${[A,B].map((x,i)=>`<div class="lane"><span class="nm">${e(x.modele)}</span><div class="track"><i class="car c${i}" data-t="${x.z100}">🏎</i></div><span class="tm" id="tm${i}">–</span></div>`).join('')}<p class="meta" id="race-res">Temps réels annoncés par les constructeurs, joués en vrai temps.</p></div>`:''}`;
+ ${[A,B].map((x,i)=>`<div class="lane"><span class="nm">${e(x.modele)}</span><div class="track"><i class="car c${i}" data-t="${x.z100}">🏎</i></div><span class="tm" id="tm${i}">–</span></div>`).join('')}<p class="meta" id="race-res">Temps réels annoncés par les constructeurs, joués en vrai temps.</p></div>`:''}
+ <p class="meta"><a href="jeu.html?f=${encodeURIComponent(A.marque+'|'+A.modele)}">🏁 Conduire la ${e(A.modele)} sur le circuit</a></p>`;
 }
 document.addEventListener('change',ev=>{if(ev.target.id==='cmp-a'||ev.target.id==='cmp-b')cmp()});
 document.addEventListener('click',ev=>{if(ev.target.id!=='race-go')return;const b=ev.target;b.disabled=true;$('race-res').textContent='3… 2… 1…';
@@ -500,7 +502,7 @@ $('f-pref').addEventListener('submit',ev=>{ev.preventDefault();
  if(!marques.length&&!autres.length){$('pref-autre').placeholder='Choisis au moins une marque';return}
  LS.set('ja-pref-philippe',{marques,autres});$('ov-pref').hidden=true;appliquer()});
 $('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=norm($('nom').value);
- if(!USERS[k]){$('err').textContent='Je ne connais pas ce prénom. Essaie Elliot ou Philippe, ou continue sans compte.';return}
+ if(!USERS[k]){$('err').textContent='Je ne connais pas ce prénom.';return}
  user=k;LS.set('ja-user',k);$('ov-login').hidden=true;$('err').textContent='';
  if(k==='philippe'&&!prefsPhilippe())prefForm();appliquer()});
 $('b-invite').addEventListener('click',()=>{user=null;LS.set('ja-user','invite');$('ov-login').hidden=true;appliquer()});
