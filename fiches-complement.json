@@ -1,10 +1,52 @@
 {
  "_note": "Chiffres trouvés pour compléter les fiches quand la source du journal ne les donne pas. Clé = « marque|modèle ». « Non publié » = le constructeur ne l'a pas communiqué.",
- "Bugatti|Mistral « Vincerò » par Mansory": {"puissance": "1 600 ch (W16 d'origine, Mansory n'annonce pas de hausse)", "sources": "autoevolution"},
- "Bugatti|Tourbillon": {"prix": "3,8 millions d'euros hors taxes", "exemplaires": "250, tous vendus (production jusqu'en 2029)", "sources": "Motor1 France"},
- "Lamborghini|Temerario": {"puissance": "920 ch (907 bhp)", "moteur": "V8 4,0 litres biturbo (10 000 tr/min) et trois moteurs électriques", "prix": "260 035 £ au Royaume-Uni (environ 300 000 €)", "exemplaires": "Série, pas de limite annoncée", "sources": "Auto Express"},
- "Lamborghini|Temerario par Mansory": {"moteur": "V8 4,0 litres biturbo hybride de la Temerario, poussé par Mansory (930 Nm)", "prix": "Non publié par Mansory", "exemplaires": "Non publié par Mansory", "sources": "autoevolution"},
- "Mercedes-AMG|G 63 « 800 Elie Saab » par Brabus": {"prix": "Non publié par Brabus (exemplaire unique)", "sources": "—"},
- "Porsche|911 Turbo S par Brabus": {"moteur": "6 cylindres à plat 3,8 litres biturbo, turbos Brabus (1 000 Nm)", "prix": "Environ 506 000 dollars", "sources": "Brabus, Luxurylaunches"},
- "Rimac|Nevera R Founder's Edition": {"prix": "Non publié (Nevera R de base : 2,3 millions d'euros HT)", "sources": "Carscoops"}
+ "Bugatti|Mistral « Vincerò » par Mansory": {
+  "puissance": "1 600 ch (W16 d'origine, Mansory n'annonce pas de hausse)",
+  "sources": "autoevolution",
+  "zero100": 2.4,
+  "zero100_txt": "2,4 s (chiffre du Mistral d'origine, Wikipédia)"
+ },
+ "Bugatti|Tourbillon": {
+  "prix": "3,8 millions d'euros hors taxes",
+  "exemplaires": "250, tous vendus (production jusqu'en 2029)",
+  "sources": "Motor1 France",
+  "zero100": 2.0,
+  "zero100_txt": "2,0 s (Bugatti, via Carscoops)"
+ },
+ "Lamborghini|Temerario": {
+  "puissance": "920 ch (907 bhp)",
+  "moteur": "V8 4,0 litres biturbo (10 000 tr/min) et trois moteurs électriques",
+  "prix": "260 035 £ au Royaume-Uni (environ 300 000 €)",
+  "exemplaires": "Série, pas de limite annoncée",
+  "sources": "Auto Express",
+  "zero100": 2.7,
+  "zero100_txt": "2,7 s (Lamborghini, via Auto Express)"
+ },
+ "Lamborghini|Temerario par Mansory": {
+  "moteur": "V8 4,0 litres biturbo hybride de la Temerario, poussé par Mansory (930 Nm)",
+  "prix": "Non publié par Mansory",
+  "exemplaires": "Non publié par Mansory",
+  "sources": "autoevolution",
+  "zero100": 2.7,
+  "zero100_txt": "2,7 s annoncé (autoevolution ; peut-être le chiffre d'origine)"
+ },
+ "Mercedes-AMG|G 63 « 800 Elie Saab » par Brabus": {
+  "prix": "Non publié par Brabus (exemplaire unique)",
+  "sources": "—",
+  "zero100": 4.0,
+  "zero100_txt": "4,0 s (Brabus 800 sur G 63, site Brabus)"
+ },
+ "Porsche|911 Turbo S par Brabus": {
+  "moteur": "6 cylindres à plat 3,8 litres biturbo, turbos Brabus (1 000 Nm)",
+  "prix": "Environ 506 000 dollars",
+  "sources": "Brabus, Luxurylaunches",
+  "zero100": 2.5,
+  "zero100_txt": "2,5 s (Brabus)"
+ },
+ "Rimac|Nevera R Founder's Edition": {
+  "prix": "Non publié (Nevera R de base : 2,3 millions d'euros HT)",
+  "sources": "Carscoops",
+  "zero100": 1.81,
+  "zero100_txt": "1,81 s (Nevera R, Rimac via Autocar India)"
+ }
 }
