@@ -6,8 +6,8 @@
 <title>Journal auto : l'actualité automobile du jour</title>
 <meta name="description" content="L'actualité automobile du jour, archivée et suivie : nouveautés, électrique, industrie et marché, avec la source de chaque information.">
 <meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)" id="tc1">
-<meta name="theme-color" content="#0C0D0F" media="(prefers-color-scheme: dark)" id="tc2">
-<script>try{var t=JSON.parse(localStorage.getItem('ja-theme'));if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var c=t==='dark'?'#0C0D0F':'#E9EBEE';document.getElementById('tc1').content=c;document.getElementById('tc2').content=c}}catch(e){}</script>
+<meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)" id="tc2">
+<script>try{var t=JSON.parse(localStorage.getItem('ja-theme'));if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var c=t==='dark'?'#1b1d21':'#E9EBEE';document.getElementById('tc1').content=c;document.getElementById('tc2').content=c}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Journal auto">
@@ -30,10 +30,10 @@
 :root{--bg:#E9EBEE;--panel:#FFFFFF;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000;--accent-fg:#FFFFFF;--c-new:#D50000;--c-ev:#00806A;--c-mkt:#3F4650;
  --f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
  --tex:repeating-linear-gradient(90deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
- --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
- --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171a;--panel:#1c1e22;--fg:#F2F3F5;--muted:#A3A9B2;--line:#34373e;--accent:#E10600;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
+ --tex:repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15171a;--panel:#1c1e22;--fg:#F2F3F5;--muted:#A3A9B2;--line:#34373e;--accent:#E10600;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
+ --tex:repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px);color-scheme:dark}
 :root[data-marque]{--bg:color-mix(in srgb,var(--accent) 22%,#F2F3F5);--panel:color-mix(in srgb,var(--accent) 7%,#FFFFFF);--line:color-mix(in srgb,var(--accent) 38%,#CDD1D7);--muted:color-mix(in srgb,var(--accent) 25%,#4A5059)}
 @media (prefers-color-scheme:dark){:root[data-marque]:not([data-theme=light]){--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}}
 :root[data-marque][data-theme=dark]{--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}
@@ -245,7 +245,7 @@ header{align-items:center}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><button class="theme" id="b-pref" type="button" hidden>🚗 Mes voitures</button><button class="theme" id="b-qui" type="button">👤 Changer</button><button class="theme" id="b-notif" type="button">🔔 Notif</button><button class="theme" id="b-coul" type="button">🎨 Couleurs</button><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><button class="theme" id="b-pref" type="button" hidden>🚗 Mes voitures</button><button class="theme" id="b-qui" type="button">👤 Changer</button><button class="theme" id="b-notif" type="button">🔔 Notif</button><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -502,7 +502,7 @@ document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;LS.set
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
 function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
- const c=t==='dark'?'#0C0D0F':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#0C0D0F';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
+ const c=t==='dark'?'#1b1d21':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#1b1d21';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
 theme(LS.get('ja-theme','auto'));
 $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
 const VUES={journal,semaine,agenda,fiches,favoris,perso,quiz};
@@ -533,13 +533,13 @@ const badge=id=>BADGE[id]?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent
 function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;if(c[2])document.documentElement.dataset.marque=c[0];else delete document.documentElement.dataset.marque;$('logo').src=badge(c[0]);$('logo').classList.toggle('badge',!!BADGE[c[0]]);
  if(c[2]){r.setProperty('--accent',c[2]);r.setProperty('--accent-fg',c[3]);if(c[3]!=='#FFFFFF')r.setProperty('--accent-txt','color-mix(in srgb,'+c[2]+' 60%,var(--fg))');else r.removeProperty('--accent-txt')}else{r.removeProperty('--accent-txt');r.removeProperty('--accent');r.removeProperty('--accent-fg');}
  $('coul').innerHTML=COUL.map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===c[0]}"><img src="${badge(x[0])}" alt="" width="48" height="48">${x[1]}</button>`).join('')}
-$('b-coul').addEventListener('click',()=>{couleur(LS.get(cKey(),'journal'));$('ov-coul').hidden=false});
+
 $('coul-x').addEventListener('click',()=>{$('ov-coul').hidden=true});
 $('coul').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;LS.set(cKey(),b.dataset.c);couleur(b.dataset.c)});
 fetch('anecdotes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const a=j.anecdotes||[];if(!a.length)return;const n=new Date(),j0=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(n.getFullYear(),0,0))/864e5);
  $('anec-t').textContent=a[j0%a.length];$('anec').hidden=false}).catch(()=>{});
 function appliquer(){
- couleur(LS.get(cKey(),'journal'));
+ couleur('journal');
  const U=user&&USERS[user];
  if(user==='u2'){const p=prefsU2()||{marques:[],autres:[]};extraRe={};(p.autres||[]).forEach(a=>{extraRe[a]=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')});MES=[...(p.marques||[]),...(p.autres||[])]}
  else MES=U&&U.marques?U.marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'];
