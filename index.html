@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Journal auto</title>
+<title>Journal auto : l'actualité automobile du jour</title>
 <meta name="description" content="L'actualité automobile du jour, archivée et suivie : nouveautés, électrique, industrie et marché, avec la source de chaque information.">
 <meta name="theme-color" content="#E9EBEE" media="(prefers-color-scheme: light)" id="tc1">
 <meta name="theme-color" content="#0C0D0F" media="(prefers-color-scheme: dark)" id="tc2">
@@ -15,6 +15,16 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="canonical" href="https://journal-auto.github.io/">
+<link rel="alternate" type="application/rss+xml" title="Journal auto" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Journal auto">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Journal auto : l'actualité automobile du jour">
+<meta property="og:description" content="Chaque matin, les nouveautés, l'électrique, l'industrie et les hypercars, avec la source de chaque information. Gratuit, sans pub.">
+<meta property="og:url" content="https://journal-auto.github.io/">
+<meta property="og:image" content="https://journal-auto.github.io/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Journal auto","url":"https://journal-auto.github.io/","inLanguage":"fr","description":"L'actualité automobile du jour, avec la source de chaque information."}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#E9EBEE;--panel:#FFFFFF;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000;--accent-fg:#FFFFFF;--c-new:#D50000;--c-ev:#00806A;--c-mkt:#3F4650;
@@ -245,7 +255,7 @@ header{align-items:center}
    <ul class="days" id="days"></ul>
   </aside>
   <main>
-   <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p></div></div>
+   <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="lien" type="button" data-share="anec">📤 Partager</button></div></div>
    <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
    <div class="filtres" id="filtres" role="group" aria-label="Filtrer le journal"></div>
    <div id="edition"></div>
@@ -288,14 +298,16 @@ header{align-items:center}
   <h3 class="sec-t">Les derniers iPhone</h3><div class="cards" id="ip-list"></div>
   <h3 class="sec-t" style="margin-top:28px">La sneaker du mois</h3><div class="cards" id="sn-list"></div>
  </section>
- <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+ <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a></p>
 </div>
 <div class="ov" id="ov-login" hidden><form class="box" id="f-login">
- <h2>Journal auto</h2><p>Qui es-tu ?</p>
- <input id="nom" class="search" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom" required>
- <button class="go" type="submit">Entrer</button>
+ <h2>Bienvenue sur le Journal auto</h2><p>L'actualité automobile du jour, gratuite et ouverte à tous : nouveautés, électrique, hypercars et quiz. Chaque info renvoie à sa source.</p>
+ <button class="go" type="button" id="b-lire">Lire le journal</button>
+ <p style="margin-top:18px;font-size:.9rem">Tu as un accès perso ? Tape ton prénom :</p>
+ <input id="nom" class="search" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom">
+ <button class="lien" type="submit">Entrer</button>
  <p class="err" id="err" role="status"></p>
- <button class="lien" type="button" id="b-invite">Continuer sans compte</button>
+ <button class="lien" type="button" id="b-invite" hidden>Continuer sans compte</button>
 </form></div>
 <div class="ov" id="ov-pref" hidden><form class="box" id="f-pref">
  <h2>Bienvenue <span class="pnom"></span></h2><p>Quelles voitures aimes-tu ? Touche tes marques préférées, ta page n'affichera qu'elles en tête.</p>
@@ -598,6 +610,22 @@ if(LS.get('ja-notif',null)===false)$('b-notif').textContent='🔕 Notif';
 if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&LS.get('ja-notif-envoi','')!==new Date().toISOString().slice(0,10))ntSend(s).catch(()=>{})}).catch(()=>{});
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+<script>
+// Accueil neutre et bouton Partager (demandé par Elliot le 18 décembre 2026)
+{
+const $=id=>document.getElementById(id);
+$('b-lire').addEventListener('click',()=>$('b-invite').click());
+$('f-login').addEventListener('submit',ev=>{if(!$('nom').value.trim()){ev.stopImmediatePropagation();ev.preventDefault();$('b-invite').click()}},true);
+function partager(titre,texte){const url='https://journal-auto.github.io/';
+ if(navigator.share){navigator.share({title:titre,text:texte,url}).catch(()=>{});return}
+ const t=texte+' '+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alerte('Lien copié, tu peux le coller où tu veux.')).catch(()=>prompt('Copie ce lien :',t))}
+function alerte(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:99;font-weight:600';document.body.appendChild(d);setTimeout(()=>d.remove(),2500)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-share]');if(!b)return;
+ if(b.dataset.share==='anec')partager('L\'anecdote auto du jour',($('anec-t').textContent||'')+' · Lu sur le Journal auto :');
+ else{const sc=b.closest('.score');partager('Quiz auto','J\'ai fait '+(sc&&sc.querySelector('b')?sc.querySelector('b').textContent:'')+' au quiz du Journal auto. Tu fais mieux ?')}});
+const qz=$('qz-box');if(qz)new MutationObserver(()=>{const sc=qz.querySelector('.score');if(sc&&!sc.querySelector('[data-share]')){const b=document.createElement('button');b.type='button';b.dataset.share='quiz';b.textContent='📤 Partager mon score';sc.appendChild(b)}}).observe(qz,{childList:true,subtree:true});
+}
 </script>
 </body>
 </html>

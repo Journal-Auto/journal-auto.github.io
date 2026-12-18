@@ -1,0 +1,47 @@
+{
+ "aston-martin-db12-s-volante-admiral-edition-piece-unique": {
+  "maj": "2026-12-18",
+  "marque": "Aston Martin",
+  "nom": "Aston Martin DB12 S Volante Admiral Edition (pièce unique)"
+ },
+ "bugatti-mistral-vincero-par-mansory": {
+  "maj": "2026-12-15",
+  "marque": "Bugatti",
+  "nom": "Bugatti Mistral « Vincerò » par Mansory"
+ },
+ "bugatti-tourbillon": {
+  "maj": "2026-12-13",
+  "marque": "Bugatti",
+  "nom": "Bugatti Tourbillon"
+ },
+ "lamborghini-temerario": {
+  "maj": "2026-12-17",
+  "marque": "Lamborghini",
+  "nom": "Lamborghini Temerario"
+ },
+ "lamborghini-temerario-par-mansory": {
+  "maj": "2026-12-13",
+  "marque": "Lamborghini",
+  "nom": "Lamborghini Temerario par Mansory"
+ },
+ "mercedes-amg-g-63-800-elie-saab-par-brabus": {
+  "maj": "2026-12-16",
+  "marque": "Mercedes-AMG",
+  "nom": "Mercedes-AMG G 63 « 800 Elie Saab » par Brabus"
+ },
+ "porsche-911-turbo-s-par-brabus": {
+  "maj": "2026-12-15",
+  "marque": "Porsche",
+  "nom": "Porsche 911 Turbo S par Brabus"
+ },
+ "rimac-nevera-r-founder-s-edition": {
+  "maj": "2026-12-13",
+  "marque": "Rimac",
+  "nom": "Rimac Nevera R Founder's Edition"
+ },
+ "rolls-royce-cullinan-series-ii-700-elie-saab-par-brabus": {
+  "maj": "2026-12-17",
+  "marque": "Rolls-Royce",
+  "nom": "Rolls-Royce Cullinan Series II « 700 Elie Saab » par Brabus"
+ }
+}

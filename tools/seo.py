@@ -1,0 +1,284 @@
+"""Fichiers pour les moteurs de recherche (demandé par Elliot le 18 décembre 2026).
+
+Usage : python3 -I tools/seo.py [dossier du site]   (par défaut : le dossier parent de tools/)
+
+À partir de data.json (et fiches-complement.json), écrit :
+  - hypercars/<marque-modele>.html : une vraie page par fiche technique ;
+  - editions/<AAAA-MM-JJ>.html     : une page par édition du journal ;
+  - hypercars/index.html, editions/index.html : les listes ;
+  - sitemap.xml et feed.xml (flux RSS).
+Les pages déjà créées ne sont jamais supprimées (data.json ne garde que 31 jours) :
+elles restent en ligne et dans le sitemap. Le script ne met que la date des données
+dans les fichiers (pas l'heure du lancement), donc il ne change rien si data.json n'a pas changé.
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import unicodedata
+from email.utils import format_datetime
+
+SITE_URL = "https://journal-auto.github.io/"
+NOM = "Journal auto"
+SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUB = {"nouveautes": "Nouveautés", "electrique": "Électrique", "marche": "Industrie et marché"}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def e(v):
+    return html.escape(str(v or ""), quote=True)
+
+
+def url_ok(v):
+    return v if isinstance(v, str) and v.startswith("https://") else None
+
+
+def slug(t):
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:80] or "page"
+
+
+def date_ok(v):
+    return isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) is not None
+
+
+def date_fr(d):
+    try:
+        x = datetime.date.fromisoformat(d)
+    except Exception:
+        return d or ""
+    return "%d %s %d" % (x.day, MOIS[x.month - 1], x.year)
+
+
+def ecrire(chemin, contenu):
+    """N'écrit que si le contenu change (pas de commit inutile)."""
+    chemin = os.path.join(SITE, chemin)
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    try:
+        if open(chemin, encoding="utf-8").read() == contenu:
+            return False
+    except FileNotFoundError:
+        pass
+    with open(chemin, "w", encoding="utf-8") as f:
+        f.write(contenu)
+    return True
+
+
+def lire_json(chemin, defaut):
+    try:
+        return json.load(open(os.path.join(SITE, chemin), encoding="utf-8"))
+    except Exception:
+        return defaut
+
+
+STYLE = """:root{--bg:#E9EBEE;--panel:#fff;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D0F;--panel:#17191D;--fg:#ECEEF1;--muted:#A3A9B2;--line:#2A2E35}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Saira",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+.box{background:var(--panel);border-radius:14px;padding:4px 22px 18px;margin-top:16px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.15}
+h1{font-size:34px;margin:10px 0 4px} h2{font-size:24px;margin:22px 0 6px} h3{font-size:21px;margin:18px 0 4px}
+a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
+.big{font:italic 800 2.4rem/1.1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--accent);margin:12px 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0} dt{color:var(--muted)} dd{margin:0}
+img{max-width:100%;height:auto;border-radius:10px} ul.l{padding-left:18px} ul.l li{margin:6px 0}
+.cta{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}"""
+
+
+def page(chemin, titre, description, corps, jsonld=None, image=None):
+    """Page HTML statique complète. chemin = chemin relatif dans le site (ex. hypercars/x.html)."""
+    prof = chemin.count("/")
+    rac = "../" * prof or "./"
+    url = SITE_URL + (chemin[:-10] if chemin.endswith("index.html") else chemin)
+    img = SITE_URL + (image or "icon-512.png")
+    ld = ('<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")) if jsonld else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titre)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{NOM}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{e(titre)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(img)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{NOM}" href="{rac}feed.xml">
+<link rel="icon" type="image/png" href="{rac}favicon.png">
+<link rel="stylesheet" href="{rac}fonts/fonts.css">
+<style>{STYLE}</style>
+{ld}</head>
+<body><main>
+<p><a href="{rac}">← {NOM} : l'actualité automobile du jour</a></p>
+{corps}
+<p class="muted" style="margin-top:28px">Le {NOM} est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Chaque information renvoie à sa source.<br>
+<a href="{rac}hypercars/">Toutes les fiches techniques</a> · <a href="{rac}editions/">Toutes les éditions</a> · <a href="{rac}feed.xml">Flux RSS</a> · <a href="{rac}mentions-legales.html">Mentions légales</a> · <a href="{rac}confidentialite.html">Confidentialité</a></p>
+</main></body>
+</html>
+"""
+
+
+def source(x):
+    u = url_ok(x.get("url"))
+    s = e(x.get("source") or "Source")
+    return f'<a href="{e(u)}" target="_blank" rel="noopener">{s}</a>' if u else s
+
+
+# ---------------------------------------------------------------- données
+data = lire_json("data.json", {})
+comp = lire_json("fiches-complement.json", {})
+editions = [x for x in data.get("editions") or [] if isinstance(x, dict) and date_ok(x.get("date"))]
+fiches = [x for x in data.get("fiches") or [] if isinstance(x, dict) and x.get("marque") and x.get("modele")]
+pages = {}  # chemin -> lastmod (AAAA-MM-JJ)
+
+# ---------------------------------------------------------------- fiches techniques
+man_h = lire_json("hypercars/index.json", {})
+for f in fiches:
+    c = comp.get("%s|%s" % (f["marque"], f["modele"])) or {}
+    nom = "%s %s" % (f["marque"], f["modele"])
+    sl = slug(nom)
+    val = lambda k: f.get(k) or c.get(k) or ""
+    zero = c.get("zero100_txt") or ""
+    lignes = [("Puissance", val("puissance")), ("0 à 100 km/h", zero), ("Vitesse maxi", c.get("vmax_txt") or c.get("vmax") or ""),
+              ("Moteur", val("moteur")), ("Prix", val("prix")), ("Exemplaires", val("exemplaires")), ("À savoir", val("autres"))]
+    lignes = [(k, str(v)) for k, v in lignes if v]
+    maj = f.get("maj") if date_ok(f.get("maj")) else (editions[0]["date"] if editions else "")
+    titre = "Fiche technique %s : puissance, 0 à 100, prix" % nom
+    resume = ", ".join("%s %s" % (k.lower(), v) for k, v in lignes[:4] if k != "À savoir")
+    desc = ("%s : %s." % (nom, resume) if resume else "Fiche technique de la %s." % nom)[:300]
+    sources = [source(f)] + ([e(c["sources"])] if c.get("sources") else [])
+    corps = f"""<span class="chip">{e(f['marque'])}</span>
+<h1>{e(nom)} : fiche technique</h1>
+<p class="muted">{('Mise à jour le ' + date_fr(maj)) if maj else ''}</p>
+<div class="box">
+{f'<div class="big">{e(val("puissance"))}</div>' if val("puissance") else ''}
+<dl>{''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in lignes)}</dl>
+<p class="muted">Sources : {' · '.join(sources)}</p>
+</div>
+<a class="cta" href="../#fiches">Comparer avec les autres hypercars</a>"""
+    ld = {"@context": "https://schema.org", "@type": "Car", "name": nom, "brand": {"@type": "Brand", "name": f["marque"]},
+          "description": desc, "url": SITE_URL + "hypercars/" + sl + ".html"}
+    ecrire("hypercars/%s.html" % sl, page("hypercars/%s.html" % sl, titre, desc, corps, ld))
+    man_h[sl] = {"nom": nom, "marque": f["marque"], "maj": maj}
+for sl in list(man_h):
+    if not os.path.exists(os.path.join(SITE, "hypercars", sl + ".html")):
+        del man_h[sl]
+ecrire("hypercars/index.json", json.dumps(man_h, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+liste = sorted(man_h.items(), key=lambda kv: (kv[1]["marque"].lower(), kv[1]["nom"].lower()))
+corps = "<h1>Fiches techniques des hypercars</h1>\n<p>Puissance, 0 à 100 km/h, prix et nombre d'exemplaires des hypercars et voitures d'exception suivies par le " + NOM + ".</p>\n<div class=\"box\"><ul class=\"l\">" + \
+    "".join(f'<li><a href="{e(sl)}.html">{e(m["nom"])}</a></li>' for sl, m in liste) + "</ul></div>"
+maj_h = max([m["maj"] for m in man_h.values() if m.get("maj")] or [""])
+ecrire("hypercars/index.html", page("hypercars/index.html", "Fiches techniques des hypercars : puissance, prix, exemplaires · " + NOM,
+                                    "Les fiches techniques des hypercars : Bugatti, Lamborghini, Rimac, Koenigsegg… Puissance, 0 à 100 km/h, prix et exemplaires.", corps))
+for sl, m in man_h.items():
+    pages["hypercars/%s.html" % sl] = m.get("maj") or ""
+pages["hypercars/"] = maj_h
+
+# ---------------------------------------------------------------- éditions
+man_e = lire_json("editions/index.json", {})
+for ed in editions:
+    d = ed["date"]
+    titre_ed = ed.get("titre") or "Édition du %s" % date_fr(d)
+    ess = [x for x in ed.get("essentiel") or [] if x]
+    blocs = []
+    photo = None
+    for it in ed.get("items") or []:
+        if not isinstance(it, dict) or not it.get("titre"):
+            continue
+        ph = it.get("photo") if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9-]{1,20}\.jpg", it.get("photo") or "") else None
+        if ph and not os.path.exists(os.path.join(SITE, ph)):
+            ph = None
+        photo = photo or ph
+        blocs.append(f"""<div class="box"><span class="chip">{e(RUB.get(it.get('rubrique'), it.get('rubrique') or ''))}</span>
+<h2>{e(it['titre'])}</h2>
+{f'<img src="../{e(ph)}" alt="{e(it["titre"])}" loading="lazy"><p class="muted">{e(it.get("credit") or "")}</p>' if ph else ''}
+<p>{e(it.get('quoi'))}</p>
+{f'<p><b>{e(it["chiffres"])}</b></p>' if it.get('chiffres') else ''}
+{f'<p>{e(it["pourquoi"])}</p>' if it.get('pourquoi') else ''}
+<p class="muted">Source : {source(it)}</p></div>""")
+    suite = [x for x in ed.get("suite") or [] if isinstance(x, dict) and x.get("sujet")]
+    if suite:
+        blocs.append("<div class=\"box\"><h2>À suivre</h2><ul class=\"l\">" + "".join(f"<li><b>{e(x['sujet'])}</b> : {e(x.get('texte'))}</li>" for x in suite) + "</ul></div>")
+    desc = (" ".join(ess) or titre_ed)[:300]
+    corps = f"""<p class="muted">Édition du {date_fr(d)}</p>
+<h1>{e(titre_ed)}</h1>
+{('<div class="box"><h2>L’essentiel</h2><ul class="l">' + ''.join(f'<li>{e(x)}</li>' for x in ess) + '</ul></div>') if ess else ''}
+{''.join(blocs)}
+<a class="cta" href="../">Lire le journal du jour</a>"""
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titre_ed[:110], "datePublished": d, "dateModified": d,
+          "inLanguage": "fr", "description": desc, "mainEntityOfPage": SITE_URL + "editions/" + d + ".html",
+          "author": {"@type": "Organization", "name": NOM, "url": SITE_URL}, "publisher": {"@type": "Organization", "name": NOM, "url": SITE_URL},
+          "image": [SITE_URL + (photo or "icon-512.png")]}
+    ecrire("editions/%s.html" % d, page("editions/%s.html" % d, "%s · %s du %s" % (titre_ed, NOM, date_fr(d)), desc, corps, ld, photo))
+    man_e[d] = {"titre": titre_ed, "resume": desc}
+for d in list(man_e):
+    if not os.path.exists(os.path.join(SITE, "editions", d + ".html")):
+        del man_e[d]
+ecrire("editions/index.json", json.dumps(man_e, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+dates = sorted(man_e, reverse=True)
+corps = "<h1>Toutes les éditions du " + NOM + "</h1>\n<p>Chaque matin, l'actualité automobile du jour : nouveautés, électrique, industrie et marché.</p>\n<div class=\"box\"><ul class=\"l\">" + \
+    "".join(f'<li><a href="{d}.html">{date_fr(d)}</a> : {e(man_e[d]["titre"])}</li>' for d in dates) + "</ul></div>"
+ecrire("editions/index.html", page("editions/index.html", "Archives : toutes les éditions · " + NOM, "Toutes les éditions du " + NOM + ", l'actualité automobile du jour.", corps))
+for d in dates:
+    pages["editions/%s.html" % d] = d
+pages["editions/"] = dates[0] if dates else ""
+
+# ---------------------------------------------------------------- sitemap.xml
+dern = dates[0] if dates else ""
+pages[""] = max([dern, maj_h])
+for p in ("mentions-legales.html", "confidentialite.html"):
+    if os.path.exists(os.path.join(SITE, p)):
+        pages[p] = ""
+ordre = sorted(pages, key=lambda p: (p != "", not p.endswith("/"), p))
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for p in ordre:
+    sm.append("  <url><loc>%s</loc>%s</url>" % (e(SITE_URL + p), ("<lastmod>%s</lastmod>" % pages[p]) if pages[p] else ""))
+sm.append("</urlset>")
+ecrire("sitemap.xml", "\n".join(sm) + "\n")
+
+# ---------------------------------------------------------------- feed.xml (RSS 2.0)
+def rfc822(d):
+    x = datetime.datetime.fromisoformat(d + "T07:30:00+01:00")
+    return format_datetime(x)
+
+
+items = []
+for d in dates[:30]:
+    ed = next((x for x in editions if x["date"] == d), None)
+    if ed:
+        corps = "".join("<p>%s</p>" % e(x) for x in ed.get("essentiel") or [] if x) + "<ul>" + "".join(
+            "<li><b>%s</b> : %s</li>" % (e(it.get("titre")), e(it.get("quoi"))) for it in ed.get("items") or [] if isinstance(it, dict) and it.get("titre")) + "</ul>"
+    else:
+        corps = "<p>%s</p>" % e(man_e[d].get("resume"))
+    u = SITE_URL + "editions/" + d + ".html"
+    items.append(f"""  <item>
+   <title>{e(man_e[d]['titre'])}</title>
+   <link>{u}</link>
+   <guid isPermaLink="true">{u}</guid>
+   <pubDate>{rfc822(d)}</pubDate>
+   <description>{e(corps)}</description>
+  </item>""")
+rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>{NOM}</title>
+  <link>{SITE_URL}</link>
+  <atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>
+  <description>L'actualité automobile du jour, chaque matin, avec la source de chaque information.</description>
+  <language>fr</language>
+{('  <lastBuildDate>' + rfc822(dern) + '</lastBuildDate>') if dern else ''}
+{chr(10).join(items)}
+ </channel>
+</rss>
+"""
+ecrire("feed.xml", rss)
+
+print("OK", len(man_h), "fiches,", len(man_e), "éditions,", len(pages), "adresses dans le sitemap")
