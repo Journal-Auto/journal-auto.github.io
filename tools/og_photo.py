@@ -16,7 +16,7 @@ page, code = r.rsplit("\n", 1)
 if code != "200": sys.exit("refus " + code)
 m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)', page) or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', page)
 if not m: sys.exit("pas d'og:image")
-img = html.unescape(m.group(1))
+img = html.unescape(m.group(1)).strip().replace(" ", "%20")
 if not img.startswith("https://"): sys.exit("image non https")
 raw = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", "Mozilla/5.0", img], capture_output=True).stdout
 im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1600, 1600))
