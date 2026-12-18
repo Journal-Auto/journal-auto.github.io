@@ -1,0 +1,55 @@
+# Demandé par Elliot (18 décembre 2026) : à chaque nouvelle édition, met à jour
+# le sitemap, le flux RSS et les pages statiques, puis prévient Bing, Qwant,
+# Yandex, Seznam… avec IndexNow (gratuit, sans compte ni e-mail).
+name: Référencement
+on:
+  push:
+    branches: [main]
+    paths: [data.json, fiches-complement.json, tools/seo.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: seo
+  cancel-in-progress: false
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Génère sitemap, RSS et pages
+        run: python3 -I tools/seo.py
+      - name: Enregistre (si quelque chose a changé)
+        id: commit
+        run: |
+          git add -A sitemap.xml feed.xml hypercars editions
+          if git diff --cached --quiet; then echo "change=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Sitemap, RSS et pages statiques"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 10
+          done
+          echo "change=1" >> "$GITHUB_OUTPUT"
+      - name: Relance la publication du site
+        if: steps.commit.outputs.change == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Prévient IndexNow
+        run: |
+          sleep 90
+          python3 -I - <<'PY'
+          import json, glob, os, urllib.request
+          site = "https://journal-auto.github.io/"
+          key = [f[:-4] for f in os.listdir(".") if len(f) == 36 and f.endswith(".txt")][0]
+          urls = [site, site + "sitemap.xml", site + "feed.xml", site + "editions/", site + "hypercars/"]
+          eds = sorted(glob.glob("editions/????-??-??.html"))[-3:]
+          urls += [site + p for p in eds] + [site + p for p in sorted(glob.glob("hypercars/*.html")) if not p.endswith("index.html")]
+          body = json.dumps({"host": "journal-auto.github.io", "key": key, "keyLocation": site + key + ".txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow :", urllib.request.urlopen(req, timeout=30).status, len(urls), "adresses")
+          except Exception as ex:
+              print("IndexNow :", ex)
+          PY
