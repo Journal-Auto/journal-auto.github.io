@@ -47,6 +47,7 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bott
 h1{font:italic 800 clamp(2.4rem,6vw,3.6rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em;margin:0}
 header p{margin:0;color:var(--muted)}
 .status{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:flex-end}.hb .wa{min-height:32px;padding:0 14px}.hb .theme:hover{border-color:var(--accent)}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 24px;padding:2px 2px 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a,.filtres button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 22px;background:var(--panel);border:1.5px solid var(--line);color:var(--fg);text-decoration:none;
@@ -169,7 +170,7 @@ header{align-items:center}
 /* iPhone */
 @media (max-width:760px){
  body{padding-top:calc(16px + env(safe-area-inset-top))}
- header{padding-bottom:18px}h1{font-size:2.4rem}header p{font-size:.95rem}.status{margin-left:0}
+ header{padding-bottom:18px}h1{font-size:2.4rem}header p{font-size:.95rem}.status{margin-left:0}.hb{justify-content:flex-start}
  .tabs{margin:0 -16px 18px;padding:2px 16px 6px}
  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
  .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border:0;background:none;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
@@ -228,7 +229,7 @@ header{align-items:center}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="lien" id="b-coul" type="button">🎨 Couleurs</button> · <a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><button class="theme" id="b-pref" type="button" hidden>🚗 Mes voitures</button><button class="theme" id="b-qui" type="button">👤 Changer</button><button class="theme" id="b-notif" type="button">🔔 Notif</button><button class="theme" id="b-coul" type="button">🎨 Couleurs</button><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -562,7 +563,7 @@ async function ntSend(s){const C=crypto.subtle;
  const iv=crypto.getRandomValues(new Uint8Array(12));
  const ct=await C.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(s)));
  const r=await fetch(ABO,{method:'POST',body:JSON.stringify({v:1,epk:b64u(await C.exportKey('raw',ep.publicKey)),iv:b64u(iv),ct:b64u(ct)})});
- if(!r.ok)throw new Error('envoi '+r.status);LS.set('ja-notif-envoi',new Date().toISOString().slice(0,10))}
+ if(!r.ok)throw new Error('envoi '+r.status);LS.set('ja-notif-envoi',Date.now())}
 function ntMsg(t){$('nt-msg').textContent=t}
 function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;ntMsg("L'inscription automatique n'a pas marché. Touche « Copier le code » et envoie-le moi.")}
 function ntEtat(on){$('nt-sw').setAttribute('aria-checked',on);$('nt-etat').textContent=on?'Activée':'Désactivée';$('b-notif').textContent=on?'🔔 Notif':'🔕 Notif';LS.set('ja-notif',on)}
@@ -587,7 +588,7 @@ $('nt-sw').addEventListener('click',async()=>{const sw=$('nt-sw');if(sw.disabled
 $('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nt-code').value);$('nt-copy').textContent='Copié ✓'}catch{$('nt-code').select()}});
 $('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
 if(LS.get('ja-notif',null)===false)$('b-notif').textContent='🔕 Notif';
-if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&LS.get('ja-notif-envoi','')!==new Date().toISOString().slice(0,10))ntSend(s).catch(()=>{})}).catch(()=>{});
+if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&!(Date.now()-(+LS.get('ja-notif-envoi',0)||0)<3*3600e3))ntSend(s).catch(()=>{})}).catch(()=>{});
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
