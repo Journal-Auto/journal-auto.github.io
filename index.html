@@ -15,8 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Saira:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#E9EBEE;--panel:#FFFFFF;--fg:#111317;--muted:#59606A;--line:#CDD1D7;--accent:#D50000;--accent-fg:#FFFFFF;--c-new:#D50000;--c-ev:#00806A;--c-mkt:#3F4650;
  --f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif;--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -289,7 +288,7 @@ header{align-items:center}
   <h3 class="sec-t">Les derniers iPhone</h3><div class="cards" id="ip-list"></div>
   <h3 class="sec-t" style="margin-top:28px">La sneaker du mois</h3><div class="cards" id="sn-list"></div>
  </section>
- <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : constructeurs et médias cités. <span id="maj"></span></p>
+ <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
 </div>
 <div class="ov" id="ov-login" hidden><form class="box" id="f-login">
  <h2>Journal auto</h2><p>Qui es-tu ?</p>
@@ -299,11 +298,11 @@ header{align-items:center}
  <button class="lien" type="button" id="b-invite">Continuer sans compte</button>
 </form></div>
 <div class="ov" id="ov-pref" hidden><form class="box" id="f-pref">
- <h2>Bienvenue Philippe</h2><p>Quelles voitures aimes-tu ? Touche tes marques préférées, ta page n'affichera qu'elles en tête.</p>
+ <h2>Bienvenue <span class="pnom"></span></h2><p>Quelles voitures aimes-tu ? Touche tes marques préférées, ta page n'affichera qu'elles en tête.</p>
  <div class="filtres" id="pref-ch"></div>
  <input id="pref-autre" class="search" placeholder="Autres marques ou modèles, séparés par des virgules" aria-label="Autres marques ou modèles">
  <button class="go" type="submit">C'est parti</button>
- <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Je ne suis pas Philippe</button></p>
+ <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Ce n'est pas moi</button></p>
 </form></div>
 <div class="ov" id="ov-coul" hidden><div class="box">
  <h2>Couleurs du site</h2>
@@ -322,8 +321,12 @@ header{align-items:center}
 <script>
 {
 const RUB={nouveautes:'Nouveautés',electrique:'Électrique',marche:'Industrie et marché'};
-const USERS={elliot:{nom:'Elliot',marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'],perso:true},philippe:{nom:'Philippe',perso:false}};
+// Pas de prénoms en clair dans le code : on compare une empreinte du prénom tapé.
+const USERS={u1:{marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'],perso:true},u2:{perso:false}};
+const EMP={'a79cb1b0':'u1','40621bba':'u2'};
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const emp=t=>{let h=0x811c9dc5;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const nomJoli=t=>{t=String(t||'').trim().slice(0,30);return t.charAt(0).toUpperCase()+t.slice(1)};
 let user=null,MES=[],extraRe={};
 const JM=[['Lamborghini',/lamborghini/i],['Ferrari',/ferrari/i],['Bugatti',/bugatti/i],['Koenigsegg',/koenigsegg/i],['Pagani',/pagani/i],['McLaren',/mc ?laren/i],['Mansory',/mansory/i],['Brabus',/brabus/i],['Aston Martin',/aston martin/i],['Rimac',/rimac/i],['Novitec',/novitec/i],['Techart',/techart/i],['Hennessey',/hennessey/i],['Porsche',/porsche/i],['Rolls-Royce',/rolls/i],['Bentley',/bentley/i],['Mercedes',/mercedes/i],['BMW',/\bbmw\b/i],['Audi',/\baudi\b/i],['Volkswagen',/volkswagen|\bvw\b/i],['Renault',/renault/i],['Peugeot',/peugeot/i],['Citroën',/citro[eë]n/i],['Dacia',/dacia/i],['Alpine',/\balpine\b/i],['Toyota',/toyota/i],['Nissan',/nissan/i],['Honda',/honda/i],['Mazda',/mazda/i],['Tesla',/tesla/i],['BYD',/\bbyd\b/i],['Hyundai',/hyundai/i],['Kia',/\bkia\b/i],['Ford',/\bford\b/i],['Fiat',/\bfiat\b/i],['Skoda',/[sš]koda/i],['Volvo',/volvo/i],['Opel',/\bopel\b/i]];
 const re=m=>(JM.find(x=>x[0]===m)||[0,extraRe[m]||/$^/])[1];
@@ -482,7 +485,7 @@ document.addEventListener('click',ev=>{
  if(t.dataset.sem){semSel=t.dataset.sem;semaine();return}
  if(t.dataset.fi!==undefined){fiM=t.dataset.fi;fiches();return}
 });
-function prefsPhilippe(){return LS.get('ja-pref-philippe',null)}
+function prefsU2(){return LS.get('ja-pref-u2',null)}
 const COUL=[['journal','Journal auto (rouge)',null,null],['ferrari','Rouge Ferrari','#DC0000','#FFFFFF'],['bugatti','Bleu Bugatti','#1B4D9B','#FFFFFF'],['lamborghini','Jaune Lamborghini','#F2B705','#111317'],['mclaren','Orange McLaren','#FF8000','#111317'],['aston','Vert Aston Martin','#00665E','#FFFFFF'],['amg','Turquoise AMG','#00A19B','#FFFFFF'],['alpine','Bleu Alpine','#0055A4','#FFFFFF'],['carbone','Carbone','#E10600','#FFFFFF']];
 const cKey=()=>'ja-couleur-'+(user||'invite');
 const T=(x,c,sz)=>`<text x="50" y="${x}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="${sz||34}" fill="${c}">JA</text>`;
@@ -506,17 +509,17 @@ fetch('anecdotes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const a=j.
 function appliquer(){
  couleur(LS.get(cKey(),'journal'));
  const U=user&&USERS[user];
- if(user==='philippe'){const p=prefsPhilippe()||{marques:[],autres:[]};extraRe={};(p.autres||[]).forEach(a=>{extraRe[a]=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')});MES=[...(p.marques||[]),...(p.autres||[])]}
+ if(user==='u2'){const p=prefsU2()||{marques:[],autres:[]};extraRe={};(p.autres||[]).forEach(a=>{extraRe[a]=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')});MES=[...(p.marques||[]),...(p.autres||[])]}
  else MES=U&&U.marques?U.marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'];
- $('qui').textContent=U?'Bonjour '+U.nom:'Visiteur';
+ $('qui').textContent=U?'Bonjour '+LS.get('ja-nom',''):'Visiteur';document.querySelectorAll('.pnom').forEach(n=>n.textContent=LS.get('ja-nom',''));
  $('t-perso').hidden=!(U&&U.perso);
- $('b-pref').hidden=user!=='philippe';
- document.querySelector('#marques-sec .sec-t').textContent=user==='philippe'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
+ $('b-pref').hidden=user!=='u2';
+ document.querySelector('#marques-sec .sec-t').textContent=user==='u2'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
  if(!U||!U.perso){if(location.hash==='#perso')location.hash=''}
  route();
 }
 function prefForm(){
- const p=prefsPhilippe()||{marques:[],autres:[]};
+ const p=prefsU2()||{marques:[],autres:[]};
  $('pref-ch').innerHTML=JM.map(m=>`<button type="button" data-pm="${e(m[0])}" aria-pressed="${p.marques.includes(m[0])}">${e(m[0])}</button>`).join('');
  $('pref-autre').value=(p.autres||[]).join(', ');
  $('ov-pref').hidden=false;
@@ -526,17 +529,22 @@ $('f-pref').addEventListener('submit',ev=>{ev.preventDefault();
  const marques=[...document.querySelectorAll('#pref-ch [aria-pressed=true]')].map(b=>b.dataset.pm);
  const autres=$('pref-autre').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,12);
  if(!marques.length&&!autres.length){$('pref-autre').placeholder='Choisis au moins une marque';return}
- LS.set('ja-pref-philippe',{marques,autres});$('ov-pref').hidden=true;appliquer()});
-$('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=norm($('nom').value);
- if(!USERS[k]){$('err').textContent='Je ne connais pas ce prénom.';return}
- user=k;LS.set('ja-user',k);$('ov-login').hidden=true;$('err').textContent='';
- if(k==='philippe'&&!prefsPhilippe())prefForm();appliquer()});
+ LS.set('ja-pref-u2',{marques,autres});$('ov-pref').hidden=true;appliquer()});
+$('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=EMP[emp(norm($('nom').value))];
+ if(!k){$('err').textContent='Je ne connais pas ce prénom.';return}
+ user=k;LS.set('ja-user',k);LS.set('ja-nom',nomJoli($('nom').value));$('ov-login').hidden=true;$('err').textContent='';
+ if(k==='u2'&&!prefsU2())prefForm();appliquer()});
 $('b-invite').addEventListener('click',()=>{user=null;LS.set('ja-user','invite');$('ov-login').hidden=true;appliquer()});
 $('b-qui').addEventListener('click',()=>{$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
 $('b-pref').addEventListener('click',prefForm);
 $('p-plus-tard').addEventListener('click',()=>{$('ov-pref').hidden=true;try{sessionStorage.setItem('ja-pref-later','1')}catch{}appliquer()});
 $('p-pas-moi').addEventListener('click',()=>{$('ov-pref').hidden=true;user=null;LS.set('ja-user',null);$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
-{const u=LS.get('ja-user',null);if(u&&USERS[u])user=u;else if(u!=='invite')$('ov-login').hidden=false}
+{let u=LS.get('ja-user',null);
+ // Ancienne version : le prénom était gardé tel quel. On le remplace par le nouvel identifiant.
+ if(typeof u==='string'&&!USERS[u]&&u!=='invite'&&EMP[emp(u)]){const v=EMP[emp(u)];
+  for(const p of ['ja-pref-','ja-couleur-']){const o=LS.get(p+u,null);if(o!==null&&LS.get(p+v,null)===null)LS.set(p+v,o);try{localStorage.removeItem(p+u)}catch{}}
+  if(!LS.get('ja-nom',''))LS.set('ja-nom',nomJoli(u));LS.set('ja-user',v);u=v}
+ if(u&&USERS[u])user=u;else if(u!=='invite')$('ov-login').hidden=false}
 fetch('perso.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(Array.isArray(j.iphone))PERSO.iphone=j.iphone;if(Array.isArray(j.sneakers))PERSO.sneakers=j.sneakers;if(location.hash==='#perso')perso()}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  for(const k in D)if(Array.isArray(j[k]))D[k]=j[k];
@@ -548,7 +556,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
  let later=false;try{later=sessionStorage.getItem('ja-pref-later')==='1'}catch{}
- if(user==='philippe'&&!prefsPhilippe()&&!later)prefForm();
+ if(user==='u2'&&!prefsU2()&&!later)prefForm();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
 // L'abonnement est chiffré dans le téléphone avant l'envoi : seul l'envoi du matin peut le lire.
