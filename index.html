@@ -448,9 +448,9 @@ function perso(){
 let QUIZ=[],qzSel=null;
 const qKey=id=>'ja-quiz-'+(user||'invite')+'-'+id;
 function quiz(){
- if(!QUIZ.length){$('qz-nav').innerHTML='';$('qz-box').innerHTML='<p class="vide">Le premier quiz arrive vendredi.</p>';return}
+ if(!QUIZ.length){$('qz-nav').innerHTML='';$('qz-box').innerHTML='<p class="vide">Le prochain quiz arrive demain matin.</p>';return}
  if(!QUIZ.some(q=>q.id===qzSel))qzSel=QUIZ[0].id;
- $('qz-nav').innerHTML=QUIZ.length>1?QUIZ.map(q=>{const r=LS.get(qKey(q.id),{});const n=Object.keys(r).length;return `<button data-qz="${e(q.id)}" aria-pressed="${q.id===qzSel}">${court(q.id)}${n===q.questions.length?`<small>(${q.questions.filter((x,i)=>r[i]===x.bonne).length}/${n})</small>`:''}</button>`}).join(''):'';
+ $('qz-nav').innerHTML=QUIZ.length>1?QUIZ.map(q=>{const r=LS.get(qKey(q.id),{});const n=Object.keys(r).length;return `<button data-qz="${e(q.id)}" aria-pressed="${q.id===qzSel}">${court(q.id.slice(0,10))}${q.id.length>10?(q.id.endsWith('b')?' · n°2':' · n°1'):''}${n===q.questions.length?`<small>(${q.questions.filter((x,i)=>r[i]===x.bonne).length}/${n})</small>`:''}</button>`}).join(''):'';
  const Q=QUIZ.find(q=>q.id===qzSel),R=LS.get(qKey(Q.id),{});
  const fini=Object.keys(R).length===Q.questions.length,pts=Q.questions.filter((x,i)=>R[i]===x.bonne).length;
  const mots=['Aïe, la semaine prochaine sera la bonne !','Il faut relire le journal 😉','Pas mal !','Bien joué !','Très fort !','Sans faute, champion !'];
