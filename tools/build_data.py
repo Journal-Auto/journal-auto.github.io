@@ -51,11 +51,14 @@ for _id, d in lire(sys.argv[1]):
         im = it.get("image")
         if not (isinstance(im, str) and re.fullmatch(r"[0-9-]{1,20}", im)):
             im = "%s-%d" % (str(d.get("date") or _id)[:10], len(items))
-        marque = officiel(CREDITS.get(im))
-        if marque and re.fullmatch(r"[0-9-]{1,20}", im) \
+        c = CREDITS.get(im)
+        # Photo sous licence libre (Wikimedia Commons) : {"source": "commons.wikimedia.org", "texte": "Photo : Auteur, licence, via Wikimedia Commons"}
+        libre = isinstance(c, dict) and c.get("source") == "commons.wikimedia.org" and isinstance(c.get("texte"), str)
+        marque = None if isinstance(c, dict) else officiel(c)
+        if (marque or libre) and re.fullmatch(r"[0-9-]{1,20}", im) \
                 and os.path.exists(os.path.join(SITE, "photos-actu", im + ".jpg")):
             x["photo"] = "photos-actu/" + im + ".jpg"
-            x["credit"] = "Photo : " + marque + " (presse)"
+            x["credit"] = s(c["texte"], 200) if libre else "Photo : " + marque + " (presse)"
         items.append(x)
     eds.append({
         "date": s(d.get("date") or _id, 10),

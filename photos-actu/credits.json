@@ -10,5 +10,18 @@
  "2026-12-16-1": "brabus.com",
  "2026-12-14-4": "france.nissannews.com",
  "2026-12-15-2": "press.bmwgroup.com",
- "2026-12-17-2": "renault.fr"
+ "2026-12-17-2": "renault.fr",
+ "2026-12-17-0": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : MrWalkr, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "2026-12-16-0": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : MrWalkr, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "2026-12-14-2": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : Banhada, CC BY 4.0, via Wikimedia Commons"
+ },
+ "2026-12-16-5": "dacia.co.uk"
 }
