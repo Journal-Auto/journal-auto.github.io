@@ -217,6 +217,12 @@ header{align-items:center}
 .cmp-t thead th{font:600 .8rem var(--f-body);color:var(--muted);text-transform:uppercase}.cmp-t thead b{display:block;font:italic 800 1.15rem var(--f-display);color:var(--fg)}
 .cmp-t tbody th{width:28%;color:var(--muted);font-weight:600}.cmp-t td.win{color:var(--accent);font-weight:800}
 .sem-top details summary{cursor:pointer;list-style:none}.sem-top details summary::-webkit-details-marker{display:none}.sem-top details summary h4{display:inline}
+.clt{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:14px 18px;margin:0 0 18px}
+.clt h3{margin:0 0 8px;font:italic 800 1.15rem var(--f-display);text-transform:uppercase}.clt ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.clt li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.clt li:last-child{border:0}
+.clt li b{font:italic 800 1.05rem var(--f-display);color:var(--accent)}.clt li.moi{font-weight:700}.clt .pts{font-variant-numeric:tabular-nums;font-weight:700}
+.clt form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.clt input{flex:1 1 160px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.clt .msg{color:var(--muted);font-size:.9rem;margin:6px 0 0}
 .stars{display:inline-flex;gap:2px;float:right;margin:0 6px}.stars button{all:unset;cursor:pointer;font-size:1.15rem;line-height:1;color:var(--line);padding:2px}
 .stars button[aria-pressed=true]{color:#f5b301}
 .top-m{list-style:none;margin:0;padding:0;display:grid;gap:8px}.top-m li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
@@ -279,8 +285,9 @@ header{align-items:center}
  </section>
 
  <section class="view" id="v-quiz" hidden>
-  <h2>Le quiz de la semaine</h2>
-  <p class="lead">5 questions sur les actus de la semaine, chaque vendredi. Touche une réponse : tu vois tout de suite si c'est juste.</p>
+  <h2>Le quiz du jour</h2>
+  <p class="lead">2 quiz par jour sur les actus, 5 questions chacun. Touche une réponse : tu vois tout de suite si c'est juste. Ta première partie compte pour le classement de la semaine.</p>
+  <div class="clt" id="clt"></div>
   <div class="filtres" id="qz-nav"></div>
   <div id="qz-box"></div>
  </section>
@@ -461,8 +468,26 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi],[dat
  if(b.dataset.qz){qzSel=b.dataset.qz;quiz();return}
  if(b.dataset.qreset){LS.set(qKey(b.dataset.qreset),{});quiz();return}
  const Q=QUIZ.find(q=>q.id===qzSel),R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;R[b.dataset.qi]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();
- if(Object.keys(R).length===Q.questions.length)$('qz-box').scrollIntoView({behavior:'smooth'})});
-fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz()}).catch(()=>{});
+ if(Object.keys(R).length===Q.questions.length){$('qz-box').scrollIntoView({behavior:'smooth'});envoyerScores()}});
+
+const CLT='https://journal-auto-classement.mon-journal.workers.dev';
+const joueur=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
+const post=(u,d)=>fetch(CLT+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json());
+let cltMsg='';
+async function envoyerScores(){if(!LS.get('ja-pseudo',''))return;const env=LS.get('ja-envoyes',{});
+ for(const Q of QUIZ){if(env[Q.id])continue;const R=LS.get(qKey(Q.id),{});if(Object.keys(R).length!==Q.questions.length)continue;
+  try{const r=await post('/score',{joueur,quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}}catch{}}
+ classement()}
+async function classement(){const box=$('clt');if(!box)return;const ps=LS.get('ja-pseudo','');
+ let d=null;try{d=await fetch(CLT+'/top?joueur='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{}
+ const top=d&&d.top||[],med=['🥇','🥈','🥉'];
+ box.innerHTML=`<h3>🏆 Classement de la semaine</h3>${d?(top.length?`<ol>${top.map((t,i)=>`<li class="${ps&&t.pseudo===ps?'moi':''}"><b>${med[i]||i+1}</b><span>${e(t.pseudo)}</span><span class="pts">${t.points} pts</span></li>`).join('')}</ol>`:'<p class="msg">Personne n\'a encore joué cette semaine. Sois le premier !</p>')+(d.moi&&d.moi.rang>10?`<p class="msg">Toi : ${d.moi.rang}e avec ${d.moi.points} pts.</p>`:''):'<p class="msg">Classement indisponible pour le moment.</p>'}
+ ${ps?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:`<form id="clt-f"><input id="clt-p" maxlength="16" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé.</p>`}
+ ${cltMsg?`<p class="msg">${e(cltMsg)}</p>`:''}`}
+document.addEventListener('submit',async ev=>{if(ev.target.id!=='clt-f')return;ev.preventDefault();const p=$('clt-p').value.trim();
+ try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
+document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;LS.set('ja-pseudo','');cltMsg='';classement()});
+fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
 function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
  const c=t==='dark'?'#0C0D0F':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#0C0D0F';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}

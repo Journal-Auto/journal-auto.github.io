@@ -1,0 +1,50 @@
+// Classement du quiz du Journal auto : pseudo seulement, aucun e-mail, aucune adresse IP gardée.
+const SITE = "https://journal-auto.github.io";
+const OK_ORIG = o => o === SITE || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o || "");
+const INTERDITS = ["con", "pute", "merde", "encul", "salop", "nazi", "bite", "couille", "connard", "fdp", "ntm", "pd"];
+const cors = req => { const o = req.headers.get("Origin"); return { "Access-Control-Allow-Origin": OK_ORIG(o) ? o : SITE, "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" }; };
+const json = (req, d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...cors(req) } });
+function parisDate(t = Date.now()) { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)); return p; }
+function semaine(t = Date.now()) { const [y, m, d] = parisDate(t).split("-").map(Number); const dt = new Date(Date.UTC(y, m - 1, d)); const j = (dt.getUTCDay() + 6) % 7; dt.setUTCDate(dt.getUTCDate() - j + 3); const a = dt.getUTCFullYear(); const s1 = new Date(Date.UTC(a, 0, 4)); const n = 1 + Math.round(((dt - s1) / 864e5 - 3 + ((s1.getUTCDay() + 6) % 7)) / 7); return `${a}-S${String(n).padStart(2, "0")}`; }
+const joueurOk = j => typeof j === "string" && /^[a-f0-9]{32}$/.test(j);
+async function quizzes() { const r = await fetch(SITE + "/quiz.json", { cf: { cacheTtl: 120, cacheEverything: true } }); if (!r.ok) throw new Error("quiz"); const j = await r.json(); return Array.isArray(j.quiz) ? j.quiz : []; }
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
+    const u = new URL(req.url);
+    try {
+      if (req.method === "GET" && u.pathname === "/top") {
+        const sem = semaine();
+        const { results } = await env.DB.prepare("SELECT j.pseudo, SUM(s.score) AS points, COUNT(*) AS quiz FROM scores s JOIN joueurs j ON j.joueur = s.joueur WHERE s.semaine = ? GROUP BY s.joueur ORDER BY points DESC, quiz ASC, MIN(s.cree) ASC LIMIT 10").bind(sem).all();
+        let moi = null; const jr = u.searchParams.get("joueur");
+        if (joueurOk(jr)) { const r = await env.DB.prepare("SELECT j.pseudo, COALESCE((SELECT SUM(score) FROM scores WHERE joueur = ?1 AND semaine = ?2), 0) AS points FROM joueurs j WHERE j.joueur = ?1").bind(jr, sem).first(); if (r) { const rg = await env.DB.prepare("SELECT COUNT(*) AS n FROM (SELECT SUM(score) AS p FROM scores WHERE semaine = ? GROUP BY joueur) WHERE p > ?").bind(sem, r.points).first(); moi = { pseudo: r.pseudo, points: r.points, rang: r.points > 0 ? rg.n + 1 : null }; } }
+        return json(req, { semaine: sem, top: results, moi });
+      }
+      if (req.method === "POST" && u.pathname === "/pseudo") {
+        const b = await req.json(); const p = String(b.pseudo || "").trim();
+        if (!joueurOk(b.joueur)) return json(req, { erreur: "joueur" }, 400);
+        if (!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9_-]{3,16}$/.test(p)) return json(req, { erreur: "Pseudo : 3 à 16 lettres ou chiffres, sans espace." }, 400);
+        const low = p.toLowerCase(); if (INTERDITS.some(m => low === m || (m.length > 3 && low.includes(m)))) return json(req, { erreur: "Choisis un autre pseudo." }, 400);
+        const pris = await env.DB.prepare("SELECT joueur FROM joueurs WHERE pseudo = ? COLLATE NOCASE").bind(p).first();
+        if (pris && pris.joueur !== b.joueur) return json(req, { erreur: "Ce pseudo est déjà pris." }, 409);
+        await env.DB.prepare("INSERT INTO joueurs (joueur, pseudo, cree) VALUES (?, ?, ?) ON CONFLICT(joueur) DO UPDATE SET pseudo = excluded.pseudo").bind(b.joueur, p, Date.now()).run();
+        return json(req, { ok: true, pseudo: p });
+      }
+      if (req.method === "POST" && u.pathname === "/score") {
+        const b = await req.json();
+        if (!joueurOk(b.joueur) || typeof b.quiz !== "string" || !Array.isArray(b.reponses)) return json(req, { erreur: "requête" }, 400);
+        const jr = await env.DB.prepare("SELECT 1 FROM joueurs WHERE joueur = ?").bind(b.joueur).first();
+        if (!jr) return json(req, { erreur: "Choisis d'abord un pseudo." }, 403);
+        const Q = (await quizzes()).find(q => q.id === b.quiz);
+        if (!Q || !Array.isArray(Q.questions)) return json(req, { erreur: "quiz inconnu" }, 404);
+        const age = (Date.parse(parisDate()) - Date.parse(Q.id.slice(0, 10))) / 864e5;
+        if (!(age >= 0 && age <= 7)) return json(req, { erreur: "Ce quiz est trop ancien pour le classement." }, 400);
+        const total = Q.questions.length; let score = 0;
+        Q.questions.forEach((q, i) => { if (Number(b.reponses[i]) === q.bonne) score++; });
+        const r = await env.DB.prepare("INSERT OR IGNORE INTO scores (joueur, quiz, semaine, score, total, cree) VALUES (?, ?, ?, ?, ?, ?)").bind(b.joueur, Q.id, semaine(), score, total, Date.now()).run();
+        return json(req, { ok: true, score, total, deja: r.meta.changes === 0 });
+      }
+      return json(req, { erreur: "introuvable" }, 404);
+    } catch (e) { return json(req, { erreur: "serveur" }, 500); }
+  }
+};
