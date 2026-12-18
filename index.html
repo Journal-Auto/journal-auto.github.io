@@ -25,6 +25,9 @@
  --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0C0D0F;--panel:#16181C;--fg:#F2F3F5;--muted:#9AA0A9;--line:#2A2D33;--accent:#FF2A1F;--c-new:#FF4A3F;--c-ev:#3FD1B0;--c-mkt:#C3C8D0;
  --tex:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);color-scheme:dark}
+:root[data-marque]{--bg:color-mix(in srgb,var(--accent) 22%,#F2F3F5);--panel:color-mix(in srgb,var(--accent) 7%,#FFFFFF);--line:color-mix(in srgb,var(--accent) 38%,#CDD1D7);--muted:color-mix(in srgb,var(--accent) 25%,#4A5059)}
+@media (prefers-color-scheme:dark){:root[data-marque]:not([data-theme=light]){--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}}
+:root[data-marque][data-theme=dark]{--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;
@@ -475,7 +478,7 @@ document.addEventListener('click',ev=>{
 function prefsPhilippe(){return LS.get('ja-pref-philippe',null)}
 const COUL=[['journal','Journal auto (rouge)',null,null],['ferrari','Rouge Ferrari','#DC0000','#FFFFFF'],['bugatti','Bleu Bugatti','#1B4D9B','#FFFFFF'],['lamborghini','Jaune Lamborghini','#F2B705','#111317'],['mclaren','Orange McLaren','#FF8000','#111317'],['aston','Vert Aston Martin','#00665E','#FFFFFF'],['amg','Turquoise AMG','#00A19B','#FFFFFF'],['alpine','Bleu Alpine','#0055A4','#FFFFFF'],['koenigsegg','Gris Koenigsegg','#5A6470','#FFFFFF']];
 const cKey=()=>'ja-couleur-'+(user||'invite');
-function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;
+function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;if(c[2])document.documentElement.dataset.marque=c[0];else delete document.documentElement.dataset.marque;
  if(c[2]){r.setProperty('--accent',c[2]);r.setProperty('--accent-fg',c[3]);if(c[3]!=='#FFFFFF')r.setProperty('--accent-txt','color-mix(in srgb,'+c[2]+' 60%,var(--fg))');else r.removeProperty('--accent-txt')}else{r.removeProperty('--accent-txt');r.removeProperty('--accent');r.removeProperty('--accent-fg');}
  $('coul').innerHTML=COUL.map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===c[0]}"><i style="background:${x[2]||'#D50000'}"></i>${x[1]}</button>`).join('')}
 $('b-coul').addEventListener('click',()=>{couleur(LS.get(cKey(),'journal'));$('ov-coul').hidden=false});
