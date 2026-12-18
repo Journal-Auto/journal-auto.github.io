@@ -1,6 +1,6 @@
 # Classement du quiz
 
-Service : Worker Cloudflare `journal-auto-classement` (https://journal-auto-classement.mon-journal.workers.dev), base D1 `journal-auto-classement` sur le compte Cloudflare d'Elliot. Source : `worker.js`.
+Service : Worker Cloudflare `journal-auto-classement` (https://journal-auto-classement.mon-journal.workers.dev), base D1 `journal-auto-classement` sur le compte Cloudflare du site. Source : `worker.js`.
 
 Données : `joueurs(joueur, pseudo, cree)` et `scores(joueur, quiz, semaine, score, total, cree)`. Ni e-mail, ni adresse IP : le Worker ne lit pas CF-Connecting-IP et n'écrit aucun journal.
 

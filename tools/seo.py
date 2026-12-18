@@ -1,4 +1,4 @@
-"""Fichiers pour les moteurs de recherche (demandé par Elliot le 18 décembre 2026).
+"""Fichiers pour les moteurs de recherche (demandé le 18 décembre 2026).
 
 Usage : python3 -I tools/seo.py [dossier du site]   (par défaut : le dossier parent de tools/)
 

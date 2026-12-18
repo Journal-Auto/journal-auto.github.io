@@ -632,7 +632,7 @@ if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&N
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 <script>
-// Accueil neutre et bouton Partager (demandé par Elliot le 18 décembre 2026)
+// Accueil neutre et bouton Partager (demandé le 18 décembre 2026)
 {
 const $=id=>document.getElementById(id);
 $('b-lire').addEventListener('click',()=>$('b-invite').click());
