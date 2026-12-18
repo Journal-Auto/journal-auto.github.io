@@ -342,7 +342,7 @@ function jours(){
 }
 function marques(){
  const all=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n})));
- $('marques-sec').hidden=!all.length;
+ $('marques-sec').hidden=true;return;
  $('marques').innerHTML=MES.map(m=>{const L=all.filter(o=>re(m).test(txt(o.it))).slice(0,3);
   return `<div class="marque"><h3>${e(m)}</h3>${L.length?`<ul>${L.map(o=>`<li><button data-go="${e(o.x.date)}" data-n="${o.n}">${e(o.it.titre)}</button><small>${court(o.x.date)}</small></li>`).join('')}</ul>`:'<p class="rien">Rien de neuf dans les éditions archivées.</p>'}</div>`}).join('');
 }
