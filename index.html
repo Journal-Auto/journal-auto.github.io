@@ -94,6 +94,7 @@ header p{margin:0;color:var(--muted)}
 .item .body{padding:16px 20px 18px}
 .photo{margin:0;background:var(--line)}
 .photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+.photo.petite img{max-width:min(100%,var(--pw));margin:0 auto}
 .photo figcaption{font-size:.8rem;color:var(--muted);padding:6px 20px 0;background:var(--panel)}
 .chip{display:inline-block;font:italic 700 .75rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;padding:1px 8px;border:1.5px solid currentColor}
 .chip.nouveautes{color:var(--c-new)}.chip.electrique{color:var(--c-ev)}.chip.marche{color:var(--c-mkt)}
@@ -376,7 +377,7 @@ function edition(){
  $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2></div>
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
-  ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy">${it.credit?`<figcaption>${e(it.credit)}</figcaption>`:''}</figure>`:''}
+  ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}">${it.credit?`<figcaption>${e(it.credit)}</figcaption>`:''}</figure>`:''}
   <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}

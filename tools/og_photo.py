@@ -19,8 +19,9 @@ if not m: sys.exit("pas d'og:image")
 img = html.unescape(m.group(1))
 if not img.startswith("https://"): sys.exit("image non https")
 raw = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", "Mozilla/5.0", img], capture_output=True).stdout
-im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1200, 1200))
-c = Image.new("RGB", im.size); c.paste(im); c.save(out, "JPEG", quality=82, optimize=True)
+im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1600, 1600))
+if im.width < 1000: print("ATTENTION image petite", im.size, "- cherche une version plus grande sur le site presse si possible")
+c = Image.new("RGB", im.size); c.paste(im); c.save(out, "JPEG", quality=86, optimize=True, progressive=True)
 try: d = json.load(open(cred, encoding="utf-8"))
 except Exception: d = {}
 d[key] = re.sub(r"^www\.", "", url.split("/")[2]); json.dump(d, open(cred, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
