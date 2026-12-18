@@ -1,10 +1,16 @@
-"""Récupère la photo (og:image) d'un article pour une nouveauté sans photo.
+"""Récupère la photo (og:image) d'une page du SITE PRESSE OFFICIEL d'une marque pour une nouveauté sans photo.
+Les articles de médias ou de blogs sont refusés : leurs photos ne sont pas à nous (droit d'auteur).
 Usage : python3 -I og_photo.py <url article> <sortie .jpg> <credits.json> <clé AAAA-MM-JJ-n>
 Ne contourne aucun refus : si le site répond 403 ou n'a pas d'og:image, on abandonne."""
 import sys, re, html, subprocess, io, json, os
 from PIL import Image
 url, out, cred, key = sys.argv[1:5]
 if not url.startswith("https://"): sys.exit("url non https")
+# Seulement les sites presse officiels des marques (droit d'auteur) : voir tools/sources_photos.json
+OFF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources_photos.json"), encoding="utf-8"))
+hote = re.sub(r"^www\.", "", url.split("/")[2].split(":")[0].lower())
+if not any(hote == d or hote.endswith("." + d) for d in OFF if not d.startswith("_")):
+    sys.exit("source non officielle : prends la photo sur le site presse de la marque")
 r = subprocess.run(["curl", "-sL", "--max-time", "25", "-A", "Mozilla/5.0", "-w", "\\n%{http_code}", url], capture_output=True).stdout.decode("utf-8", "ignore")
 page, code = r.rsplit("\n", 1)
 if code != "200": sys.exit("refus " + code)

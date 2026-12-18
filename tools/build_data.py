@@ -8,6 +8,18 @@ try:
     CREDITS = json.load(open(os.path.join(SITE, "photos-actu", "credits.json"), encoding="utf-8"))
 except Exception:
     CREDITS = {}
+# Photos : seulement celles des sites presse officiels des marques (voir tools/sources_photos.json).
+try:
+    OFF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources_photos.json"), encoding="utf-8"))
+except Exception:
+    OFF = {}
+
+def officiel(dom):
+    dom = (dom or "").lower()
+    for d, marque in OFF.items():
+        if not d.startswith("_") and (dom == d or dom.endswith("." + d)):
+            return marque
+    return None
 
 def lire(path):
     out = []
@@ -39,10 +51,11 @@ for _id, d in lire(sys.argv[1]):
         im = it.get("image")
         if not (isinstance(im, str) and re.fullmatch(r"[0-9-]{1,20}", im)):
             im = "%s-%d" % (str(d.get("date") or _id)[:10], len(items))
-        if re.fullmatch(r"[0-9-]{1,20}", im) \
+        marque = officiel(CREDITS.get(im))
+        if marque and re.fullmatch(r"[0-9-]{1,20}", im) \
                 and os.path.exists(os.path.join(SITE, "photos-actu", im + ".jpg")):
             x["photo"] = "photos-actu/" + im + ".jpg"
-            x["credit"] = s(it.get("credit_photo"), 200) or (("Photo : via " + CREDITS[im]) if im in CREDITS else None)
+            x["credit"] = "Photo : " + marque + " (presse)"
         items.append(x)
     eds.append({
         "date": s(d.get("date") or _id, 10),
@@ -52,7 +65,7 @@ for _id, d in lire(sys.argv[1]):
         "suite": [{"sujet": s(x.get("sujet")), "texte": s(x.get("texte"))} for x in d.get("suite") or [] if isinstance(x, dict)],
     })
 eds.sort(key=lambda e: e["date"] or "", reverse=True)
-# Demandé par Elliot : le site ne garde que les éditions du dernier mois (31 jours), pour rester rapide.
+# Demandé : le site ne garde que les éditions du dernier mois (31 jours), pour rester rapide.
 _limite = (datetime.datetime.now(ZoneInfo("Europe/Paris")).date() - datetime.timedelta(days=31)).isoformat()
 eds = [e for e in eds if (e["date"] or "") >= _limite]
 
