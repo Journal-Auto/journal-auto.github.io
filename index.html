@@ -28,6 +28,10 @@
 :root[data-marque]{--bg:color-mix(in srgb,var(--accent) 22%,#F2F3F5);--panel:color-mix(in srgb,var(--accent) 7%,#FFFFFF);--line:color-mix(in srgb,var(--accent) 38%,#CDD1D7);--muted:color-mix(in srgb,var(--accent) 25%,#4A5059)}
 @media (prefers-color-scheme:dark){:root[data-marque]:not([data-theme=light]){--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}}
 :root[data-marque][data-theme=dark]{--bg:color-mix(in srgb,var(--accent) 24%,#08090B);--panel:color-mix(in srgb,var(--accent) 13%,#14161A);--line:color-mix(in srgb,var(--accent) 45%,#2A2D33);--muted:color-mix(in srgb,var(--accent) 30%,#A5ABB3)}
+html:root[data-marque=carbone]:not([data-x]){--bg:#15171a;--panel:#1c1e22;--fg:#F2F3F5;--muted:#A3A9B2;--line:#34373e;color-scheme:dark;
+ --tex:repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px)}
+html:root[data-marque=carbone]:not([data-x]) body::before{background-color:#1b1d21}
+.coul button[data-c=carbone]{background:repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px);color:#fff}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;
@@ -478,7 +482,7 @@ document.addEventListener('click',ev=>{
  if(t.dataset.fi!==undefined){fiM=t.dataset.fi;fiches();return}
 });
 function prefsPhilippe(){return LS.get('ja-pref-philippe',null)}
-const COUL=[['journal','Journal auto (rouge)',null,null],['ferrari','Rouge Ferrari','#DC0000','#FFFFFF'],['bugatti','Bleu Bugatti','#1B4D9B','#FFFFFF'],['lamborghini','Jaune Lamborghini','#F2B705','#111317'],['mclaren','Orange McLaren','#FF8000','#111317'],['aston','Vert Aston Martin','#00665E','#FFFFFF'],['amg','Turquoise AMG','#00A19B','#FFFFFF'],['alpine','Bleu Alpine','#0055A4','#FFFFFF'],['koenigsegg','Gris Koenigsegg','#5A6470','#FFFFFF']];
+const COUL=[['journal','Journal auto (rouge)',null,null],['ferrari','Rouge Ferrari','#DC0000','#FFFFFF'],['bugatti','Bleu Bugatti','#1B4D9B','#FFFFFF'],['lamborghini','Jaune Lamborghini','#F2B705','#111317'],['mclaren','Orange McLaren','#FF8000','#111317'],['aston','Vert Aston Martin','#00665E','#FFFFFF'],['amg','Turquoise AMG','#00A19B','#FFFFFF'],['alpine','Bleu Alpine','#0055A4','#FFFFFF'],['carbone','Carbone','#E10600','#FFFFFF']];
 const cKey=()=>'ja-couleur-'+(user||'invite');
 const T=(x,c,sz)=>`<text x="50" y="${x}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="${sz||34}" fill="${c}">JA</text>`;
 const BADGE={
@@ -488,10 +492,9 @@ const BADGE={
  mclaren:`<circle cx="50" cy="50" r="45" fill="#FF8000"/><path d="M20 70 Q55 30 85 34 Q60 42 30 76Z" fill="#fff"/>${T(60,'#111',34)}`,
  aston:`<rect x="6" y="14" width="88" height="72" rx="10" fill="#00665E"/><path d="M12 50H32M68 50H88M14 42H30M70 42H86M16 58H30M70 58H84" stroke="#D8C38A" stroke-width="3"/>${T(62,'#fff',30)}`,
  amg:`<rect x="6" y="6" width="88" height="88" rx="8" fill="#111"/><rect x="6" y="80" width="88" height="6" fill="#00A19B"/>${T(60,'#00A19B',36)}`,
- alpine:`<circle cx="50" cy="50" r="45" fill="#0055A4"/><path d="M26 78 L50 64 L74 78" fill="none" stroke="#fff" stroke-width="5"/>${T(56,'#fff',34)}`,
- koenigsegg:`<polygon points="50,6 92,50 50,94 8,50" fill="#5A6470"/><polygon points="50,16 82,50 50,84 18,50" fill="none" stroke="#F28C28" stroke-width="3"/>${T(61,'#fff',30)}`};
+ alpine:`<circle cx="50" cy="50" r="45" fill="#0055A4"/><path d="M26 78 L50 64 L74 78" fill="none" stroke="#fff" stroke-width="5"/>${T(56,'#fff',34)}`,};
 const badge=id=>BADGE[id]?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${BADGE[id]}</svg>`):'logo.svg';
-function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;if(c[2])document.documentElement.dataset.marque=c[0];else delete document.documentElement.dataset.marque;$('logo').src=badge(c[0]);$('logo').classList.toggle('badge',!!c[2]);
+function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;if(c[2])document.documentElement.dataset.marque=c[0];else delete document.documentElement.dataset.marque;$('logo').src=badge(c[0]);$('logo').classList.toggle('badge',!!BADGE[c[0]]);
  if(c[2]){r.setProperty('--accent',c[2]);r.setProperty('--accent-fg',c[3]);if(c[3]!=='#FFFFFF')r.setProperty('--accent-txt','color-mix(in srgb,'+c[2]+' 60%,var(--fg))');else r.removeProperty('--accent-txt')}else{r.removeProperty('--accent-txt');r.removeProperty('--accent');r.removeProperty('--accent-fg');}
  $('coul').innerHTML=COUL.map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===c[0]}"><img src="${badge(x[0])}" alt="" width="48" height="48">${x[1]}</button>`).join('')}
 $('b-coul').addEventListener('click',()=>{couleur(LS.get(cKey(),'journal'));$('ov-coul').hidden=false});
