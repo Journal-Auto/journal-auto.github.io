@@ -9,7 +9,7 @@ from pywebpush import webpush, WebPushException
 subs = json.load(open(sys.argv[1]))
 if isinstance(subs, dict): subs = [subs]
 data = json.dumps({"title": sys.argv[2], "body": sys.argv[3],
-                   "url": sys.argv[4] if len(sys.argv) > 4 else "https://martin02014.github.io/journal-auto/"})
+                   "url": sys.argv[4] if len(sys.argv) > 4 else "https://journal-auto.github.io/"})
 key = os.environ["VAPID_PRIVATE"]
 ok = 0
 garder = []

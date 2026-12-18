@@ -1,7 +1,7 @@
 """Vérifie que chaque photo citée dans data.json s'affiche sur le site en ligne.
 Usage : python3 -I verifier.py <data.json> [url du site]"""
 import sys, json, subprocess
-site = sys.argv[2] if len(sys.argv) > 2 else "https://martin02014.github.io/journal-auto/"
+site = sys.argv[2] if len(sys.argv) > 2 else "https://journal-auto.github.io/"
 d = json.load(open(sys.argv[1], encoding="utf-8")); bad = []; n = 0
 paths = [i["photo"] for e in d["editions"] for i in e["items"] if i.get("photo")] + [g["photo"] for g in d.get("galerie", [])]
 for p in paths:
