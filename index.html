@@ -228,7 +228,7 @@ header{align-items:center}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="lien" id="b-coul" type="button">🎨 Couleurs</button> · <a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="lien" id="b-coul" type="button">🎨 Couleurs</button> · <button class="lien" id="b-sauv" type="button">💾 Sauvegarde</button> · <a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -318,6 +318,17 @@ header{align-items:center}
  <textarea id="nt-code" class="search" rows="4" readonly hidden style="font:12px monospace;min-height:90px"></textarea>
  <button class="go" type="button" id="nt-copy" hidden>Copier le code</button>
  <p><button class="lien" type="button" id="nt-x">Fermer</button></p>
+</div></div>
+<div class="ov" id="ov-sauv" hidden><div class="box">
+ <h2>Sauvegarde</h2>
+ <p>Pas besoin de compte ni d'e-mail. Copie ton code et garde-le (dans tes notes ou envoie-le toi). Sur un autre téléphone ou ordi, colle-le ici pour retrouver tes favoris, tes scores de quiz, tes notes et tes couleurs.</p>
+ <textarea id="sv-code" class="search" rows="4" readonly style="font:12px monospace;min-height:90px"></textarea>
+ <button class="go" type="button" id="sv-copy">Copier mon code</button>
+ <p><b>Récupérer une sauvegarde</b></p>
+ <textarea id="sv-in" class="search" rows="3" placeholder="Colle ton code ici" style="font:12px monospace;min-height:70px"></textarea>
+ <button class="go" type="button" id="sv-load">Récupérer</button>
+ <p id="sv-msg" role="status"></p>
+ <p><button class="lien" type="button" id="sv-x">Fermer</button></p>
 </div></div>
 <script>
 {
@@ -588,6 +599,21 @@ $('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.wr
 $('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
 if(LS.get('ja-notif',null)===false)$('b-notif').textContent='🔕 Notif';
 if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&LS.get('ja-notif-envoi','')!==new Date().toISOString().slice(0,10))ntSend(s).catch(()=>{})}).catch(()=>{});
+// Sauvegarde sans compte : un code qui contient les données du site
+{const PAS=/^ja-notif/;
+ const enc=o=>'JA1-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+ const dec=c=>{c=c.replace(/\s+/g,'');if(!c.startsWith('JA1-'))throw 0;return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.slice(4)),x=>x.charCodeAt(0))))};
+ const msg=t=>$('sv-msg').textContent=t;
+ $('b-sauv').addEventListener('click',()=>{const o={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ja-')&&!PAS.test(k))o[k]=localStorage.getItem(k)}
+  $('sv-code').value=enc(o);$('sv-in').value='';msg('');$('ov-sauv').hidden=false});
+ $('sv-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sv-code').value);msg('Code copié ✅')}catch{$('sv-code').select();msg('Sélectionné : fais Copier.')}});
+ $('sv-load').addEventListener('click',()=>{let o;try{o=dec($('sv-in').value)}catch{msg('Ce code ne marche pas. Vérifie que tu l\'as collé en entier.');return}
+  for(const[k,v]of Object.entries(o)){if(!k.startsWith('ja-')||PAS.test(k)||typeof v!=='string')continue;
+   if(k==='ja-favs'||k==='ja-lus'){try{const a=JSON.parse(localStorage.getItem(k)||'[]'),b=JSON.parse(v);localStorage.setItem(k,JSON.stringify([...new Set([...a,...b])]));continue}catch{}}
+   localStorage.setItem(k,v)}
+  msg('Sauvegarde récupérée ✅');setTimeout(()=>location.reload(),800)});
+ $('sv-x').addEventListener('click',()=>$('ov-sauv').hidden=true)}
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
