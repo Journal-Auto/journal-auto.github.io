@@ -1,5 +1,5 @@
 // Journal auto : lecture hors ligne. Les données (JSON) viennent du réseau d'abord, les images du cache d'abord.
-const V='ja-v2',BASE=['./','index.html','logo.svg','icon.png','favicon.png','manifest.json','data.json','perso.json','quiz.json'];
+const V='ja-v3',BASE=['./','index.html','logo.svg','icon.png','favicon.png','manifest.json','data.json','perso.json','quiz.json','anecdotes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

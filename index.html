@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.6 var(--f-body)
  padding:calc(24px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);background-image:var(--tex)}
 .wrap{max-width:1240px;margin:0 auto}
-a{color:var(--accent)}
+a{color:var(--accent-txt,var(--accent))}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px;padding-bottom:22px;
@@ -73,6 +73,15 @@ header p{margin:0;color:var(--muted)}
 .ess{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);padding:14px 20px;margin-bottom:22px}
 .ess h3,.suite h3,.suivi>h3{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 6px}
 .ess ul{margin:0;padding-left:20px}
+.ess.dix{border-left:0;border-top:5px solid var(--accent);padding:16px 20px}
+.ess.dix ol{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:10px}
+.ess.dix li{counter-increment:p;display:grid;grid-template-columns:2rem 1fr;gap:10px;align-items:start;font-weight:600;line-height:1.4}
+.ess.dix li::before{content:counter(p);font:italic 800 1.7rem/1 var(--f-display);color:var(--accent)}
+.anec{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin-bottom:18px}
+.anec-ic{flex:none;font-size:1.6rem;line-height:1}.anec h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-txt,var(--accent))}.anec p{margin:0}
+.coul{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.coul button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 6px;border:2px solid var(--line);font-size:.85rem;font-weight:600;text-align:center}
+.coul button[aria-pressed=true]{border-color:var(--fg)}.coul i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .item{background:var(--panel);border:1px solid var(--line);margin-bottom:16px;overflow:hidden}
 .item .body{padding:16px 20px 18px}
 .photo{margin:0;background:var(--line)}
@@ -136,7 +145,7 @@ header{align-items:center}
 .score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;background:var(--fg);color:var(--bg);padding:16px 20px}
 .score b{font:italic 800 2.6rem/1 var(--f-display)}
 .score button{all:unset;cursor:pointer;text-decoration:underline;font-weight:600;margin-left:auto}
-.lien{all:unset;cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline}
+.lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
 .box h2{font:italic 800 2.4rem/1 var(--f-display);text-transform:uppercase;margin:0}
@@ -209,7 +218,7 @@ header{align-items:center}
   <img class="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span> <button class="lien" id="b-pref" type="button" hidden>Mes voitures</button> <button class="lien" id="b-qui" type="button">Changer</button> · <button class="lien" id="b-notif" type="button">🔔 Notif</button> · <button class="lien" id="b-coul" type="button">🎨 Couleurs</button> · <button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -227,6 +236,7 @@ header{align-items:center}
    <ul class="days" id="days"></ul>
   </aside>
   <main>
+   <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p></div></div>
    <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
    <div class="filtres" id="filtres" role="group" aria-label="Filtrer le journal"></div>
    <div id="edition"></div>
@@ -285,6 +295,12 @@ header{align-items:center}
  <button class="go" type="submit">C'est parti</button>
  <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Je ne suis pas Philippe</button></p>
 </form></div>
+<div class="ov" id="ov-coul" hidden><div class="box">
+ <h2>Couleurs du site</h2>
+ <p>Choisis la couleur de ta marque préférée.</p>
+ <div class="coul" id="coul"></div>
+ <p><button class="lien" type="button" id="coul-x">Fermer</button></p>
+</div></div>
 <div class="ov" id="ov-notif" hidden><div class="box">
  <h2>Notification du matin</h2>
  <p id="nt-msg">Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.</p>
@@ -344,7 +360,7 @@ function edition(){
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
  const its=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));
  $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2></div>
- ${(x.essentiel||[]).length&&!actif()?`<div class="ess"><h3>L'essentiel</h3><ul>${x.essentiel.map(p=>`<li>${e(p)}</li>`).join('')}</ul></div>`:''}
+ ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy">${it.credit?`<figcaption>${e(it.credit)}</figcaption>`:''}</figure>`:''}
   <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
@@ -457,7 +473,18 @@ document.addEventListener('click',ev=>{
  if(t.dataset.fi!==undefined){fiM=t.dataset.fi;fiches();return}
 });
 function prefsPhilippe(){return LS.get('ja-pref-philippe',null)}
+const COUL=[['journal','Journal auto (rouge)',null,null],['ferrari','Rouge Ferrari','#DC0000','#FFFFFF'],['bugatti','Bleu Bugatti','#1B4D9B','#FFFFFF'],['lamborghini','Jaune Lamborghini','#F2B705','#111317'],['mclaren','Orange McLaren','#FF8000','#111317'],['aston','Vert Aston Martin','#00665E','#FFFFFF'],['amg','Turquoise AMG','#00A19B','#FFFFFF'],['alpine','Bleu Alpine','#0055A4','#FFFFFF'],['koenigsegg','Gris Koenigsegg','#5A6470','#FFFFFF']];
+const cKey=()=>'ja-couleur-'+(user||'invite');
+function couleur(id){const c=COUL.find(x=>x[0]===id)||COUL[0];const r=document.documentElement.style;
+ if(c[2]){r.setProperty('--accent',c[2]);r.setProperty('--accent-fg',c[3]);if(c[3]!=='#FFFFFF')r.setProperty('--accent-txt','color-mix(in srgb,'+c[2]+' 60%,var(--fg))');else r.removeProperty('--accent-txt')}else{r.removeProperty('--accent-txt');r.removeProperty('--accent');r.removeProperty('--accent-fg');}
+ $('coul').innerHTML=COUL.map(x=>`<button type="button" data-c="${x[0]}" aria-pressed="${x[0]===c[0]}"><i style="background:${x[2]||'#D50000'}"></i>${x[1]}</button>`).join('')}
+$('b-coul').addEventListener('click',()=>{couleur(LS.get(cKey(),'journal'));$('ov-coul').hidden=false});
+$('coul-x').addEventListener('click',()=>{$('ov-coul').hidden=true});
+$('coul').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;LS.set(cKey(),b.dataset.c);couleur(b.dataset.c)});
+fetch('anecdotes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const a=j.anecdotes||[];if(!a.length)return;const n=new Date(),j0=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(n.getFullYear(),0,0))/864e5);
+ $('anec-t').textContent=a[j0%a.length];$('anec').hidden=false}).catch(()=>{});
 function appliquer(){
+ couleur(LS.get(cKey(),'journal'));
  const U=user&&USERS[user];
  if(user==='philippe'){const p=prefsPhilippe()||{marques:[],autres:[]};extraRe={};(p.autres||[]).forEach(a=>{extraRe[a]=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')});MES=[...(p.marques||[]),...(p.autres||[])]}
  else MES=U&&U.marques?U.marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'];
