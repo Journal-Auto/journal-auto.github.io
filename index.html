@@ -197,16 +197,6 @@ header{align-items:center}
 .cmp-t thead th{font:600 .8rem var(--f-body);color:var(--muted);text-transform:uppercase}.cmp-t thead b{display:block;font:italic 800 1.15rem var(--f-display);color:var(--fg)}
 .cmp-t tbody th{width:28%;color:var(--muted);font-weight:600}.cmp-t td.win{color:var(--accent);font-weight:800}
 .sem-top details summary{cursor:pointer;list-style:none}.sem-top details summary::-webkit-details-marker{display:none}.sem-top details summary h4{display:inline}
-.race{margin-top:14px;padding:14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent)}
-.race-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.race-h b{font:italic 800 1.05rem var(--f-display);text-transform:uppercase}
-.race-h button{min-height:44px;padding:0 18px;border:0;background:var(--accent);color:var(--accent-fg);font:700 .95rem var(--f-body);cursor:pointer;transform:skewX(-10deg)}
-.race-h button:disabled{opacity:.6}
-.lane{display:grid;grid-template-columns:minmax(0,7.5em) 1fr 4.2em;gap:8px;align-items:center;margin:6px 0}
-.lane .nm{font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lane .tm{font:700 .95rem var(--f-body);text-align:right;font-variant-numeric:tabular-nums}
-.track{position:relative;height:30px;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.08) 22px 24px),#24272c;
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
-.track::after{content:'';position:absolute;right:0;top:0;bottom:0;width:8px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/8px 8px}
-.car{position:absolute;left:0;top:2px;font-size:22px;line-height:26px;font-style:normal;transform:scaleX(-1)}.car.c0{filter:hue-rotate(0deg)}.car.c1{filter:grayscale(1) brightness(1.4)}
 .stars{display:inline-flex;gap:2px;float:right;margin:0 6px}.stars button{all:unset;cursor:pointer;font-size:1.15rem;line-height:1;color:var(--line);padding:2px}
 .stars button[aria-pressed=true]{color:#f5b301}
 .top-m{list-style:none;margin:0;padding:0;display:grid;gap:8px}.top-m li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
@@ -400,18 +390,9 @@ function cmp(){
  const n=v=>{const m=String(v||'').replace(/\s/g,'').match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):NaN};
  $('cmp-box').innerHTML=`<table class="cmp-t"><thead><tr><th></th><th>${e(A.marque)}<b>${e(A.modele)}</b></th><th>${e(B.marque)}<b>${e(B.modele)}</b></th></tr></thead><tbody>${L.filter(([k])=>A[k]||B[k]).map(([k,l])=>{
   const x=n(A[k]),y=n(B[k]);const wa=k==='puissance'&&x>y,wb=k==='puissance'&&y>x;
-  return `<tr><th>${l}</th><td${wa?' class="win"':''}>${e(A[k]||'Non communiqué')}</td><td${wb?' class="win"':''}>${e(B[k]||'Non communiqué')}</td></tr>`}).join('')}${A.z100||B.z100?`<tr><th>0 à 100 km/h</th><td${A.z100&&(!B.z100||A.z100<B.z100)?' class="win"':''}>${A.z100?e(A.z100t):'Non publié'}</td><td${B.z100&&(!A.z100||B.z100<A.z100)?' class="win"':''}>${B.z100?e(B.z100t):'Non publié'}</td></tr>`:''}</tbody></table>
- ${A.z100&&B.z100?`<div class="race" id="race"><div class="race-h"><b>Chrono 0 à 100 km/h</b><button type="button" id="race-go">Lancer la course 🏁</button></div>
- ${[A,B].map((x,i)=>`<div class="lane"><span class="nm">${e(x.modele)}</span><div class="track"><i class="car c${i}" data-t="${x.z100}">🏎</i></div><span class="tm" id="tm${i}">–</span></div>`).join('')}<p class="meta" id="race-res">Temps réels annoncés par les constructeurs, joués en vrai temps.</p></div>`:''}`;
+  return `<tr><th>${l}</th><td${wa?' class="win"':''}>${e(A[k]||'Non communiqué')}</td><td${wb?' class="win"':''}>${e(B[k]||'Non communiqué')}</td></tr>`}).join('')}${A.z100||B.z100?`<tr><th>0 à 100 km/h</th><td${A.z100&&(!B.z100||A.z100<B.z100)?' class="win"':''}>${A.z100?e(A.z100t):'Non publié'}</td><td${B.z100&&(!A.z100||B.z100<A.z100)?' class="win"':''}>${B.z100?e(B.z100t):'Non publié'}</td></tr>`:''}</tbody></table>`;
 }
 document.addEventListener('change',ev=>{if(ev.target.id==='cmp-a'||ev.target.id==='cmp-b')cmp()});
-document.addEventListener('click',ev=>{if(ev.target.id!=='race-go')return;const b=ev.target;b.disabled=true;$('race-res').textContent='3… 2… 1…';
- const cars=[...document.querySelectorAll('#race .car')];cars.forEach(c=>{c.style.transition='none';c.style.left='0'});void document.body.offsetWidth;
- setTimeout(()=>{$('race-res').textContent='Partez !';const t0=performance.now();
-  cars.forEach((c,i)=>{const t=+c.dataset.t;c.style.transition=`left ${t}s cubic-bezier(.45,0,.75,.6)`;c.style.left='calc(100% - 30px)';
-   const tick=()=>{const el=(performance.now()-t0)/1000;$('tm'+i).textContent=Math.min(el,t).toFixed(2).replace('.',',')+' s';if(el<t)requestAnimationFrame(tick)};tick()});
-  const T=cars.map(c=>+c.dataset.t),w=T[0]<=T[1]?0:1,n=document.querySelectorAll('#race .nm');
-  setTimeout(()=>{$('race-res').textContent=T[0]===T[1]?'Égalité parfaite !':`🏆 ${n[w].textContent} gagne avec ${(Math.abs(T[0]-T[1])).toFixed(2).replace('.',',')} s d'avance.`;b.disabled=false;b.textContent='Rejouer 🏁'},Math.max(...T)*1000+150)},1200)});
 const nKey=()=>'ja-notes-'+(user||'invite');
 function etoiles(k,t,d){const v=(LS.get(nKey(),{})[k]||{}).n||0;return `<div class="stars" role="group" aria-label="Ta note" data-k="${e(k)}" data-t="${e(t)}" data-d="${e(d)}">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-pressed="${i<=v}" aria-label="${i} étoile${i>1?'s':''}">★</button>`).join('')}</div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-star]');if(!b)return;ev.stopPropagation();const g=b.parentElement,N=LS.get(nKey(),{}),i=+b.dataset.star;
