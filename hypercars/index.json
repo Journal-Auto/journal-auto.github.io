@@ -14,6 +14,11 @@
   "marque": "Bugatti",
   "nom": "Bugatti Tourbillon"
  },
+ "lamborghini-revuelto-sv": {
+  "maj": "2026-12-19",
+  "marque": "Lamborghini",
+  "nom": "Lamborghini Revuelto SV"
+ },
  "lamborghini-temerario": {
   "maj": "2026-12-17",
   "marque": "Lamborghini",
@@ -33,6 +38,11 @@
   "maj": "2026-12-15",
   "marque": "Porsche",
   "nom": "Porsche 911 Turbo S par Brabus"
+ },
+ "rimac-nevera-nevera-r": {
+  "maj": "2026-12-19",
+  "marque": "Rimac",
+  "nom": "Rimac Nevera / Nevera R"
  },
  "rimac-nevera-r-founder-s-edition": {
   "maj": "2026-12-13",
