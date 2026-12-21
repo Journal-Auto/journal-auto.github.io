@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-21-b",
+   "titre": "Quiz du 21 décembre · n°2",
+   "questions": [
+    {
+     "q": "Combien de Bugatti Tourbillon ont été vendues, soit toute la série ?",
+     "choix": [
+      "99",
+      "150",
+      "250",
+      "500"
+     ],
+     "bonne": 2,
+     "explication": "Les 250 exemplaires sont vendus, avec une première livraison visée au deuxième trimestre 2027.",
+     "date": "2026-12-20"
+    },
+    {
+     "q": "Quel est le prix de la Hyundai Ioniq 6 N essayée par L'argus ?",
+     "choix": [
+      "79 000 €",
+      "65 000 €",
+      "92 000 €",
+      "105 000 €"
+     ],
+     "bonne": 0,
+     "explication": "79 000 €, pour 609 ch et un 0 à 100 km/h en 3,4 s.",
+     "date": "2026-12-20"
+    },
+    {
+     "q": "À quelle date le gouvernement italien a-t-il convoqué Stellantis à Rome ?",
+     "choix": [
+      "8 janvier",
+      "22 janvier",
+      "5 février",
+      "19 février"
+     ],
+     "bonne": 1,
+     "explication": "Le 22 janvier, pour obtenir des garanties sur l'investissement, la production et l'emploi.",
+     "date": "2026-12-20"
+    },
+    {
+     "q": "Quelle puissance de pointe vise la station « Flash Charging » de BYD près d'Oslo ?",
+     "choix": [
+      "350 kW",
+      "800 kW",
+      "1 000 kW",
+      "1 500 kW"
+     ],
+     "bonne": 3,
+     "explication": "Jusqu'à 1 500 kW, avec 10 à 70 % en 5 minutes annoncé.",
+     "date": "2026-12-16"
+    },
+    {
+     "q": "Dans quelle usine BMW a-t-il construit ses 100 000 premiers iX3 ?",
+     "choix": [
+      "Munich",
+      "Leipzig",
+      "Debrecen",
+      "Spartanburg"
+     ],
+     "bonne": 2,
+     "explication": "À Debrecen, en Hongrie, moins d'un an après le début de la série.",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-a",
+   "titre": "Quiz du 21 décembre · n°1",
+   "questions": [
+    {
+     "q": "Quelle puissance atteint la Koenigsegg Sadair's Spear à l'éthanol E85 ?",
+     "choix": [
+      "1 625 ch",
+      "1 300 ch",
+      "1 500 ch",
+      "1 800 ch"
+     ],
+     "bonne": 0,
+     "explication": "1 625 ch à l'E85, contre 1 300 ch à l'essence, pour une série de 30 exemplaires.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Quelle marque a pris à Porsche le record des électriques de série au Nürburgring ?",
+     "choix": [
+      "Xiaomi",
+      "Rimac",
+      "Denza",
+      "Nio"
+     ],
+     "bonne": 2,
+     "explication": "Denza (groupe BYD), avec sa Z Racing en 6 min 50,964 s, 4,6 s de mieux que la Taycan Turbo GT.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Quelle part de l'usine de Gand Volvo garde-t-il après l'accord avec Geely ?",
+     "choix": [
+      "10 %",
+      "25 %",
+      "40 %",
+      "51 %"
+     ],
+     "bonne": 1,
+     "explication": "Volvo garde 25 % de l'usine belge et en vend 75 % à une coentreprise avec Geely.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Jusqu'à combien par an l'offre de recharge bidirectionnelle de Renault et Tohmo promet-elle d'économiser ?",
+     "choix": [
+      "30 €",
+      "60 €",
+      "90 €",
+      "120 €"
+     ],
+     "bonne": 3,
+     "explication": "Jusqu'à 120 € par an, pour les copropriétés éligibles en France.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Quelle puissance annonce Mansory pour sa Revuelto « Initiate » noir et or ?",
+     "choix": [
+      "1 001 hp",
+      "1 055 hp",
+      "1 100 hp",
+      "1 200 hp"
+     ],
+     "bonne": 1,
+     "explication": "1 055 hp, contre 1 001 hp pour une Revuelto d'origine.",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
    "id": "2026-12-19-b",
    "titre": "Quiz du 19 décembre · n°2",
    "questions": [
