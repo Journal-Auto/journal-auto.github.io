@@ -14,13 +14,23 @@
   "marque": "Bugatti",
   "nom": "Bugatti Tourbillon"
  },
+ "koenigsegg-sadair-s-spear-dont-l-exemplaire-ragnarok": {
+  "maj": "2026-12-21",
+  "marque": "Koenigsegg",
+  "nom": "Koenigsegg Sadair's Spear (dont l'exemplaire « Ragnarok »)"
+ },
+ "lamborghini-revuelto-initiate-par-mansory": {
+  "maj": "2026-12-21",
+  "marque": "Lamborghini",
+  "nom": "Lamborghini Revuelto « Initiate » par Mansory"
+ },
  "lamborghini-revuelto-sv": {
   "maj": "2026-12-19",
   "marque": "Lamborghini",
   "nom": "Lamborghini Revuelto SV"
  },
  "lamborghini-temerario": {
-  "maj": "2026-12-17",
+  "maj": "2026-12-21",
   "marque": "Lamborghini",
   "nom": "Lamborghini Temerario"
  },
