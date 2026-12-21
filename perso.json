@@ -1,8 +1,42 @@
 {
  "iphone": [
-  {"date": "2026-12-14", "titre": "iOS 27.3 est disponible", "quoi": "Apple a publié iOS 27.3 le 14 décembre, une mise à jour qui corrige plusieurs failles de sécurité (noyau, Messages, affichage des images…).", "pourquoi": "Certaines failles pouvaient permettre à une app malveillante de prendre le contrôle du téléphone ou de lire ce que tu tapes : mieux vaut l'installer vite (Réglages, Général, Mise à jour).", "chiffres": "Compatible à partir de l'iPhone 11 ; au moins 8 failles corrigées.", "source": "GBHackers, 15 décembre 2026", "url": "https://gbhackers.com/apple-releases-ios-27-3-security-update/"}
+  {
+   "date": "2026-12-18",
+   "titre": "iPhone 18 et 18e : les maquettes ont fuité",
+   "quoi": "Des maquettes de l'iPhone 18, de l'iPhone 18e et de l'iPhone Air 2, montrées par Vadim Yuryev (Max Tech), laissent voir un iPhone 18e qui passerait à la Dynamic Island à la place de l'encoche.",
+   "chiffres": "Écran de 6,3 pouces pour l'iPhone 18 et le 18e ; sortie attendue au printemps 2027.",
+   "pourquoi": "Si tu vises un iPhone pas trop cher en 2027, le 18e pourrait ressembler beaucoup plus au modèle normal ; la grosse différence serait le deuxième objectif photo.",
+   "source": "iPhone in Canada, 18 décembre 2026",
+   "url": "https://www.iphoneincanada.ca/2026/12/18/leaked-dummy-units-show-iphone-18-iphone-18e-and-iphone-air-2-designs/"
+  },
+  {
+   "date": "2026-12-17",
+   "titre": "iOS 27.3 : un réglage caché pour protéger tes données dans Safari",
+   "quoi": "iOS 27.3 ajoute dans Safari l'option « Global Privacy Control », désactivée par défaut, qui demande à chaque site de ne pas vendre ni partager tes données personnelles.",
+   "pourquoi": "Pour l'activer : Réglages, Apps, Safari, Avancé, puis « Utiliser Global Privacy Control » ; si un site marche mal, tu peux la couper à tout moment.",
+   "source": "9to5Mac, 17 décembre 2026",
+   "url": "https://9to5mac.com/2026/12/17/ios-27-3-has-hidden-new-privacy-feature-heres-how-to-enable-it/"
+  },
+  {
+   "date": "2026-12-14",
+   "titre": "iOS 27.3 est disponible",
+   "quoi": "Apple a publié iOS 27.3 le 14 décembre, une mise à jour qui corrige plusieurs failles de sécurité (noyau, Messages, affichage des images…).",
+   "pourquoi": "Certaines failles pouvaient permettre à une app malveillante de prendre le contrôle du téléphone ou de lire ce que tu tapes : mieux vaut l'installer vite (Réglages, Général, Mise à jour).",
+   "chiffres": "Compatible à partir de l'iPhone 11 ; au moins 8 failles corrigées.",
+   "source": "GBHackers, 15 décembre 2026",
+   "url": "https://gbhackers.com/apple-releases-ios-27-3-security-update/"
+  }
  ],
  "sneakers": [
-  {"mois": "2026-12", "date": "2026-12-12", "titre": "Le retour de l'Air Jordan 11 « Space Jam »", "quoi": "Jordan Brand ressort l'Air Jordan 11 « Space Jam » noire et violette pour les 30 ans du film, avec des détails fidèles à l'originale comme le « 23 » brodé au talon.", "pourquoi": "C'est la sortie Jordan 11 de décembre, la plus attendue de l'année chez les collectionneurs.", "chiffres": "Sortie le 12 décembre 2026, 235 dollars.", "source": "Complex, 30 novembre 2026", "url": "https://www.complex.com/sneakers/a/victor-deng/air-jordan-release-dates-december-2026-space-jam-jordan-11"}
+  {
+   "mois": "2026-12",
+   "date": "2026-12-12",
+   "titre": "Le retour de l'Air Jordan 11 « Space Jam »",
+   "quoi": "Jordan Brand ressort l'Air Jordan 11 « Space Jam » noire et violette pour les 30 ans du film, avec des détails fidèles à l'originale comme le « 23 » brodé au talon.",
+   "pourquoi": "C'est la sortie Jordan 11 de décembre, la plus attendue de l'année chez les collectionneurs.",
+   "chiffres": "Sortie le 12 décembre 2026, 235 dollars.",
+   "source": "Complex, 30 novembre 2026",
+   "url": "https://www.complex.com/sneakers/a/victor-deng/air-jordan-release-dates-december-2026-space-jam-jordan-11"
+  }
  ]
 }
