@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-22-b",
+   "titre": "Quiz du 22 décembre · n°2",
+   "questions": [
+    {
+     "q": "Quelle entreprise a dévoilé le F20, un module qui transforme une électrique en hybride ?",
+     "choix": [
+      "Bosch",
+      "Horse Powertrain",
+      "Valeo",
+      "Rimac"
+     ],
+     "bonne": 1,
+     "explication": "Horse Powertrain, la coentreprise de Renault et Geely, prévoit de le produire en 2028.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Combien de salariés emploie environ la filière de la distribution auto en France ?",
+     "choix": [
+      "40 000",
+      "90 000",
+      "120 000",
+      "170 000"
+     ],
+     "bonne": 3,
+     "explication": "Environ 170 000 salariés, alors que Mobilians redoute des faillites en chaîne en 2027.",
+     "date": "2026-12-20"
+    },
+    {
+     "q": "Combien d'exemplaires de la Lamborghini Revuelto SV sont prévus ?",
+     "choix": [
+      "1 963",
+      "999",
+      "350",
+      "2 500"
+     ],
+     "bonne": 0,
+     "explication": "1 963 exemplaires, avec de premières livraisons au premier trimestre 2027.",
+     "date": "2026-12-19"
+    },
+    {
+     "q": "Quelle application permet de réserver les robotaxis de Motional à Las Vegas ?",
+     "choix": [
+      "Bolt",
+      "Lyft",
+      "Uber",
+      "Waymo"
+     ],
+     "bonne": 2,
+     "explication": "Uber : les Hyundai Ioniq 5 y roulent sans personne au volant.",
+     "date": "2026-12-18"
+    },
+    {
+     "q": "Combien d'étoiles la Renault Twingo électrique a-t-elle obtenues à l'Euro NCAP ?",
+     "choix": [
+      "1 étoile",
+      "2 étoiles",
+      "4 étoiles",
+      "5 étoiles"
+     ],
+     "bonne": 1,
+     "explication": "2 étoiles sur 5, surtout parce qu'elle se limite aux aides à la conduite obligatoires.",
+     "date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-a",
+   "titre": "Quiz du 22 décembre · n°1",
+   "questions": [
+    {
+     "q": "Quel anniversaire Ferrari célébrera-t-il en 2027 ?",
+     "choix": [
+      "70 ans",
+      "75 ans",
+      "80 ans",
+      "90 ans"
+     ],
+     "bonne": 2,
+     "explication": "Ses 80 ans : le logo spécial montre le cheval cabré à côté d'un « 80 », avec la mention « Since 1947 ».",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "Quelle voiture a été élue préférée des Français aux Automobile Awards 2026 ?",
+     "choix": [
+      "Alpine A390",
+      "Renault 5 Turbo 3E",
+      "Renault Twingo",
+      "DS N°8"
+     ],
+     "bonne": 0,
+     "explication": "L'Alpine A390, fabriquée à Dieppe, succède à la Renault 5 Turbo 3E.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "De quelle couleur est le Lamborghini Revuelto filmé à Monaco ?",
+     "choix": [
+      "Vert",
+      "Orange",
+      "Bleu ciel",
+      "Rose pâle"
+     ],
+     "bonne": 3,
+     "explication": "Il est rose pâle, avec des étriers de frein roses.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "Dans quelle région d'Espagne MG va-t-il construire une usine ?",
+     "choix": [
+      "Catalogne",
+      "Galice",
+      "Andalousie",
+      "Aragon"
+     ],
+     "bonne": 1,
+     "explication": "En Galice, pour 200 millions d'euros, avec une production prévue en 2028.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "Quelle capacité annuelle BMW vise-t-il pour son usine de Debrecen ?",
+     "choix": [
+      "50 000 véhicules",
+      "100 000 véhicules",
+      "150 000 véhicules",
+      "300 000 véhicules"
+     ],
+     "bonne": 2,
+     "explication": "Environ 150 000 véhicules par an, dans une usine qui tourne 24 h/24 avec trois équipes.",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
    "id": "2026-12-21-b",
    "titre": "Quiz du 21 décembre · n°2",
    "questions": [
