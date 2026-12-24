@@ -10,7 +10,7 @@
   "nom": "Bugatti Mistral « Vincerò » par Mansory"
  },
  "bugatti-tourbillon": {
-  "maj": "2026-12-20",
+  "maj": "2026-12-24",
   "marque": "Bugatti",
   "nom": "Bugatti Tourbillon"
  },
@@ -23,6 +23,11 @@
   "maj": "2026-12-21",
   "marque": "Koenigsegg",
   "nom": "Koenigsegg Sadair's Spear (dont l'exemplaire « Ragnarok »)"
+ },
+ "lamborghini-preparee-par-grail-automotive-revuelto-galahad-par-grail-automotive": {
+  "maj": "2026-12-24",
+  "marque": "Lamborghini (préparée par Grail Automotive)",
+  "nom": "Lamborghini (préparée par Grail Automotive) Revuelto « Galahad » par Grail Automotive"
  },
  "lamborghini-revuelto-initiate-par-mansory": {
   "maj": "2026-12-21",
