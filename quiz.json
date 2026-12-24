@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-24-b",
+   "titre": "Quiz du 24 décembre · n°2",
+   "questions": [
+    {
+     "q": "À partir de quel prix la Leapmotor B03 est-elle vendue en France ?",
+     "choix": [
+      "18 900 €",
+      "21 900 €",
+      "24 900 €",
+      "27 900 €"
+     ],
+     "bonne": 1,
+     "explication": "La B03 démarre à 21 900 €, avec deux finitions : Look et Design.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "Quelle voiture arrive en tête du classement technique des électriques de l'ADAC ?",
+     "choix": [
+      "Mercedes GLC 400 EQ",
+      "BMW iX3 40",
+      "VW ID.3 Neo",
+      "Renault Twingo E-Tech"
+     ],
+     "bonne": 0,
+     "explication": "La Mercedes GLC 400 EQ obtient la note de 1,8, devant la BMW iX3 40 et la VW ID.3 Neo.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "Quel cap de ventes MG a-t-il dépassé en Europe ?",
+     "choix": [
+      "100 000",
+      "200 000",
+      "300 000",
+      "400 000"
+     ],
+     "bonne": 3,
+     "explication": "MG a dépassé les 400 000 ventes, en hausse de 29 % sur un an.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "En combien de temps la Denza Z Racing a-t-elle bouclé la Nordschleife du Nürburgring ?",
+     "choix": [
+      "6 min 35,2 s",
+      "6 min 43,7 s",
+      "6 min 50,9 s",
+      "7 min 02,4 s"
+     ],
+     "bonne": 2,
+     "explication": "Elle a signé 6 min 50,964 s, soit 4,6 s de mieux que la Porsche Taycan Turbo GT.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Quelle puissance développe le Mercedes-AMG GLC 53 électrique ?",
+     "choix": [
+      "489 ch",
+      "680 ch",
+      "751 ch",
+      "884 ch"
+     ],
+     "bonne": 1,
+     "explication": "Le GLC 53 électrique développe 680 ch et passe de 0 à 100 km/h en 3,3 s.",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-a",
+   "titre": "Quiz du 24 décembre · n°1",
+   "questions": [
+    {
+     "q": "Quelle puissance cumulée annonce la Grail Galahad, basée sur la Lamborghini Revuelto ?",
+     "choix": [
+      "1 001 ch",
+      "1 050 ch",
+      "1 085 ch",
+      "1 200 ch"
+     ],
+     "bonne": 2,
+     "explication": "La Galahad annonce 1 085 ch et sera limitée à 42 exemplaires.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Qu'est-ce qui diffuse le son dans la Bugatti Tourbillon ?",
+     "choix": [
+      "Les panneaux de carrosserie",
+      "Les appuie-tête",
+      "Le volant",
+      "Le pare-brise"
+     ],
+     "bonne": 0,
+     "explication": "Ce sont les panneaux de carrosserie, mis en vibration par de petits excitateurs plus légers que des enceintes.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Quelle part des ventes l'électrique représente-t-elle dans l'UE de janvier à novembre 2026 ?",
+     "choix": [
+      "16,9 %",
+      "20,3 %",
+      "31,5 %",
+      "24,2 %"
+     ],
+     "bonne": 3,
+     "explication": "L'électrique atteint 24,2 % du marché, contre 16,9 % un an plus tôt.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "En quelle année Toyota prévoit-il de lancer sa conduite assistée fondée sur l'IA ?",
+     "choix": [
+      "2027",
+      "2028",
+      "2031",
+      "2035"
+     ],
+     "bonne": 1,
+     "explication": "Le premier déploiement est prévu en 2028, avec 15 modèles concernés d'ici 2031.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Qui dirige désormais le design de Citroën et DS ?",
+     "choix": [
+      "Thierry Métroz",
+      "Gilles Vidal",
+      "Sandeep Bhambra",
+      "Pierre Leclercq"
+     ],
+     "bonne": 2,
+     "explication": "Sandeep Bhambra prend la tête du design de Citroën et DS, alors que Thierry Métroz quitte Stellantis après 16 ans.",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
    "id": "2026-12-22-b",
    "titre": "Quiz du 22 décembre · n°2",
    "questions": [
