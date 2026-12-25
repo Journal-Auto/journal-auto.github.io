@@ -1,6 +1,32 @@
 {
  "iphone": [
   {
+   "date": "2026-12-23",
+   "titre": "iPhone 20 Pro : pourquoi il ne serait pas tout en verre",
+   "quoi": "Selon Mark Gurman (Bloomberg), le verre d'un premier prototype de l'iPhone 20 Pro se serait fissuré à l'assemblage, et Apple garderait donc une fine bande de métal entre l'avant et le dos.",
+   "chiffres": "Sortie attendue en septembre 2027, un peu plus de vingt ans après le premier iPhone.",
+   "pourquoi": "Le modèle des 20 ans garderait quand même des bordures presque invisibles ; à prendre avec prudence, car c'est une remarque faite dans un podcast.",
+   "source": "iPhonote, 23 décembre 2026",
+   "url": "https://www.iphonote.com/actu/391833/iphone-20-pro-tout-verre-fissures"
+  },
+  {
+   "date": "2026-12-22",
+   "titre": "iOS 27.4 : une nouvelle version de la bêta 1",
+   "quoi": "Apple a renvoyé une version corrigée de la première bêta d'iOS 27.4, qui permet de lancer une recherche dans Safari à partir d'une photo ou d'un fichier.",
+   "pourquoi": "Tu pourras retrouver un objet ou un lieu à partir d'une photo sans quitter Safari ; la date de sortie pour tout le monde n'est pas encore connue.",
+   "source": "MacRumors, 22 décembre 2026",
+   "url": "https://www.macrumors.com/2026/12/22/apple-revised-ios-27-4-beta/"
+  },
+  {
+   "date": "2026-12-21",
+   "titre": "iPhone 18 : un dos en verre plus simple ?",
+   "quoi": "D'après le leaker chinois Fixed Focus Digital, l'iPhone 18 abandonnerait le verre arrière sculpté de l'iPhone 17 pour une plaque fine et plate, moins chère à fabriquer.",
+   "chiffres": "iPhone 18 et 18e attendus d'ici mars 2027.",
+   "pourquoi": "Si c'est vrai, l'iPhone 18 ressemblerait beaucoup au 18e, moins cher : compare bien les deux avant d'acheter.",
+   "source": "MacRumors, 21 décembre 2026",
+   "url": "https://www.macrumors.com/2026/12/21/iphone-18-to-drop-sculpted-glass-back/"
+  },
+  {
    "date": "2026-12-18",
    "titre": "iPhone 18 et 18e : les maquettes ont fuité",
    "quoi": "Des maquettes de l'iPhone 18, de l'iPhone 18e et de l'iPhone Air 2, montrées par Vadim Yuryev (Max Tech), laissent voir un iPhone 18e qui passerait à la Dynamic Island à la place de l'encoche.",

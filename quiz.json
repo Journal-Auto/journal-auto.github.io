@@ -1,6 +1,72 @@
 {
  "quiz": [
   {
+   "id": "2026-12-25",
+   "titre": "Le quiz de la semaine du 19 au 25 décembre",
+   "questions": [
+    {
+     "q": "Quel pilote avait commandé neuve la Bugatti EB110 Super Sport bientôt vendue aux enchères à Paris ?",
+     "choix": [
+      "Ayrton Senna",
+      "Alain Prost",
+      "Michael Schumacher",
+      "Mika Häkkinen"
+     ],
+     "bonne": 2,
+     "explication": "Michael Schumacher l'a commandée en 1994 et l'a gardée jusqu'en 2003 ; la vente est prévue le 3 février 2027.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Combien de Bugatti uniques le programme Solitaire compte-t-il à ce jour ?",
+     "choix": [
+      "Trois",
+      "Cinq",
+      "Huit",
+      "Douze"
+     ],
+     "bonne": 0,
+     "explication": "Il y en a trois : Brouillard, F.K.P. Hommage et Destrier.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "En combien de temps le volant de la BYD Titanium 9 se range-t-il dans le tableau de bord ?",
+     "choix": [
+      "3 secondes",
+      "5 secondes",
+      "20 secondes",
+      "10 secondes"
+     ],
+     "bonne": 3,
+     "explication": "Il pivote de 180° en 10 secondes, et seulement quand la voiture est à l'arrêt.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Quelle Ferrari le spécialiste DK Engineering convertit-il à la boîte manuelle ?",
+     "choix": [
+      "F50",
+      "Enzo",
+      "LaFerrari",
+      "F430"
+     ],
+     "bonne": 1,
+     "explication": "C'est une Enzo : sa boîte robotisée laisse la place à une boîte manuelle à grille.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "Combien d'exemplaires de la Koenigsegg Sadair's Spear sont prévus ?",
+     "choix": [
+      "10",
+      "77",
+      "30",
+      "125"
+     ],
+     "bonne": 2,
+     "explication": "La série compte 30 exemplaires, tous déjà vendus.",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
    "id": "2026-12-24-b",
    "titre": "Quiz du 24 décembre · n°2",
    "questions": [
