@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-25-b",
+   "titre": "Quiz du 25 décembre · n°2",
+   "questions": [
+    {
+     "q": "En combien d'exemplaires la Grail Galahad sera-t-elle produite ?",
+     "choix": [
+      "12",
+      "42",
+      "99",
+      "150"
+     ],
+     "bonne": 1,
+     "explication": "Elle est limitée à 42 exemplaires, à partir d'environ 1,5 million d'euros avant taxes.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "À quel salon de janvier 2027 Stellantis a-t-il renoncé ?",
+     "choix": [
+      "Le CES de Las Vegas",
+      "Le salon de Bruxelles",
+      "Le salon de Detroit",
+      "Le salon de Genève"
+     ],
+     "bonne": 0,
+     "explication": "Stellantis n'ira pas au CES de Las Vegas, mais sera bien à Bruxelles et à Detroit.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "À quelle voiture l'Alpine A390 succède-t-elle comme voiture préférée des Français ?",
+     "choix": [
+      "Peugeot 3008",
+      "Citroën C3",
+      "Dacia Duster",
+      "Renault 5 Turbo 3E"
+     ],
+     "bonne": 3,
+     "explication": "Elle succède à la Renault 5 Turbo 3E, après avoir déjà fini deuxième en 2025.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "Dans quelle ville part la Koenigsegg Sadair's Spear « Ragnarok » ?",
+     "choix": [
+      "Miami",
+      "Dubaï",
+      "New York",
+      "Los Angeles"
+     ],
+     "bonne": 2,
+     "explication": "Elle est destinée à un client de New York ; c'est la deuxième du modèle aux États-Unis.",
+     "date": "2026-12-21"
+    },
+    {
+     "q": "Quelle puissance la Hyundai Ioniq 6 N développe-t-elle hors mode boost ?",
+     "choix": [
+      "585 ch",
+      "609 ch",
+      "700 ch",
+      "770 ch"
+     ],
+     "bonne": 1,
+     "explication": "Elle développe 609 ch, et 650 ch en mode boost pendant 10 secondes.",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-25-a",
+   "titre": "Quiz du 25 décembre · n°1",
+   "questions": [
+    {
+     "q": "Combien de turbos équipent le V12 de la Bugatti EB110 Super Sport ?",
+     "choix": [
+      "Un",
+      "Deux",
+      "Trois",
+      "Quatre"
+     ],
+     "bonne": 3,
+     "explication": "Son V12 de 3,5 litres a quatre turbos et développe 594 bhp.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Quelle division de Bentley l'ex-président de Bugatti Christophe Piochon va-t-il diriger ?",
+     "choix": [
+      "Mulliner",
+      "Bespoke",
+      "Ad Personam",
+      "Tailor Made"
+     ],
+     "bonne": 0,
+     "explication": "Il prendra la tête de Mulliner, la division sur mesure de Bentley, à partir de février 2027.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Sous quelle marque le BYD Titanium 9 est-il vendu en Chine ?",
+     "choix": [
+      "Denza",
+      "Yangwang",
+      "Fangchengbao",
+      "Leapmotor"
+     ],
+     "bonne": 2,
+     "explication": "Ce SUV hybride rechargeable six places est vendu sous la marque Fangchengbao.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Quelle Citroën est produite à l'usine de Rennes, à l'arrêt tout février 2027 ?",
+     "choix": [
+      "C3",
+      "C5 Aircross",
+      "C4",
+      "Berlingo"
+     ],
+     "bonne": 1,
+     "explication": "C'est la C5 Aircross : sa production est suspendue du 1er au 28 février 2027.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "De combien le marché automobile de l'UE a-t-il progressé sur onze mois en 2026 ?",
+     "choix": [
+      "1,2 %",
+      "3,4 %",
+      "5,6 %",
+      "9,8 %"
+     ],
+     "bonne": 2,
+     "explication": "Il gagne 5,6 %, avec 10,41 millions d'immatriculations, grâce à l'électrique.",
+     "date": "2026-12-25"
+    }
+   ]
+  },
+  {
    "id": "2026-12-25",
    "titre": "Le quiz de la semaine du 19 au 25 décembre",
    "questions": [
