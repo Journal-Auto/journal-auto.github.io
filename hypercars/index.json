@@ -4,6 +4,11 @@
   "marque": "Aston Martin",
   "nom": "Aston Martin DB12 S Volante Admiral Edition (pièce unique)"
  },
+ "aston-martin-valhalla": {
+  "maj": "2026-12-26",
+  "marque": "Aston Martin",
+  "nom": "Aston Martin Valhalla"
+ },
  "bugatti-eb110-super-sport-ex-michael-schumacher": {
   "maj": "2026-12-25",
   "marque": "Bugatti",
@@ -18,6 +23,16 @@
   "maj": "2026-12-24",
   "marque": "Bugatti",
   "nom": "Bugatti Tourbillon"
+ },
+ "bugatti-w16-mistral-royale-sur-mesure-piece-unique": {
+  "maj": "2026-12-26",
+  "marque": "Bugatti",
+  "nom": "Bugatti W16 Mistral Royale (Sur Mesure, pièce unique)"
+ },
+ "ferrari-296-speciale": {
+  "maj": "2026-12-26",
+  "marque": "Ferrari",
+  "nom": "Ferrari 296 Speciale"
  },
  "ferrari-enzo-a-boite-manuelle-par-dk-engineering": {
   "maj": "2026-12-23",
