@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-26-b",
+   "titre": "Quiz du 26 décembre · n°2",
+   "questions": [
+    {
+     "q": "Quel jour la Bugatti EB110 de Michael Schumacher sera-t-elle vendue à Paris ?",
+     "choix": [
+      "15 janvier 2027",
+      "3 février 2027",
+      "20 février 2027",
+      "6 mars 2027"
+     ],
+     "bonne": 1,
+     "explication": "RM Sotheby's la met en vente le 3 février 2027, pour une estimation de 5,8 à 6,7 millions de livres.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Combien de microphones environ ont servi à tester la Bugatti Tourbillon en soufflerie ?",
+     "choix": [
+      "50",
+      "150",
+      "300",
+      "600"
+     ],
+     "bonne": 3,
+     "explication": "Près de 600 microphones ont servi à traquer les bruits parasites.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Quel modèle la Volkswagen ID. Tiguan remplace-t-elle ?",
+     "choix": [
+      "L'ID.4",
+      "L'ID.3",
+      "L'ID.5",
+      "L'ID.7"
+     ],
+     "bonne": 0,
+     "explication": "Elle remplace l'ID.4, à partir de 42 695 € en Allemagne.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "Dans quelle ville l'Alpine A390 est-elle fabriquée ?",
+     "choix": [
+      "Douai",
+      "Flins",
+      "Dieppe",
+      "Sochaux"
+     ],
+     "bonne": 2,
+     "explication": "L'A390, élue voiture préférée des Français, est fabriquée à Dieppe.",
+     "date": "2026-12-22"
+    },
+    {
+     "q": "En plus de Gand, quelle usine Volvo cède-t-il à Geely ?",
+     "choix": [
+      "Göteborg",
+      "Chengdu",
+      "Charleston",
+      "Shanghai"
+     ],
+     "bonne": 1,
+     "explication": "Volvo cède aussi son usine chinoise de Chengdu, où il continuera à faire fabriquer ses voitures.",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-a",
+   "titre": "Quiz du 26 décembre · n°1",
+   "questions": [
+    {
+     "q": "En combien de temps l'Aston Martin Valhalla a-t-elle bouclé le quart de mile ?",
+     "choix": [
+      "8,9 s",
+      "9,3 s",
+      "9,6 s",
+      "10,4 s"
+     ],
+     "bonne": 2,
+     "explication": "Elle a mis 9,6 s, à environ 229 km/h : le meilleur temps jamais vu pour une Aston Martin sur une piste d'accélération.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "À quelle Bugatti des années 1930 la W16 Mistral Royale rend-elle hommage ?",
+     "choix": [
+      "Type 41 Royale",
+      "Type 57 Atlantic",
+      "Type 35",
+      "Type 55"
+     ],
+     "bonne": 0,
+     "explication": "Elle s'inspire de la Type 41 Royale Binder Coupé de Ville, avec une carrosserie argentée et des touches bleu royal.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Combien de voitures Lamborghini a-t-il livrées en 2025 ?",
+     "choix": [
+      "8 405",
+      "9 233",
+      "10 112",
+      "10 747"
+     ],
+     "bonne": 3,
+     "explication": "Lamborghini a livré 10 747 voitures en 2025, contre 10 687 en 2024.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Quel tribunal néerlandais a rejeté la plainte de JLR contre BYD ?",
+     "choix": [
+      "Amsterdam",
+      "Rotterdam",
+      "Utrecht",
+      "Eindhoven"
+     ],
+     "bonne": 1,
+     "explication": "C'est le tribunal de Rotterdam ; l'interdiction provisoire du Ti7 dans l'UE, décidée à La Haye, reste en vigueur.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Quel numéro porte la Ferrari 296 Speciale de Gordon Ramsay ?",
+     "choix": [
+      "7",
+      "16",
+      "25",
+      "80"
+     ],
+     "bonne": 2,
+     "explication": "Le numéro 25 figure sur le capot et les flancs de sa 296 Speciale, personnalisée via le programme Atelier.",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  {
    "id": "2026-12-25-b",
    "titre": "Quiz du 25 décembre · n°2",
    "questions": [
