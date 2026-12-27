@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-27-b",
+   "titre": "Quiz du 27 décembre · n°2",
+   "questions": [
+    {
+     "q": "Combien de chevaux développe la Bugatti W16 Mistral Royale ?",
+     "choix": [
+      "1 001 ch",
+      "1 250 ch",
+      "1 800 ch",
+      "1 577 ch"
+     ],
+     "bonne": 3,
+     "explication": "Son W16 de 8,0 l à quatre turbos développe 1 577 ch, sans changement mécanique.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Combien d'années Christophe Piochon a-t-il passées chez Bugatti ?",
+     "choix": [
+      "8 ans",
+      "24 ans",
+      "15 ans",
+      "31 ans"
+     ],
+     "bonne": 1,
+     "explication": "Il y a passé 24 ans avant de prendre la tête de Bentley Mulliner en février 2027.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Sur quel modèle Lexus Toyota teste-t-il son assistance à la conduite par IA ?",
+     "choix": [
+      "Lexus RX",
+      "Lexus UX",
+      "Lexus NX",
+      "Lexus ES"
+     ],
+     "bonne": 2,
+     "explication": "Le prototype est un Lexus NX équipé de sept caméras.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Quelle autonomie WLTP offre la Leapmotor B03 en finition Look ?",
+     "choix": [
+      "300 km",
+      "250 km",
+      "350 km",
+      "420 km"
+     ],
+     "bonne": 0,
+     "explication": "La finition Look annonce 300 km avec sa batterie de 39,8 kWh, contre 390 km pour la Design.",
+     "date": "2026-12-23"
+    },
+    {
+     "q": "Quelle Porsche la Denza Z Racing a-t-elle battue au Nürburgring ?",
+     "choix": [
+      "911 GT3 RS",
+      "Macan Turbo",
+      "Taycan Turbo GT",
+      "918 Spyder"
+     ],
+     "bonne": 2,
+     "explication": "La Denza Z Racing a fait 4,6 s de mieux que la Porsche Taycan Turbo GT.",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-a",
+   "titre": "Quiz du 27 décembre · n°1",
+   "questions": [
+    {
+     "q": "De quelle couleur est la Koenigsegg Jesko Attack qui vient d'arriver à Singapour ?",
+     "choix": [
+      "Orange",
+      "Verte",
+      "Violette",
+      "Jaune"
+     ],
+     "bonne": 2,
+     "explication": "Elle est violette, une finition baptisée Viola Thirty, et c'est la cinquième Jesko de Singapour.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Quel préparateur fait renaître l'AMG Hammer ?",
+     "choix": [
+      "HWA",
+      "Brabus",
+      "Mansory",
+      "Novitec"
+     ],
+     "bonne": 0,
+     "explication": "HWA prépare une Hammer moderne de 789 ch, avec une production à partir de 2029.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Dans quelle ville le premier Tesla Cybercab a-t-il été livré à un particulier ?",
+     "choix": [
+      "Dallas",
+      "Houston",
+      "Miami",
+      "Austin"
+     ],
+     "bonne": 3,
+     "explication": "La livraison a eu lieu à Austin le 23 décembre, et la voiture est venue seule depuis l'usine.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "À quel prix, hors taxes et frais, le pick-up électrique Slate est-il vendu ?",
+     "choix": [
+      "19 950 dollars",
+      "24 950 dollars",
+      "29 950 dollars",
+      "34 950 dollars"
+     ],
+     "bonne": 1,
+     "explication": "Il coûte 24 950 dollars hors taxes et frais, avec une batterie de 65 kWh et 181 ch.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Dans quel pays les Fiat Grizzly seront-ils fabriqués ?",
+     "choix": [
+      "Au Maroc",
+      "En Italie",
+      "En Pologne",
+      "En Turquie"
+     ],
+     "bonne": 0,
+     "explication": "Les deux SUV Grizzly seront fabriqués au Maroc, pour un lancement en avril 2027.",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
    "id": "2026-12-26-b",
    "titre": "Quiz du 26 décembre · n°2",
    "questions": [
