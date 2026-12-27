@@ -178,6 +178,7 @@ header{align-items:center}
 .ban>div{max-width:900px;border-left:8px solid #E10600;padding-left:22px}
 .ban .k{display:inline-block;font:italic 800 .9rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;background:#E10600;padding:4px 12px;margin-bottom:12px}
 .ban h2{margin:0;font:italic 800 clamp(2.2rem,7vw,5rem)/1 var(--f-display);text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.ban-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}.ban-l li::before{content:'＋ ';color:#E10600;font-weight:800}.ban-a{all:unset;cursor:pointer;font:italic 700 clamp(1rem,2vw,1.3rem) var(--f-display);text-transform:uppercase;color:#fff;border-bottom:2px solid rgba(255,255,255,.4)}.ban-a:hover{border-color:#E10600}
 .ban p{margin:14px 0 0;max-width:60ch;font-size:clamp(1rem,2vw,1.2rem);color:#e6e7ea}
 .ban .go{align-self:flex-start;font:italic 800 1.1rem var(--f-display);text-transform:uppercase;color:#111;background:#fff;border:0;padding:14px 26px;cursor:pointer;text-decoration:none;margin-left:30px}
 .ban .x{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;width:54px;height:54px;padding:0;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s,background .2s,border-color .2s}
@@ -528,17 +529,18 @@ $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme'
 const GRANDS=/voiture (europ[ée]enne )?de l.ann[ée]e|car of the year|24 heures du mans|mondial de l.auto|salon (de l.automobile )?de (gen[eè]ve|paris)|\bgims\b|goodwood|pebble beach|monterey car week|r[ée]tromobile|\biaa\b|(tokyo|japan) mobility show|salon de tokyo/i;
 function banniere(){
  const auj=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date()),hier=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date(Date.now()-864e5));
- let b=null;const ed=D.editions[0];
- if(ed&&(ed.date===auj||ed.date===hier))(ed.items||[]).some((it,n)=>{if(GRANDS.test(it.titre)){b={id:ed.date+'#'+n,k:'Grand événement',t:it.titre,p:it.quoi,go:ed.date,n,img:it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?it.photo:''};return true}});
- if(!b){const a=(D.agenda||[]).find(a=>a.date&&a.date<=auj&&(a.fin||a.date)>=auj&&GRANDS.test(a.titre));if(a)b={id:'ag-'+a.date+'-'+a.titre,k:'En ce moment',t:a.titre,p:a.details||a.lieu||'',ag:1}}
+ const L=[];const ed=D.editions[0];
+ if(ed&&(ed.date===auj||ed.date===hier))(ed.items||[]).forEach((it,n)=>{if(GRANDS.test(it.titre))L.push({id:ed.date+'#'+n,t:it.titre,p:it.quoi,go:ed.date,n,img:it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?it.photo:''})});
+ ;(D.agenda||[]).filter(a=>a.date&&a.date<=auj&&(a.fin||a.date)>=auj&&GRANDS.test(a.titre)).forEach(a=>L.push({id:'ag-'+a.date+'-'+a.titre,t:a.titre,p:a.details||a.lieu||'',ag:1}));
+ const b=L.length?{...L[0],id:L.map(x=>x.id).join('|'),k:L.length>1?L.length+' grands événements':(L[0].ag?'En ce moment':'Grand événement'),img:(L.find(x=>x.img)||{}).img||'',autres:L.slice(1)}:null;
  const el=$('ban');if(el.parentNode!==document.body)document.body.appendChild(el);if(!b||LS.get('ja-ban',[]).includes(b.id)){el.hidden=true;return}
  el.style.setProperty('--ban-img',b.img?`url("${b.img}")`:'');
- el.innerHTML=`<div><span class="k">${e(b.k)}</span><h2>${e(b.t)}</h2>${b.p?`<p>${e(b.p)}</p>`:''}</div>${b.go?`<button class="go" type="button" data-go="${e(b.go)}" data-n="${b.n}">Lire l'article</button>`:`<a class="go" href="#agenda">Voir l'agenda</a>`}<button class="x" type="button" aria-label="Fermer la bannière" data-banx="${e(b.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
+ el.innerHTML=`<div><span class="k">${e(b.k)}</span><h2>${e(b.t)}</h2>${b.p?`<p>${e(b.p)}</p>`:''}${b.autres.length?`<ul class="ban-l">${b.autres.map(x=>`<li>${x.go?`<button type="button" class="ban-a" data-go="${e(x.go)}" data-n="${x.n}">${e(x.t)}</button>`:`<a class="ban-a" href="#agenda">${e(x.t)}</a>`}</li>`).join('')}</ul>`:''}</div>${b.go?`<button class="go" type="button" data-go="${e(b.go)}" data-n="${b.n}">Lire l'article</button>`:`<a class="go" href="#agenda">Voir l'agenda</a>`}<button class="x" type="button" aria-label="Fermer la bannière" data-banx="${e(b.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
  el.hidden=false;document.documentElement.classList.add('ban-on');el.querySelector('.x').focus();
 }
 function fermerBan(id){if(id){const L=LS.get('ja-ban',[]);L.push(id);LS.set('ja-ban',L.slice(-30))}$('ban').hidden=true;document.documentElement.classList.remove('ban-on')}
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('ban').hidden)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
-document.addEventListener('click',ev=>{const g=ev.target.closest('#ban .go');if(g)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
+document.addEventListener('click',ev=>{const g=ev.target.closest('#ban .go,#ban .ban-a');if(g)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
 document.addEventListener('click',ev=>{const x=ev.target.closest('[data-banx]');if(x)fermerBan(x.dataset.banx)});
 // Ce jour-là dans l'histoire
 const jourMD=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'}).format(new Date()).replace('/','-');
@@ -547,12 +549,14 @@ fetch('histoire.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const md=jo
  $('hist').innerHTML=`<span class="an">${e(f.annee)}</span><div><h3>📅 Ce jour-là · ${e(d)}, il y a ${an} ans</h3><p>${e(f.texte)}</p>${f.url&&/^https:\/\//.test(f.url)?`<small>Source : <a href="${e(f.url)}" target="_blank" rel="noopener">${e(f.source||'lien')}</a></small>`:''}</div>`;$('hist').hidden=false}).catch(()=>{});
 // Le duel du jour : deux voitures des fiches, un vote par appareil
 let DUEL=null;
-function duelPaire(){const F=D.fiches.filter(x=>x.marque&&x.modele);if(F.length<2)return null;const id=parisJour();let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
- const a=h%F.length;let b=(Math.floor(h/F.length)%(F.length-1));if(b>=a)b++;if(F[b].marque===F[a].marque){const k=F.findIndex((x,i)=>i!==a&&x.marque!==F[a].marque);if(k>=0)b=k}return {id,A:F[a],B:F[b]}}
+let VOIT=[];
+function duelPaire(){const F=VOIT;if(F.length<2)return null;const id=parisJour();let h=2166136261;for(const c of id+'duel')h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+ const a=h%F.length;let b=(a+1+(Math.floor(h/F.length)%(F.length-1)))%F.length;let t=0;while(F[b].marque===F[a].marque&&t++<F.length)b=(b+1)%F.length;if(b===a)return null;
+ const x=v=>({marque:v.marque,modele:v.modele,puissance:v.infos});return {id,A:x(F[a]),B:x(F[b])}}
 async function duel(res){const el=$('duel');if(!DUEL)DUEL=duelPaire();if(!DUEL){el.hidden=true;return}
  if(!res){try{res=await fetch(CLT+'/duel?id='+DUEL.id+'&votant='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{res=null}}
  const vote=res&&res.moi!=null,tot=res?res.a+res.b:0,pc=k=>tot?Math.round((k?res.b:res.a)/tot*100):0;
- const carte=(x,k)=>`<div class="duel-c${vote&&res.moi===k?' moi':''}"><small>${e(x.marque)}</small><b>${e(x.modele)}</b><span>${e([x.puissance,x.moteur].filter(Boolean).join(' · ')||'Fiche dans « Fiches hypercars »')}</span>${vote?`<span class="duel-p">${pc(k)} %</span><div class="duel-r"><i style="width:${pc(k)}%"></i></div>`:`<button type="button" data-duel="${k}">Je préfère</button>`}</div>`;
+ const carte=(x,k)=>`<div class="duel-c${vote&&res.moi===k?' moi':''}"><small>${e(x.marque)}</small><b>${e(x.modele)}</b><span>${e(x.puissance||'')}</span>${vote?`<span class="duel-p">${pc(k)} %</span><div class="duel-r"><i style="width:${pc(k)}%"></i></div>`:`<button type="button" data-duel="${k}">Je préfère</button>`}</div>`;
  el.innerHTML=`<h3>🗳️ Le duel <span>du jour</span></h3><div class="duel-g">${carte(DUEL.A,0)}<span class="duel-vs">VS</span>${carte(DUEL.B,1)}</div><p class="msg">${vote?`${tot} vote${tot>1?'s':''} aujourd'hui. Nouveau duel demain !`:res?'Un seul vote par personne. Les résultats s\'affichent après ton vote.':'Le vote est indisponible pour le moment.'}</p>`;el.hidden=false}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-duel]');if(!b||!DUEL)return;b.disabled=true;
  try{const r=await post('/duel',{id:DUEL.id,votant:joueur,choix:+b.dataset.duel});if(r&&r.moi!=null)duel(r);else b.disabled=false}catch{b.disabled=false}});
@@ -631,7 +635,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
  banniere();
- duel();
+ fetch('duels.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{VOIT=Array.isArray(j.voitures)?j.voitures:[];duel()}).catch(()=>{});
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
 // L'abonnement est chiffré dans le téléphone avant l'envoi : seul l'envoi du matin peut le lire.
