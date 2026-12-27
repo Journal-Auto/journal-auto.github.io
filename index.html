@@ -180,7 +180,9 @@ header{align-items:center}
 .ban h2{margin:0;font:italic 800 clamp(2.2rem,7vw,5rem)/1 var(--f-display);text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.5)}
 .ban p{margin:14px 0 0;max-width:60ch;font-size:clamp(1rem,2vw,1.2rem);color:#e6e7ea}
 .ban .go{align-self:flex-start;font:italic 800 1.1rem var(--f-display);text-transform:uppercase;color:#111;background:#fff;border:0;padding:14px 26px;cursor:pointer;text-decoration:none;margin-left:30px}
-.ban .x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}.ban .x:hover{background:rgba(225,6,0,.85)}
+.ban .x{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;width:54px;height:54px;padding:0;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .25s,background .2s,border-color .2s}
+.ban .x svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;display:block}
+.ban .x:hover,.ban .x:focus-visible{background:#E10600;border-color:#E10600;transform:rotate(90deg);outline:none}.ban .x:active{transform:rotate(90deg) scale(.92)}
 html.ban-on,html.ban-on body{overflow:hidden}
 @media(max-width:640px){.ban p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ban .go{margin-left:30px}}
 .lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
@@ -509,7 +511,7 @@ function banniere(){
  if(!b){const a=(D.agenda||[]).find(a=>a.date&&a.date<=auj&&(a.fin||a.date)>=auj&&GRANDS.test(a.titre));if(a)b={id:'ag-'+a.date+'-'+a.titre,k:'En ce moment',t:a.titre,p:a.details||a.lieu||'',ag:1}}
  const el=$('ban');if(el.parentNode!==document.body)document.body.appendChild(el);if(!b||LS.get('ja-ban',[]).includes(b.id)){el.hidden=true;return}
  el.style.setProperty('--ban-img',b.img?`url("${b.img}")`:'');
- el.innerHTML=`<div><span class="k">${e(b.k)}</span><h2>${e(b.t)}</h2>${b.p?`<p>${e(b.p)}</p>`:''}</div>${b.go?`<button class="go" type="button" data-go="${e(b.go)}" data-n="${b.n}">Lire l'article</button>`:`<a class="go" href="#agenda">Voir l'agenda</a>`}<button class="x" type="button" aria-label="Fermer la bannière" data-banx="${e(b.id)}">×</button>`;
+ el.innerHTML=`<div><span class="k">${e(b.k)}</span><h2>${e(b.t)}</h2>${b.p?`<p>${e(b.p)}</p>`:''}</div>${b.go?`<button class="go" type="button" data-go="${e(b.go)}" data-n="${b.n}">Lire l'article</button>`:`<a class="go" href="#agenda">Voir l'agenda</a>`}<button class="x" type="button" aria-label="Fermer la bannière" data-banx="${e(b.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;
  el.hidden=false;document.documentElement.classList.add('ban-on');el.querySelector('.x').focus();
 }
 function fermerBan(id){if(id){const L=LS.get('ja-ban',[]);L.push(id);LS.set('ja-ban',L.slice(-30))}$('ban').hidden=true;document.documentElement.classList.remove('ban-on')}
