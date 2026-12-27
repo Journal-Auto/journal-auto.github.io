@@ -422,9 +422,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-star]');
  if((N[g.dataset.k]||{}).n===i)delete N[g.dataset.k];else N[g.dataset.k]={n:i,t:g.dataset.t,d:g.dataset.d};LS.set(nKey(),N);
  const v=(N[g.dataset.k]||{}).n||0;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.star<=v));if(location.hash==='#favoris')favoris()},true);
 function topMois(){const m=new Date().toISOString().slice(0,7),N=LS.get(nKey(),{});
- const L=Object.entries(N).filter(([k,v])=>(v.d||'').startsWith(m)).sort((a,b)=>b[1].n-a[1].n||(b[1].d||'').localeCompare(a[1].d||'')).slice(0,10);
+ const L=Object.entries(N).filter(([k,v])=>(v.d||'').startsWith(m)&&v.n>=4).sort((a,b)=>b[1].n-a[1].n||(b[1].d||'').localeCompare(a[1].d||'')).slice(0,10);
  const mois=new Date().toLocaleDateString('fr-FR',{month:'long'});
- return `<h3 class="sec-t">Mon top de ${e(mois)}</h3>`+(L.length?`<ol class="top-m">${L.map(([k,v],i)=>`<li><span class="rk">${i+1}</span><div><h4>${e(v.t)}</h4><small>${'★'.repeat(v.n)}<span class="off">${'★'.repeat(5-v.n)}</span> · ${court(v.d)}</small></div></li>`).join('')}</ol>`:'<p class="vide">Note les nouveautés avec les étoiles ★ dans le journal : ton classement du mois apparaîtra ici.</p>')}
+ return `<h3 class="sec-t">Mon top de ${e(mois)}</h3>`+(L.length?`<ol class="top-m">${L.map(([k,v],i)=>`<li><span class="rk">${i+1}</span><div><h4>${e(v.t)}</h4><small>${'★'.repeat(v.n)}<span class="off">${'★'.repeat(5-v.n)}</span> · ${court(v.d)}</small></div></li>`).join('')}</ol>`:'<p class="vide">Donne 4 ou 5 étoiles ★ aux nouveautés du journal : elles apparaîtront ici dans ton top du mois.</p>')}
 function favoris(){
  $('top-m').innerHTML=topMois();
  const L=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n}))).filter(o=>favs.has(o.x.date+'#'+o.n));
