@@ -307,7 +307,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-1news" type="button" aria-pressed="false" title="Afficher une seule actu, en grand">⚡ 1 news</button><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
 <dialog id="reg" aria-labelledby="reg-t"><form method="dialog" id="reg-f"><h2 id="reg-t">⚙️ Réglages</h2><p class="msg">Tes réglages restent sur cet appareil.</p>
 <fieldset><legend>Nombre d'actus par jour</legend><div class="rg-ch"><label><input type="radio" name="n" value="1"><span>1 (en grand)</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="0"><span>Toutes</span></label></div></fieldset>
@@ -441,7 +441,7 @@ function filtres(){return;
  if(ms.length)h+=ms.map(m=>b(m[0],m[1],f.marque===m[0],'m:'+m[0])).join('');
  $('filtres').innerHTML=h;
 }
-function uneNews(){const on=LS.get('ja-1news',false)&&!$('q').value.trim();document.body.classList.toggle('une-news',on);$('b-1news').setAttribute('aria-pressed',on);return on}
+function uneNews(){const on=LS.get('ja-1news',false)&&!$('q').value.trim();document.body.classList.toggle('une-news',on);return on}
 function edition(){
  if(uneNews()&&UNE&&D.editions[0]&&UNE.date>=D.editions[0].date){const it=UNE,ok=/^photos-actu\/[a-z0-9-]+\.jpg$/.test(it.photo||''),its=D.editions[0].items||[];
   $('edition').innerHTML=`<article class="une"><div class="une-k">⚡ L'actu du jour · ${fd(it.date)}</div>${ok?`<img src="${e(it.photo)}" alt="${e(it.titre)}">`:''}<h2>${e(it.titre)}</h2><p class="une-q">${e(it.quoi)}</p>${it.pourquoi?`<p>${e(it.pourquoi)}</p>`:''}<p class="src">Source : ${/^https:\/\//.test(it.url||'')?`<a href="${e(it.url)}" target="_blank" rel="noopener">${e(it.source||'lien')}</a>`:e(it.source||'')}${it.credit?` · ${e(it.credit)}`:''}</p><button class="une-b" type="button" id="b-tout">Voir tout le journal (${its.length} actus)</button></article>`;return}
