@@ -7,9 +7,12 @@
 <title>Statistiques · Journal auto</title>
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="../fonts/fonts.css">
+<script>try{const t=JSON.parse(localStorage.getItem('ja-theme')||'"auto"');if(t==='light'||(t!=='dark'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
 :root{--bg:#15171a;--panel:#1c1e22;--line:#34373e;--fg:#F2F3F5;--muted:#A3A9B2;--accent:#E10600;--bar:#E8463F;
  --tex:repeating-linear-gradient(45deg,#1f2125 0 3px,#17191c 3px 6px);--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;--f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif}
+[data-theme=light]{--bg:#ECEDF0;--panel:#FFFFFF;--line:#D5D8DD;--fg:#111317;--muted:#5D636C;--bar:#D20500;--tex:repeating-linear-gradient(45deg,#e9eaed 0 3px,#f1f2f4 3px 6px)}
+[data-theme=light] #tip{background:#fff}[data-theme=light] .hb .t{background:#E6E8EB}[data-theme=light] .grille{border-top-color:#E1E3E7}[data-theme=light] .chart .c:hover i{background:#ff3b33}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg) var(--tex);color:var(--fg);font:16px/1.5 var(--f-body)}
 .wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
