@@ -22,7 +22,7 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 <h1>Confidentialité</h1>
 <p class="muted">Dernière mise à jour : 27 décembre 2026</p>
 <div class="box">
-<p>En bref : le Journal auto n'a <b>pas de compte, pas de cookies, pas de pistage et pas de publicité</b>. Il ne demande ni nom de famille, ni e-mail, ni numéro de téléphone. Seules quatre choses envoient des informations : le classement du quiz, le duel du jour et le formulaire de contact, si tu choisis de les utiliser, et un compteur de visites anonyme (voir plus bas).</p>
+<p>En bref : le Journal auto n'a <b>pas de compte, pas de cookies, pas de pistage et pas de publicité</b>. Il ne demande ni nom de famille, ni e-mail, ni numéro de téléphone. Seules cinq choses envoient des informations : le classement du quiz, le duel du jour, le formulaire de contact et les notifications, si tu choisis de les utiliser, et un compteur de visites anonyme (voir plus bas).</p>
 
 <h2>Ce qui reste dans ton appareil</h2>
 <p>Pour se souvenir de tes réglages, le site utilise le stockage local de ton navigateur (« localStorage »). Ces informations restent dans ton téléphone ou ton ordinateur et ne sont envoyées à personne (sauf ton pseudo, tes scores et ton vote si tu participes au classement ou au duel, voir plus bas) :</p>
@@ -30,7 +30,7 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 <li>le thème clair ou sombre ;</li>
 <li>les bannières d'événement que tu as fermées avec la croix (pour ne pas te les remontrer) ;</li>
 <li>ton pseudo du classement (s'il y en a un) ;</li>
-<li>les articles mis en favori ou déjà lus, et si le mode « 1 news » est activé ;</li>
+<li>les articles mis en favori ou déjà lus, et si le mode « 1 news » ou les notifications sont activés ;</li>
 <li>tes scores, tes séries et tes trophées du quiz (ils ne sont envoyés à personne) ;</li>
 <li>un identifiant tiré au hasard pour ton appareil, utilisé seulement si tu joues au classement ou au duel, ou si tu écris un message.</li>
 </ul>
@@ -51,6 +51,15 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 
 <h2>Formulaire de contact</h2>
 <p>Si tu envoies un message avec la <a href="contact.html">page Contact</a>, sont enregistrés chez Cloudflare : le type de message, ton texte (600 caractères au plus), la date et l'identifiant tiré au hasard de ton appareil (pour limiter à 5 messages par jour). Pas d'adresse IP. Seul l'éditeur peut lire les messages. <b>N'écris ni ton nom, ni ton e-mail, ni d'autre information personnelle</b> dans le message. Base légale : ton consentement (RGPD, article 6.1.a), donné en envoyant le message. Les messages peuvent être supprimés sur demande.</p>
+
+<h2>Notifications</h2>
+<p>Elles sont désactivées au départ. Seulement si tu les actives dans ⚙️ Réglages et que ton navigateur l'autorise :</p>
+<ul>
+<li>ton navigateur crée une « adresse de notification » auprès du service de ton appareil (Apple, Google ou Mozilla), avec deux clés de chiffrement. Elle ne contient ni ton nom, ni ton numéro, ni ton e-mail ;</li>
+<li>cette adresse, ses clés et la date sont enregistrées chez Cloudflare, sans adresse IP et sans lien avec ton pseudo ;</li>
+<li>elle sert seulement à envoyer une notification par jour (vers 8 h 50) et une notification de test si tu la demandes.</li>
+</ul>
+<p>Pour arrêter : décoche les notifications dans ⚙️ Réglages. L'adresse est alors supprimée tout de suite. Elle est aussi effacée toute seule si tu retires l'autorisation dans les réglages de ton appareil. Base légale : ton consentement (RGPD, article 6.1.a), que tu peux retirer à tout moment.</p>
 
 <h2>Compteur de visites</h2>
 <p>Pour savoir combien de personnes lisent le journal, le site compte les visites de façon anonyme. À chaque page ouverte, il envoie seulement : le nom de l'onglet lu, si c'est ta première visite du jour (oui ou non) et si tu es sur téléphone ou sur ordinateur. Ces informations sont ajoutées à des totaux par jour, hébergés chez Cloudflare. Pas de cookie, pas d'adresse IP, pas d'identifiant : personne ne peut savoir que c'est toi.</p>
