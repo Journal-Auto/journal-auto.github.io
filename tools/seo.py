@@ -120,7 +120,7 @@ def page(chemin, titre, description, corps, jsonld=None, image=None):
 <p><a href="{rac}">← {NOM} : l'actualité automobile du jour</a></p>
 {corps}
 <p class="muted" style="margin-top:28px">Le {NOM} est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Chaque information renvoie à sa source.<br>
-<a href="{rac}hypercars/">Toutes les fiches techniques</a> · <a href="{rac}editions/">Toutes les éditions</a> · <a href="{rac}feed.xml">Flux RSS</a> · <a href="{rac}mentions-legales.html">Mentions légales</a> · <a href="{rac}confidentialite.html">Confidentialité</a> · <a href="{rac}contact.html"><b>Contact</b></a></p>
+<a href="{rac}hypercars/">Toutes les fiches techniques</a> · <a href="{rac}sujets/">Sujets suivis</a> · <a href="{rac}editions/">Toutes les éditions</a> · <a href="{rac}feed.xml">Flux RSS</a> · <a href="{rac}mentions-legales.html">Mentions légales</a> · <a href="{rac}confidentialite.html">Confidentialité</a> · <a href="{rac}contact.html"><b>Contact</b></a></p>
 </main></body>
 </html>
 """
@@ -231,10 +231,62 @@ for d in dates:
     pages["editions/%s.html" % d] = d
 pages["editions/"] = dates[0] if dates else ""
 
+# ---------------------------------------------------------------- sujets suivis : une page par sujet
+STOP = set("avec dans pour plus sans entre leur leurs cette cela elle elles nouvelle nouveau nouveaux premier première premières premiers depuis avant après sous chez vers suivi".split())
+def mots(t):
+    return {m for m in re.findall(r"[a-z0-9]{4,}", slug(t).replace("-", " ")) if m not in STOP}
+tous_items = [(ed["date"], it) for ed in editions for it in ed.get("items") or [] if isinstance(it, dict) and it.get("titre")]
+man_s = {}
+for t in data.get("suivi") or []:
+    if not isinstance(t, dict) or not t.get("sujet"):
+        continue
+    sl = slug(t["sujet"])
+    ent = sorted([x for x in t.get("entrees") or [] if isinstance(x, dict) and date_ok(x.get("date"))], key=lambda x: x["date"])
+    if not ent:
+        continue
+    cle = mots(t["sujet"])
+    lies = []
+    for d, it in tous_items:
+        m = mots(it.get("titre", "") + " " + it.get("quoi", ""))
+        if len(cle & m) >= min(2, len(cle)) and any(x["date"] == d for x in ent):
+            lies.append((d, it))
+    clos = t.get("statut") == "clos"
+    der = ent[-1]
+    a_suivre = der["texte"].split("À suivre :", 1)[1].strip() if "À suivre :" in der["texte"] else ""
+    chrono = "".join(
+        f'<li><b>{date_fr(x["date"])}</b>{(" · <a href=\"../editions/%s.html\">l\'édition</a>" % x["date"]) if os.path.exists(os.path.join(SITE, "editions", x["date"] + ".html")) else ""}<br>{e(x["texte"])}</li>'
+        for x in reversed(ent))
+    art = "".join(f'<li><a href="../editions/{d}.html">{e(it["titre"])}</a> <span class="muted">({date_fr(d)}) · Source : {source(it)}</span></li>' for d, it in reversed(lies))
+    photo = next((it.get("photo") for d, it in reversed(lies) if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9-]{1,20}\.jpg", it["photo"]) and os.path.exists(os.path.join(SITE, it["photo"]))), None)
+    titre = "%s : tout ce qu'on sait · %s" % (t["sujet"], NOM)
+    desc = ("%s. Dernière info (%s) : %s" % (t["sujet"], date_fr(der["date"]), der["texte"]))[:300]
+    corps = f"""<span class="chip">{'Sujet terminé' if clos else 'Sujet suivi · en cours'}</span>
+<h1>{e(t['sujet'])} : tout ce qu'on sait</h1>
+<p class="muted">Mis à jour le {date_fr(der['date'])} · {len(ent)} étape{'s' if len(ent) > 1 else ''}</p>
+{f'<div class="box"><h2>Prochaine étape</h2><p>{e(a_suivre[:1].upper() + a_suivre[1:])}</p></div>' if a_suivre and not clos else ''}
+{f'<img src="../{e(photo)}" alt="{e(t["sujet"])}" loading="lazy"><p class="muted">Photo d\'illustration</p>' if photo else ''}
+<div class="box"><h2>La chronologie</h2><ul class="l">{chrono}</ul></div>
+{f'<div class="box"><h2>Les articles</h2><ul class="l">{art}</ul></div>' if art else ''}
+<a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="./">Tous les sujets suivis</a>"""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": (t["sujet"] + " : tout ce qu'on sait")[:110], "dateModified": der["date"],
+          "datePublished": ent[0]["date"], "inLanguage": "fr", "description": desc, "mainEntityOfPage": SITE_URL + "sujets/" + sl + ".html",
+          "author": {"@type": "Organization", "name": NOM, "url": SITE_URL}, "publisher": {"@type": "Organization", "name": NOM, "url": SITE_URL}}
+    ecrire("sujets/%s.html" % sl, page("sujets/%s.html" % sl, titre, desc, corps, ld, photo))
+    man_s[sl] = {"sujet": t["sujet"], "maj": der["date"], "clos": clos}
+liste_s = sorted(man_s.items(), key=lambda kv: (kv[1]["clos"], kv[1]["maj"]), reverse=False)
+liste_s = sorted(man_s.items(), key=lambda kv: kv[1]["maj"], reverse=True)
+liste_s = [kv for kv in liste_s if not kv[1]["clos"]] + [kv for kv in liste_s if kv[1]["clos"]]
+corps = "<h1>Les sujets suivis</h1>\n<p>Les histoires que le " + NOM + " suit dans le temps : chaque page rassemble la chronologie, les chiffres et les sources.</p>\n<div class=\"box\"><ul class=\"l\">" + \
+    "".join(f'<li><a href="{e(sl)}.html">{e(m["sujet"])}</a> <span class="muted">· {"terminé" if m["clos"] else "en cours"} · mis à jour le {date_fr(m["maj"])}</span></li>' for sl, m in liste_s) + "</ul></div>"
+ecrire("sujets/index.html", page("sujets/index.html", "Sujets suivis : tout ce qu'on sait · " + NOM, "Les sujets automobiles suivis jour après jour : chronologie, chiffres et sources.", corps))
+for sl, m in man_s.items():
+    pages["sujets/%s.html" % sl] = m["maj"]
+pages["sujets/"] = max([m["maj"] for m in man_s.values()] or [""])
+
 # ---------------------------------------------------------------- sitemap.xml
 dern = dates[0] if dates else ""
 pages[""] = max([dern, maj_h])
-for p in ("mentions-legales.html", "confidentialite.html"):
+for p in ("mentions-legales.html", "confidentialite.html", "contact.html", "corrections.html"):
     if os.path.exists(os.path.join(SITE, p)):
         pages[p] = ""
 ordre = sorted(pages, key=lambda p: (p != "", not p.endswith("/"), p))
