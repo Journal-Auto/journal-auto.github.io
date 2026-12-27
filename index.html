@@ -212,6 +212,21 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .une p{margin:12px 24px 0;font-size:1.12rem}.une .une-q{font-size:1.3rem;font-weight:600}.une .src{font-size:.85rem;color:var(--muted)}
 .une-b{margin:20px 24px 0;font:italic 800 1rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:12px 22px;cursor:pointer}
 #b-1news[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#reg{border:1px solid var(--line);border-top:5px solid var(--accent);background:var(--panel);color:var(--ink);padding:0;width:min(480px,94vw);max-height:90vh}
+#reg::backdrop{background:rgba(0,0,0,.55)}
+#reg form{padding:18px 22px 22px}#reg h2{margin:0 0 6px;font:italic 800 1.6rem var(--f-display);text-transform:uppercase}
+#reg fieldset{border:0;border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0}#reg legend{font-weight:700;padding:0 0 6px}
+.rg-ch{display:flex;flex-wrap:wrap;gap:6px}.rg-ch label{cursor:pointer}.rg-ch input{position:absolute;opacity:0}
+.rg-ch span{display:inline-block;padding:7px 14px;border:1.5px solid var(--line);background:var(--bg)}.rg-ch input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.rg-ch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.rg-cb{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}.rg-cb input{width:18px;height:18px;accent-color:var(--accent)}
+.rg-bas{display:flex;gap:8px;justify-content:space-between;margin-top:18px}.rg-bas button{font:italic 800 .95rem var(--f-display);text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.rg-bas .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.plus-actus{display:block;margin:14px auto 0;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:11px 20px;cursor:pointer}
+html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
+.sans-photos .item .photo,.sans-photos .une img{display:none}
+.cache-anec #anec,.cache-hist #hist,.cache-duel #duel,.cache-suivi #suivi-sec{display:none!important}
+.calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
@@ -292,8 +307,20 @@ html.ban-on,html.ban-on body{overflow:hidden}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-1news" type="button" aria-pressed="false" title="Afficher une seule actu, en grand">⚡ 1 news</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-1news" type="button" aria-pressed="false" title="Afficher une seule actu, en grand">⚡ 1 news</button><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
+<dialog id="reg" aria-labelledby="reg-t"><form method="dialog" id="reg-f"><h2 id="reg-t">⚙️ Réglages</h2><p class="msg">Tes réglages restent sur cet appareil.</p>
+<fieldset><legend>Nombre d'actus par jour</legend><div class="rg-ch"><label><input type="radio" name="n" value="1"><span>1 (en grand)</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="0"><span>Toutes</span></label></div></fieldset>
+<fieldset><legend>Taille du texte</legend><div class="rg-ch"><label><input type="radio" name="t" value="n"><span>Normale</span></label><label><input type="radio" name="t" value="grand"><span>Grande</span></label><label><input type="radio" name="t" value="tgrand"><span>Très grande</span></label></div></fieldset>
+<fieldset><legend>Thème</legend><div class="rg-ch"><label><input type="radio" name="th" value="auto"><span>Auto</span></label><label><input type="radio" name="th" value="light"><span>Clair</span></label><label><input type="radio" name="th" value="dark"><span>Sombre</span></label></div></fieldset>
+<fieldset><legend>À afficher</legend>
+<label class="rg-cb"><input type="checkbox" name="photos"> Photos (décoche pour économiser ta connexion)</label>
+<label class="rg-cb"><input type="checkbox" name="anec"> L'anecdote du jour</label>
+<label class="rg-cb"><input type="checkbox" name="hist"> Ce jour-là</label>
+<label class="rg-cb"><input type="checkbox" name="duel"> Le duel du jour</label>
+<label class="rg-cb"><input type="checkbox" name="suivi"> Sujets suivis</label>
+<label class="rg-cb"><input type="checkbox" name="calme"> Réduire les animations</label></fieldset>
+<div class="rg-bas"><button type="button" id="reg-raz">Par défaut</button><button class="ok" value="ok">Fermer</button></div></form></dialog>
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -416,12 +443,14 @@ function filtres(){return;
 }
 function uneNews(){const on=LS.get('ja-1news',false)&&!$('q').value.trim();document.body.classList.toggle('une-news',on);$('b-1news').setAttribute('aria-pressed',on);return on}
 function edition(){
+ if(uneNews()&&UNE&&D.editions[0]&&UNE.date>=D.editions[0].date){const it=UNE,ok=/^photos-actu\/[a-z0-9-]+\.jpg$/.test(it.photo||''),its=D.editions[0].items||[];
+  $('edition').innerHTML=`<article class="une"><div class="une-k">⚡ L'actu du jour · ${fd(it.date)}</div>${ok?`<img src="${e(it.photo)}" alt="${e(it.titre)}">`:''}<h2>${e(it.titre)}</h2><p class="une-q">${e(it.quoi)}</p>${it.pourquoi?`<p>${e(it.pourquoi)}</p>`:''}<p class="src">Source : ${/^https:\/\//.test(it.url||'')?`<a href="${e(it.url)}" target="_blank" rel="noopener">${e(it.source||'lien')}</a>`:e(it.source||'')}${it.credit?` · ${e(it.credit)}`:''}</p><button class="une-b" type="button" id="b-tout">Voir tout le journal (${its.length} actus)</button></article>`;return}
  if(uneNews()){const x=D.editions[0];if(x){const its=x.items||[];const n=Math.max(0,its.findIndex(i=>i.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(i.photo)));const it=its[n];
   if(it){$('edition').innerHTML=`<article class="une"><div class="une-k">⚡ L'actu du jour · ${fd(x.date)}</div>${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<img src="${e(it.photo)}" alt="${e(it.titre)}">`:''}<h2>${e(it.titre)}</h2><p class="une-q">${e(it.quoi)}</p>${it.pourquoi?`<p>${e(it.pourquoi)}</p>`:''}<p class="src">Source : ${src(it)}</p><button class="une-b" type="button" id="b-tout">Voir tout le journal (${its.length} actus)</button></article>`;return}}}
  const x=D.editions.find(y=>y.date===sel);
  if(!x){$('edition').innerHTML='<p class="vide">Aucune édition pour le moment.</p>';return}
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
- const its=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));
+ const tous=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));const lim=+RG().n||0;const coupe=lim>1&&!plusActus&&!actif()&&!$('q').value.trim()&&tous.length>lim;const its=coupe?tous.slice(0,lim):tous;
  $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2></div>
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
@@ -429,6 +458,7 @@ function edition(){
   <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
+ ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
  ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
 }
 function suivi(){
@@ -536,6 +566,20 @@ function theme(t){const r=document.documentElement;if(t==='auto')delete r.datase
  const c=t==='dark'?'#1b1d21':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#1b1d21';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
 theme(LS.get('ja-theme','auto'));
 $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
+const RGD={n:'0',t:'n',photos:true,anec:true,hist:true,duel:true,suivi:true,calme:false};let plusActus=false,UNE=null;
+function RG(){const r=Object.assign({},RGD,LS.get('ja-reglages',{}));r.n=LS.get('ja-1news',false)?'1':(r.n==='1'?'0':r.n);return r}
+function appliqueRG(){const r=RG(),h=document.documentElement,b=document.body;h.classList.toggle('t-grand',r.t==='grand');h.classList.toggle('t-tgrand',r.t==='tgrand');
+ b.classList.toggle('sans-photos',!r.photos);b.classList.toggle('calme',!!r.calme);for(const k of['anec','hist','duel','suivi'])b.classList.toggle('cache-'+k,!r[k])}
+function remplitRG(){const r=RG(),f=$('reg-f');f.n.value=r.n;f.t.value=r.t;f.th.value=LS.get('ja-theme','auto');for(const k of['photos','anec','hist','duel','suivi','calme'])f[k].checked=!!r[k]}
+function lisRG(){const f=$('reg-f'),r={n:f.n.value,t:f.t.value};for(const k of['photos','anec','hist','duel','suivi','calme'])r[k]=f[k].checked;
+ LS.set('ja-1news',r.n==='1');LS.set('ja-reglages',r);if(f.th.value!==LS.get('ja-theme','auto'))theme(f.th.value);plusActus=false;appliqueRG();if(!location.hash||location.hash==='#')journal()}
+appliqueRG();
+$('b-reg').addEventListener('click',()=>{remplitRG();$('reg').showModal()});
+$('reg-f').addEventListener('change',lisRG);
+$('reg-raz').addEventListener('click',()=>{LS.set('ja-reglages',RGD);LS.set('ja-1news',false);theme('auto');remplitRG();lisRG()});
+$('reg').addEventListener('click',ev=>{if(ev.target.id==='reg')$('reg').close()});
+document.addEventListener('click',ev=>{if(ev.target.id==='b-plus'){plusActus=true;edition()}});
+
 // Grande bannière pour les grands événements (voiture de l'année, grands salons, Le Mans…), fermable avec la croix.
 const GRANDS=/voiture (europ[ée]enne )?de l.ann[ée]e|car of the year|24 heures du mans|mondial de l.auto|salon (de l.automobile )?de (gen[eè]ve|paris)|\bgims\b|goodwood|pebble beach|monterey car week|r[ée]tromobile|\biaa\b|(tokyo|japan) mobility show|salon de tokyo/i;
 function banniere(){
@@ -647,6 +691,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
  banniere();
+ fetch('une.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.date&&j.titre){UNE=j;if(!location.hash||location.hash==='#')edition()}}).catch(()=>{});
  fetch('duels.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{VOIT=Array.isArray(j.voitures)?j.voitures:[];duel()}).catch(()=>{});
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
