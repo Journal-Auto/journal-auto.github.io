@@ -1,4 +1,5 @@
 // Classement du quiz du Journal auto : pseudo seulement, aucun e-mail, aucune adresse IP gardée.
+// Duel du jour : un vote par appareil (identifiant tiré au hasard), seuls les totaux sont affichés.
 // Statistiques de visite : uniquement des compteurs par jour (aucun cookie, aucune IP, aucun identifiant).
 const SITE = "https://journal-auto.github.io";
 const OK_ORIG = o => o === SITE || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o || "");
@@ -61,6 +62,13 @@ export default {
         const semP = (await env.DB.prepare("SELECT COUNT(*) AS n FROM scores WHERE semaine = ?").bind(sem).first()).n;
         const { results: quiz } = await env.DB.prepare("SELECT quiz, COUNT(*) AS n, AVG(score * 1.0 / total) AS moy FROM scores GROUP BY quiz ORDER BY quiz DESC LIMIT 14").all();
         return json(req, { maj: Date.now(), semaine: sem, jours, joueurs, parties: parties.n, moyenne: parties.moy, partiesSemaine: semP, quiz });
+      }
+      if (u.pathname === "/duel") {
+        const ok = id => typeof id === "string" && (id === parisDate() || id === parisDate(Date.now() - 864e5));
+        const total = async (id, v) => { const { results } = await env.DB.prepare("SELECT choix, COUNT(*) AS n FROM votes WHERE duel = ? GROUP BY choix").bind(id).all(); const c = [0, 0]; results.forEach(r => { if (r.choix === 0 || r.choix === 1) c[r.choix] = r.n; }); let moi = null; if (joueurOk(v)) { const m = await env.DB.prepare("SELECT choix FROM votes WHERE duel = ? AND votant = ?").bind(id, v).first(); if (m) moi = m.choix; } return { a: c[0], b: c[1], moi }; };
+        if (req.method === "GET") { const id = u.searchParams.get("id"); if (!ok(id)) return json(req, { erreur: "duel" }, 400); return json(req, await total(id, u.searchParams.get("votant"))); }
+        if (req.method === "POST") { const b = await req.json(); if (!ok(b.id) || !joueurOk(b.votant) || (b.choix !== 0 && b.choix !== 1)) return json(req, { erreur: "vote" }, 400);
+          await env.DB.prepare("INSERT OR IGNORE INTO votes (duel, votant, choix, cree) VALUES (?, ?, ?, ?)").bind(b.id, b.votant, b.choix, Date.now()).run(); return json(req, await total(b.id, b.votant)); }
       }
       return json(req, { erreur: "introuvable" }, 404);
     } catch (e) { return json(req, { erreur: "serveur" }, 500); }

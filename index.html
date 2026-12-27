@@ -185,6 +185,24 @@ header{align-items:center}
 .ban .x:hover,.ban .x:focus-visible{background:#E10600;border-color:#E10600;transform:rotate(90deg);outline:none}.ban .x:active{transform:rotate(90deg) scale(.92)}
 html.ban-on,html.ban-on body{overflow:hidden}
 @media(max-width:640px){.ban p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ban .go{margin-left:30px}}
+.hist{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--fg);padding:14px 18px;margin:0 0 18px}
+.hist .an{font:italic 800 2rem/1 var(--f-display);color:var(--accent)}.hist h3{margin:0 0 4px;font:700 .75rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hist p{margin:0}.hist small{color:var(--muted)}
+.duel{background:var(--fg);color:var(--bg);padding:18px 20px 20px;margin:0 0 18px;position:relative;overflow:hidden}
+.duel h3{margin:0 0 12px;font:italic 800 1.25rem var(--f-display);text-transform:uppercase}.duel h3 span{color:var(--accent)}
+.duel-g{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.duel-c{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);padding:14px;text-align:left;color:inherit;font:inherit}
+.duel-c small{opacity:.7;font-weight:700;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}.duel-c b{font:italic 800 1.25rem/1.1 var(--f-display);text-transform:uppercase}.duel-c span{opacity:.85;font-size:.9rem}
+.duel-c button{margin-top:auto;align-self:flex-start;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:9px 16px;cursor:pointer;transform:skewX(-8deg)}
+.duel-c.moi{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.duel-vs{align-self:center;font:italic 900 1.6rem var(--f-display);color:var(--accent)}
+.duel-r{height:10px;background:rgba(255,255,255,.12);margin-top:auto}.duel-r i{display:block;height:100%;background:var(--accent);transition:width .6s}
+.duel-p{font:italic 800 1.6rem var(--f-display)}.duel .msg{margin:10px 0 0;opacity:.75;font-size:.85rem}
+@media(max-width:600px){.duel-g{grid-template-columns:1fr}.duel-vs{justify-self:center}}
+.troph{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:14px 18px;margin:0 0 18px}
+.troph .serie{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.troph .fl{font-size:2.4rem;line-height:1}.troph .n{font:italic 800 2.2rem/1 var(--f-display)}.troph .rec{color:var(--muted);font-size:.9rem}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:.78rem}
+.badge i{font-style:normal;font-size:1.7rem}.badge b{font:italic 800 .9rem var(--f-display);text-transform:uppercase}.badge.off{opacity:.38;filter:grayscale(1)}
 .lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
@@ -284,6 +302,8 @@ html.ban-on,html.ban-on body{overflow:hidden}
   </aside>
   <main>
    <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="btn-share" type="button" data-share="anec"></button></div></div>
+   <div class="hist" id="hist" hidden></div>
+   <section class="duel" id="duel" hidden aria-label="Le duel du jour"></section>
    <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
    <div id="edition"></div>
    <section class="suivi" id="suivi-sec" hidden><h3>Sujets suivis</h3><div class="suivi-grid" id="suivi"></div></section>
@@ -316,6 +336,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
  <section class="view" id="v-quiz" hidden>
   <h2>Le quiz du jour</h2>
   <p class="lead">2 quiz par jour sur les actus, 5 questions chacun. Chaque quiz se joue une seule fois, le jour même. Le n°2 s'ouvre quand tu as fini le n°1.</p>
+  <div class="troph" id="troph"></div>
   <div class="clt" id="clt"></div>
   <div id="qz-box"></div>
  </section>
@@ -458,6 +479,7 @@ const qKey=id=>'ja-quiz-'+(user||'invite')+'-'+id;
 const qzJour=()=>{const d=parisJour();return QUIZ.filter(q=>q.id.slice(0,10)===d).sort((a,b)=>a.id.localeCompare(b.id))};
 const qzFini=q=>Object.keys(LS.get(qKey(q.id),{})).length===q.questions.length;
 function quiz(){
+ trophees();
  const J=qzJour();
  if(!J.length){$('qz-box').innerHTML='<p class="vide">Le quiz du jour arrive vers 8 h. Reviens un peu plus tard !</p>';return}
  const mots=['Aïe, demain sera le bon jour !','Il faut relire le journal 😉','Pas mal !','Bien joué !','Très fort !','Sans faute, champion !'];
@@ -518,6 +540,34 @@ function fermerBan(id){if(id){const L=LS.get('ja-ban',[]);L.push(id);LS.set('ja-
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('ban').hidden)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
 document.addEventListener('click',ev=>{const g=ev.target.closest('#ban .go');if(g)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
 document.addEventListener('click',ev=>{const x=ev.target.closest('[data-banx]');if(x)fermerBan(x.dataset.banx)});
+// Ce jour-là dans l'histoire
+const jourMD=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'}).format(new Date()).replace('/','-');
+fetch('histoire.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const md=jourMD(),f=(j.faits||[]).find(x=>x.jour===md);if(!f)return;
+ const an=new Date().getFullYear()-f.annee,d=new Date(2000,+md.slice(0,2)-1,+md.slice(3)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+ $('hist').innerHTML=`<span class="an">${e(f.annee)}</span><div><h3>📅 Ce jour-là · ${e(d)}, il y a ${an} ans</h3><p>${e(f.texte)}</p>${f.url&&/^https:\/\//.test(f.url)?`<small>Source : <a href="${e(f.url)}" target="_blank" rel="noopener">${e(f.source||'lien')}</a></small>`:''}</div>`;$('hist').hidden=false}).catch(()=>{});
+// Le duel du jour : deux voitures des fiches, un vote par appareil
+let DUEL=null;
+function duelPaire(){const F=D.fiches.filter(x=>x.marque&&x.modele);if(F.length<2)return null;const id=parisJour();let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
+ const a=h%F.length;let b=(Math.floor(h/F.length)%(F.length-1));if(b>=a)b++;if(F[b].marque===F[a].marque){const k=F.findIndex((x,i)=>i!==a&&x.marque!==F[a].marque);if(k>=0)b=k}return {id,A:F[a],B:F[b]}}
+async function duel(res){const el=$('duel');if(!DUEL)DUEL=duelPaire();if(!DUEL){el.hidden=true;return}
+ if(!res){try{res=await fetch(CLT+'/duel?id='+DUEL.id+'&votant='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{res=null}}
+ const vote=res&&res.moi!=null,tot=res?res.a+res.b:0,pc=k=>tot?Math.round((k?res.b:res.a)/tot*100):0;
+ const carte=(x,k)=>`<div class="duel-c${vote&&res.moi===k?' moi':''}"><small>${e(x.marque)}</small><b>${e(x.modele)}</b><span>${e([x.puissance,x.moteur].filter(Boolean).join(' · ')||'Fiche dans « Fiches hypercars »')}</span>${vote?`<span class="duel-p">${pc(k)} %</span><div class="duel-r"><i style="width:${pc(k)}%"></i></div>`:`<button type="button" data-duel="${k}">Je préfère</button>`}</div>`;
+ el.innerHTML=`<h3>🗳️ Le duel <span>du jour</span></h3><div class="duel-g">${carte(DUEL.A,0)}<span class="duel-vs">VS</span>${carte(DUEL.B,1)}</div><p class="msg">${vote?`${tot} vote${tot>1?'s':''} aujourd'hui. Nouveau duel demain !`:res?'Un seul vote par personne. Les résultats s\'affichent après ton vote.':'Le vote est indisponible pour le moment.'}</p>`;el.hidden=false}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-duel]');if(!b||!DUEL)return;b.disabled=true;
+ try{const r=await post('/duel',{id:DUEL.id,votant:joueur,choix:+b.dataset.duel});if(r&&r.moi!=null)duel(r);else b.disabled=false}catch{b.disabled=false}});
+// Séries et trophées du quiz (gardés sur l'appareil)
+function trophees(){const el=$('troph');if(!el)return;const S=LS.get('ja-scores',{});
+ QUIZ.forEach(q=>{const R=LS.get(qKey(q.id),{});if(Object.keys(R).length===q.questions.length)S[q.id]=q.questions.filter((x,i)=>R[i]===x.bonne).length*5/q.questions.length});
+ for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k),m=n&&n.match(/^ja-quiz-invite-(\d{4}-\d\d-\d\d(?:-[ab])?)$/);if(m&&S[m[1]]==null){try{if(Object.keys(JSON.parse(localStorage.getItem(n))||{}).length>=5)S[m[1]]=-1}catch{}}}
+ LS.set('ja-scores',S);const ids=Object.keys(S),jours=[...new Set(ids.map(i=>i.slice(0,10)))].sort();
+ const auj=parisJour(),veille=d=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
+ const set=new Set(jours);let serie=0,d=set.has(auj)?auj:veille(auj);while(set.has(d)){serie++;d=veille(d)}
+ let rec=0,cur=0,prev=null;jours.forEach(j=>{cur=prev&&veille(j)===prev?cur+1:1;rec=Math.max(rec,cur);prev=j});
+ const parJour={};ids.forEach(i=>{const j=i.slice(0,10);parJour[j]=(parJour[j]||0)+1});
+ const B=[['🎯','Premier quiz','Finir un quiz',ids.length>=1],['💯','Sans-faute','Faire 5/5',ids.some(i=>S[i]===5)],['✌️','Doublé','Les 2 quiz le même jour',Object.values(parJour).some(n=>n>=2)],['🔥','En feu','3 jours de suite',rec>=3],['⚡','Inarrêtable','7 jours de suite',rec>=7],['📚','Habitué','10 quiz finis',ids.length>=10],['🧠','Expert','50 quiz finis',ids.length>=50],['🏆','Légende','30 jours de suite',rec>=30]];
+ el.innerHTML=`<div class="serie"><span class="fl" aria-hidden="true">${serie?'🔥':'🌑'}</span><div><span class="n">${serie} jour${serie>1?'s':''}</span><div class="rec">${serie?'de quiz d\'affilée':'Fais le quiz du jour pour lancer ta série'} · record : ${rec} jour${rec>1?'s':''} · ${ids.length} quiz fini${ids.length>1?'s':''}</div></div></div>
+ <div class="badges">${B.map(([i,t,d,ok])=>`<div class="badge${ok?'':' off'}" title="${e(d)}"><i>${i}</i><b>${e(t)}</b><span>${e(d)}</span></div>`).join('')}</div>`}
 const VUES={journal,semaine,agenda,fiches,favoris,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
@@ -581,6 +631,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
  banniere();
+ duel();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
 // L'abonnement est chiffré dans le téléphone avant l'envoi : seul l'envoi du matin peut le lire.
