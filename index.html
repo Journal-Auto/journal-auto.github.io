@@ -172,14 +172,17 @@ header{align-items:center}
 .score .btn-share{margin:0 0 0 auto}
 .res{display:grid;gap:4px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 16px;margin:0 0 10px;cursor:pointer;color:var(--fg);font:inherit}.res:hover{border-color:var(--accent)}
 .res small{color:var(--muted);font-weight:700;text-transform:uppercase;font-size:.75rem}.res b{font:italic 700 1.1rem var(--f-display)}.res span{color:var(--muted);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.res mark{background:rgba(225,6,0,.18);color:inherit}
-.ban{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin:0 0 18px;padding:26px 64px 26px 28px;color:#fff;background:linear-gradient(115deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 55%,rgba(225,6,0,.55) 100%),var(--ban-img,repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px)) center/cover;border-left:8px solid #E10600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:banIn .5s ease-out}
-@keyframes banIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-.ban .k{display:inline-block;font:italic 800 .8rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:#E10600;padding:3px 10px;margin-bottom:8px}
-.ban h2{margin:0;font:italic 800 clamp(1.6rem,4vw,2.6rem)/1.05 var(--f-display);text-transform:uppercase}
-.ban p{margin:8px 0 0;max-width:60ch;color:#e6e7ea}
-.ban .go{font:italic 800 1rem var(--f-display);text-transform:uppercase;color:#111;background:#fff;border:0;padding:12px 20px;cursor:pointer;white-space:nowrap}
-.ban .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}.ban .x:hover{background:rgba(255,255,255,.3)}
-@media(max-width:640px){.ban{grid-template-columns:1fr;padding:22px 56px 22px 20px}.ban p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ban .go{justify-self:start}}
+.ban{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(24px,6vw,80px);color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 75%,rgba(0,0,0,.45) 100%),var(--ban-img,repeating-linear-gradient(45deg,#2a2d33 0 3px,#1b1d21 3px 6px)) center/cover #111;animation:banIn .6s ease-out}
+.ban[hidden]{display:none}
+@keyframes banIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.ban>div{max-width:900px;border-left:8px solid #E10600;padding-left:22px}
+.ban .k{display:inline-block;font:italic 800 .9rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;background:#E10600;padding:4px 12px;margin-bottom:12px}
+.ban h2{margin:0;font:italic 800 clamp(2.2rem,7vw,5rem)/1 var(--f-display);text-transform:uppercase;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.ban p{margin:14px 0 0;max-width:60ch;font-size:clamp(1rem,2vw,1.2rem);color:#e6e7ea}
+.ban .go{align-self:flex-start;font:italic 800 1.1rem var(--f-display);text-transform:uppercase;color:#111;background:#fff;border:0;padding:14px 26px;cursor:pointer;text-decoration:none;margin-left:30px}
+.ban .x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}.ban .x:hover{background:rgba(225,6,0,.85)}
+html.ban-on,html.ban-on body{overflow:hidden}
+@media(max-width:640px){.ban p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ban .go{margin-left:30px}}
 .lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
@@ -262,7 +265,7 @@ header{align-items:center}
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
- <aside class="ban" id="ban" hidden role="region" aria-label="Grand événement"></aside>
+ <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
   <a href="#semaine" data-v="semaine" id="t-semaine" hidden>La semaine</a>
@@ -504,12 +507,15 @@ function banniere(){
  let b=null;const ed=D.editions[0];
  if(ed&&(ed.date===auj||ed.date===hier))(ed.items||[]).some((it,n)=>{if(GRANDS.test(it.titre)){b={id:ed.date+'#'+n,k:'Grand événement',t:it.titre,p:it.quoi,go:ed.date,n,img:it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?it.photo:''};return true}});
  if(!b){const a=(D.agenda||[]).find(a=>a.date&&a.date<=auj&&(a.fin||a.date)>=auj&&GRANDS.test(a.titre));if(a)b={id:'ag-'+a.date+'-'+a.titre,k:'En ce moment',t:a.titre,p:a.details||a.lieu||'',ag:1}}
- const el=$('ban');if(!b||LS.get('ja-ban',[]).includes(b.id)){el.hidden=true;return}
+ const el=$('ban');if(el.parentNode!==document.body)document.body.appendChild(el);if(!b||LS.get('ja-ban',[]).includes(b.id)){el.hidden=true;return}
  el.style.setProperty('--ban-img',b.img?`url("${b.img}")`:'');
  el.innerHTML=`<div><span class="k">${e(b.k)}</span><h2>${e(b.t)}</h2>${b.p?`<p>${e(b.p)}</p>`:''}</div>${b.go?`<button class="go" type="button" data-go="${e(b.go)}" data-n="${b.n}">Lire l'article</button>`:`<a class="go" href="#agenda">Voir l'agenda</a>`}<button class="x" type="button" aria-label="Fermer la bannière" data-banx="${e(b.id)}">×</button>`;
- el.hidden=false;
+ el.hidden=false;document.documentElement.classList.add('ban-on');el.querySelector('.x').focus();
 }
-document.addEventListener('click',ev=>{const x=ev.target.closest('[data-banx]');if(!x)return;const L=LS.get('ja-ban',[]);L.push(x.dataset.banx);LS.set('ja-ban',L.slice(-30));$('ban').hidden=true});
+function fermerBan(id){if(id){const L=LS.get('ja-ban',[]);L.push(id);LS.set('ja-ban',L.slice(-30))}$('ban').hidden=true;document.documentElement.classList.remove('ban-on')}
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('ban').hidden)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
+document.addEventListener('click',ev=>{const g=ev.target.closest('#ban .go');if(g)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
+document.addEventListener('click',ev=>{const x=ev.target.closest('[data-banx]');if(x)fermerBan(x.dataset.banx)});
 const VUES={journal,semaine,agenda,fiches,favoris,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
