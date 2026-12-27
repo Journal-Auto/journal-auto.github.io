@@ -145,6 +145,10 @@ header p{margin:0;color:var(--muted)}
 .gal figcaption{padding:10px 14px 12px}
 .gal figcaption b{display:block;font:700 1.15rem/1.2 var(--f-display)}
 .gal figcaption span{color:var(--muted);font-size:.88rem}
+.cta-contact{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:32px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent)}
+.cta-contact b{display:block;font:italic 800 1.25rem var(--f-display);text-transform:uppercase}.cta-contact span{color:var(--muted)}
+.b-contact{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;background:var(--accent);color:#fff!important;text-decoration:none!important;font:italic 800 1.15rem var(--f-display);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .15s,box-shadow .15s}
+.b-contact:hover,.b-contact:focus-visible{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 50%,transparent)}.b-contact span{color:inherit;font-style:normal}
 .note{color:var(--muted);font-size:.9rem;border-top:1px dashed var(--line);padding-top:12px;margin-top:28px}
 [hidden]{display:none!important}
 header{align-items:center}
@@ -223,6 +227,21 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .rg-bas{display:flex;gap:8px;justify-content:space-between;margin-top:18px}.rg-bas button{font:italic 800 .95rem var(--f-display);text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .rg-bas .ok{background:var(--accent);border-color:var(--accent);color:#fff}
 .plus-actus{display:block;margin:14px auto 0;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:11px 20px;cursor:pointer}
+/* Décors de saison (changent tout seuls selon la date) */
+html[data-saison]:not([data-marque]){--accent:var(--s1)}
+html[data-saison=halloween]{--s1:#C2410C;--s2:#6D28D9}html[data-saison=noel]{--s1:#C1121F;--s2:#1B7F3B}
+html[data-saison=nouvelan]{--s1:#9A6B00;--s2:#1E3A8A}html[data-saison=valentin]{--s1:#C2255C;--s2:#F783AC}
+html[data-saison=paques]{--s1:#2B8A3E;--s2:#F2C200}html[data-saison=ete]{--s1:#0B7285;--s2:#F59F00}
+html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) left bottom/100% 5px no-repeat,linear-gradient(var(--fg),var(--fg)) left calc(100% - 9px)/100% 2px no-repeat}
+.logo-w{position:relative;flex:none;display:inline-flex}.deco{position:absolute;pointer-events:none;width:44px;height:44px;top:-24px;right:-16px;transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.deco[hidden]{display:none}.deco svg{width:100%;height:100%;display:block}
+@media (max-width:760px){.deco{width:34px;height:34px;top:-18px;right:-12px}}
+.salut{display:inline-block;font:italic 800 .85rem var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--s1),var(--s2));padding:4px 10px;transform:skewX(-8deg)}
+.salut[hidden]{display:none}
+.flocons{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.flocons i{position:absolute;top:-40px;font-style:normal;animation:tombe linear forwards;opacity:.85}
+@keyframes tombe{to{transform:translateY(110vh) rotate(260deg)}}
+.calme .flocons,.sans-saison .flocons{display:none}
+@media (prefers-reduced-motion:reduce){.flocons{display:none}}
 html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 .sans-photos .item .photo,.sans-photos .une img{display:none}
 .cache-anec #anec,.cache-hist #hist,.cache-duel #duel,.cache-suivi #suivi-sec{display:none!important}
@@ -304,7 +323,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 <body>
 <div class="wrap">
  <header>
-  <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
+  <span class="logo-w"><img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60"><span class="deco" id="deco" hidden aria-hidden="true"></span></span>
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
@@ -319,6 +338,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 <label class="rg-cb"><input type="checkbox" name="hist"> Ce jour-là</label>
 <label class="rg-cb"><input type="checkbox" name="duel"> Le duel du jour</label>
 <label class="rg-cb"><input type="checkbox" name="suivi"> Sujets suivis</label>
+<label class="rg-cb"><input type="checkbox" name="saison"> Décors de saison (Halloween, Noël…)</label>
 <label class="rg-cb"><input type="checkbox" name="calme"> Réduire les animations</label></fieldset>
 <fieldset><legend>🔔 Notifications</legend><label class="rg-cb"><input type="checkbox" id="nt-on"> Recevoir l'actu du jour chaque matin (vers 8 h 50)</label><button type="button" class="theme" id="nt-test" hidden>Envoyer une notif de test</button><p class="msg" id="nt-msg" role="status"></p></fieldset>
 <div class="rg-bas"><button type="button" id="reg-raz">Par défaut</button><button class="ok" value="ok">Fermer</button></div></form></dialog>
@@ -377,6 +397,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
   <div class="clt" id="clt"></div>
   <div id="qz-box"></div>
  </section>
+ <div class="cta-contact"><div><b>Une idée, une erreur, une voiture pour le duel ?</b><span>Écris à la rédaction, ton message arrive directement.</span></div><a class="b-contact" href="contact.html"><span aria-hidden="true">✉️</span> Contact</a></div>
  <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a> · <a href="contact.html"><b>Contact</b></a></p>
 </div>
 <div class="ov" id="ov-coul" hidden><div class="box">
@@ -567,12 +588,35 @@ function theme(t){const r=document.documentElement;if(t==='auto')delete r.datase
  const c=t==='dark'?'#1b1d21':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#1b1d21';$('b-theme').textContent=THL[t];LS.set('ja-theme',t)}
 theme(LS.get('ja-theme','auto'));
 $('b-theme').addEventListener('click',()=>theme(TH[(TH.indexOf(LS.get('ja-theme','auto'))+1)%3]));
-const RGD={n:'0',t:'n',photos:true,anec:true,hist:true,duel:true,suivi:true,calme:false};let plusActus=false,UNE=null;
+// Décors de saison (demandés le 27 décembre) : logo, couleurs et petite pluie d'éléments selon la date.
+const SAISONS={
+ halloween:{salut:'🎃 Joyeux Halloween !',pluie:['🎃','🦇','🕸️','👻'],deco:'<svg viewBox="0 0 64 64"><path d="M30 4 18 44h28z" fill="#3b1a63"/><path d="M30 4c4 10 10 16 18 18l-6 6z" fill="#3b1a63"/><ellipse cx="32" cy="46" rx="30" ry="8" fill="#2a1048"/><rect x="19" y="36" width="26" height="6" fill="#F08C00"/></svg>'},
+ noel:{salut:'🎄 Joyeux Noël !',pluie:['❄️','❄️','✨','❄️'],deco:'<svg viewBox="0 0 64 64"><path d="M8 46C14 22 32 6 50 14c-6 4-8 12-6 22z" fill="#D90429"/><rect x="4" y="42" width="46" height="12" rx="6" fill="#fff"/><circle cx="52" cy="14" r="7" fill="#fff"/></svg>'},
+ nouvelan:{salut:'🥂 Bonne année !',pluie:['🎉','✨','🎊','⭐'],deco:'<svg viewBox="0 0 64 64"><path d="M32 6 14 56h36z" fill="#F2C200"/><path d="M27 20h10l3 8H24zM21 38h22l3 8H18z" fill="#1E3A8A"/><circle cx="32" cy="6" r="6" fill="#E03131"/></svg>'},
+ valentin:{salut:'💘 Bonne Saint-Valentin !',pluie:['❤️','💖','💕','❤️'],deco:'<svg viewBox="0 0 64 64"><path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z" fill="#E64980"/></svg>'},
+ paques:{salut:'🐣 Joyeuses Pâques !',pluie:['🥚','🐣','🌷','🍫'],deco:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="20" ry="26" fill="#FFD43B"/><path d="M13 30q5-5 10 0t10 0 10 0 9 0M14 44q5-5 10 0t10 0 10 0 9 0" stroke="#2B8A3E" stroke-width="4" fill="none"/></svg>'},
+ ete:{salut:'☀️ Bel été !',pluie:['☀️','🏖️','🌴','😎'],deco:'<svg viewBox="0 0 64 64"><g stroke="#F59F00" stroke-width="5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g><circle cx="32" cy="32" r="14" fill="#FCC419"/></svg>'}};
+function paques(a){const f=Math.floor,b=a%19,c=f(a/100),d=a%100,e=f(c/4),g=f((8*c+13)/25),h=(19*b+c-e-g+15)%30,i=f(d/4),k=(32+2*(c%4)+2*i-h-(d%4))%7,m=f((b+11*h+22*k)/451),mo=f((h+k-7*m+114)/31),j=(h+k-7*m+114)%31+1;return Date.UTC(a,mo-1,j)}
+function saisonDuJour(){const t=new URLSearchParams(location.search).get('saison');if(t&&(SAISONS[t]||t==='aucune'))return SAISONS[t]?t:null;
+ const n=new Date(),a=n.getFullYear(),md=(n.getMonth()+1)*100+n.getDate(),j=Date.UTC(a,n.getMonth(),n.getDate()),P=paques(a);
+ if(md>=1227||md<=103)return'nouvelan';if(md>=1201)return'noel';if(md>=1017&&md<=1101)return'halloween';if(md>=207&&md<=214)return'valentin';
+ if(j>=P-6*864e5&&j<=P+864e5)return'paques';if(md>=621&&md<=831)return'ete';return null}
+let pluieFaite=false;
+function saison(on){const id=on?saisonDuJour():null,S=SAISONS[id],h=document.documentElement;
+ if(id)h.dataset.saison=id;else delete h.dataset.saison;document.body.classList.toggle('sans-saison',!id);
+ $('deco').hidden=!S;$('deco').innerHTML=S?S.deco:'';let sl=document.getElementById('salut');
+ if(!sl){sl=document.createElement('span');sl.id='salut';sl.className='salut';document.querySelector('header .status').prepend(sl)}
+ sl.hidden=!S;sl.textContent=S?S.salut:'';
+ if(S&&!pluieFaite&&!document.body.classList.contains('calme')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pluieFaite=true;
+  const w=document.createElement('div');w.className='flocons';w.setAttribute('aria-hidden','true');
+  for(let k=0;k<18;k++){const i=document.createElement('i');i.textContent=S.pluie[k%S.pluie.length];i.style.left=Math.random()*100+'vw';i.style.fontSize=(16+Math.random()*18)+'px';i.style.animationDuration=(5+Math.random()*5)+'s';i.style.animationDelay=(Math.random()*3)+'s';w.appendChild(i)}
+  document.body.appendChild(w);setTimeout(()=>w.remove(),14000)}}
+const RGD={n:'0',t:'n',photos:true,anec:true,hist:true,duel:true,suivi:true,saison:true,calme:false};let plusActus=false,UNE=null;
 function RG(){const r=Object.assign({},RGD,LS.get('ja-reglages',{}));r.n=LS.get('ja-1news',false)?'1':(r.n==='1'?'0':r.n);return r}
 function appliqueRG(){const r=RG(),h=document.documentElement,b=document.body;h.classList.toggle('t-grand',r.t==='grand');h.classList.toggle('t-tgrand',r.t==='tgrand');
- b.classList.toggle('sans-photos',!r.photos);b.classList.toggle('calme',!!r.calme);for(const k of['anec','hist','duel','suivi'])b.classList.toggle('cache-'+k,!r[k])}
-function remplitRG(){const r=RG(),f=$('reg-f');f.n.value=r.n;f.t.value=r.t;f.th.value=LS.get('ja-theme','auto');for(const k of['photos','anec','hist','duel','suivi','calme'])f[k].checked=!!r[k]}
-function lisRG(){const f=$('reg-f'),r={n:f.n.value,t:f.t.value};for(const k of['photos','anec','hist','duel','suivi','calme'])r[k]=f[k].checked;
+ b.classList.toggle('sans-photos',!r.photos);b.classList.toggle('calme',!!r.calme);saison(r.saison);for(const k of['anec','hist','duel','suivi'])b.classList.toggle('cache-'+k,!r[k])}
+function remplitRG(){const r=RG(),f=$('reg-f');f.n.value=r.n;f.t.value=r.t;f.th.value=LS.get('ja-theme','auto');for(const k of['photos','anec','hist','duel','suivi','saison','calme'])f[k].checked=!!r[k]}
+function lisRG(){const f=$('reg-f'),r={n:f.n.value,t:f.t.value};for(const k of['photos','anec','hist','duel','suivi','saison','calme'])r[k]=f[k].checked;
  LS.set('ja-1news',r.n==='1');LS.set('ja-reglages',r);if(f.th.value!==LS.get('ja-theme','auto'))theme(f.th.value);plusActus=false;appliqueRG();if(!location.hash||location.hash==='#')journal()}
 appliqueRG();
 $('b-reg').addEventListener('click',()=>{remplitRG();$('reg').showModal()});
