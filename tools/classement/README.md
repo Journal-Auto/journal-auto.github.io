@@ -2,13 +2,22 @@
 
 Service : Worker Cloudflare `journal-auto-classement` (https://journal-auto-classement.mon-journal.workers.dev), base D1 `journal-auto-classement` sur le compte Cloudflare du site. Source : `worker.js`.
 
-Données : `joueurs(joueur, pseudo, cree)` et `scores(joueur, quiz, semaine, score, total, cree)`. Ni e-mail, ni adresse IP : le Worker ne lit pas CF-Connecting-IP et n'écrit aucun journal.
+Données : `joueurs(joueur, pseudo, cree)`, `scores(joueur, quiz, semaine, score, total, cree)`, `votes(duel, votant, choix, cree)` (duel du jour, `votant` = même identifiant aléatoire que `joueur`) et `stats(jour, cle, n)` (compteurs de visites, aucun identifiant). Ni e-mail, ni adresse IP : le Worker ne lit pas CF-Connecting-IP et n'écrit aucun journal.
 
 ## Supprimer un pseudo (demande via la page de contact)
 
 Dans le tableau de bord Cloudflare (D1 > journal-auto-classement > Console), ou avec l'API D1 :
 
 ```sql
+DELETE FROM votes WHERE votant IN (SELECT joueur FROM joueurs WHERE pseudo = 'LePseudo' COLLATE NOCASE);
 DELETE FROM scores WHERE joueur IN (SELECT joueur FROM joueurs WHERE pseudo = 'LePseudo' COLLATE NOCASE);
 DELETE FROM joueurs WHERE pseudo = 'LePseudo' COLLATE NOCASE;
+```
+
+## Supprimer les votes du duel d'un appareil sans pseudo
+
+La personne donne l'identifiant de son appareil (clé `ja-joueur` du navigateur, 32 caractères) :
+
+```sql
+DELETE FROM votes WHERE votant = 'identifiant32caracteres';
 ```
