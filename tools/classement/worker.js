@@ -1,6 +1,8 @@
 // Classement du quiz du Journal auto : pseudo seulement, aucun e-mail, aucune adresse IP gardée.
 // Duel du jour : un vote par appareil (identifiant tiré au hasard), seuls les totaux sont affichés.
 // Contact / boîte à idées : messages lisibles seulement avec l'accès éditeur, sans IP.
+// Notifications : l'appareil donne son adresse d'abonnement (fournie par Apple, Google ou Mozilla), sans nom ni e-mail.
+//   Envoi chaque matin par la tâche planifiée du Worker. Clés VAPID créées par le Worker lui-même et gardées dans D1 (table config) : elles ne passent par personne.
 // Statistiques de visite : uniquement des compteurs par jour (aucun cookie, aucune IP, aucun identifiant).
 const SITE = "https://journal-auto.github.io";
 const OK_ORIG = o => o === SITE || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o || "");
@@ -24,7 +26,63 @@ async function acces(req, env) {
   await env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, 'echecs', 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour).run();
   return "Identifiant ou mot de passe incorrect.";
 }
+
+// ---- Notifications Web Push (RFC 8291 aes128gcm + VAPID RFC 8292), sans bibliothèque ----
+const PUSH_HOTES = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)\//;
+const b64u = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const ub64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4)), c => c.charCodeAt(0));
+const cat = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), o = new Uint8Array(n); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const TE = new TextEncoder();
+async function hmac(k, d) { const key = await crypto.subtle.importKey("raw", k, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return new Uint8Array(await crypto.subtle.sign("HMAC", key, d)); }
+let VAPID = null;
+async function vapid(env) {
+  if (VAPID) return VAPID;
+  let r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'vapid'").first();
+  if (!r) { const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]); const j = await crypto.subtle.exportKey("jwk", k.privateKey);
+    await env.DB.prepare("INSERT OR IGNORE INTO config (cle, valeur) VALUES ('vapid', ?)").bind(JSON.stringify({ kty: "EC", crv: "P-256", d: j.d, x: j.x, y: j.y })).run();
+    r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'vapid'").first(); }
+  const j = JSON.parse(r.valeur);
+  VAPID = { cle: await crypto.subtle.importKey("jwk", { ...j, ext: true }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]), pub: b64u(cat(new Uint8Array([4]), ub64(j.x), ub64(j.y))) };
+  return VAPID;
+}
+async function jwt(env, aud) { const h = b64u(TE.encode(JSON.stringify({ typ: "JWT", alg: "ES256" }))), c = b64u(TE.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SITE }))); const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, (await vapid(env)).cle, TE.encode(h + "." + c)); return h + "." + c + "." + b64u(sig); }
+async function chiffre(p256dh, auth, texte) {
+  const ua = ub64(p256dh), sec = ub64(auth);
+  const uaKey = await crypto.subtle.importKey("raw", ua, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const as = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const asPub = new Uint8Array(await crypto.subtle.exportKey("raw", as.publicKey));
+  const ecdh = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, as.privateKey, 256));
+  const ikm = await hmac(await hmac(sec, ecdh), cat(TE.encode("WebPush: info\0"), ua, asPub, new Uint8Array([1])));
+  const salt = crypto.getRandomValues(new Uint8Array(16)), prk = await hmac(salt, ikm);
+  const cek = (await hmac(prk, cat(TE.encode("Content-Encoding: aes128gcm\0"), new Uint8Array([1])))).slice(0, 16);
+  const nonce = (await hmac(prk, cat(TE.encode("Content-Encoding: nonce\0"), new Uint8Array([1])))).slice(0, 12);
+  const k = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, k, cat(TE.encode(texte), new Uint8Array([2]))));
+  return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([65]), asPub, ct);
+}
+async function envoie(env, a, msg) {
+  const aud = new URL(a.endpoint).origin;
+  const r = await fetch(a.endpoint, { method: "POST", headers: { "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "normal", Authorization: `vapid t=${await jwt(env, aud)}, k=${(await vapid(env)).pub}` }, body: await chiffre(a.p256dh, a.auth, JSON.stringify(msg)) });
+  if (r.status === 404 || r.status === 410) await env.DB.prepare("DELETE FROM abos WHERE endpoint = ?").bind(a.endpoint).run();
+  return r.status;
+}
+async function compte(env, cle, n = 1) { await env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, ?) ON CONFLICT(jour, cle) DO UPDATE SET n = n + excluded.n").bind(parisDate(), cle, n).run(); }
+async function messageDuJour() {
+  const jour = parisDate();
+  try { const u = await (await fetch(SITE + "/une.json?t=" + Date.now())).json(); if (u.date === jour && u.titre) return { title: "⚡ " + u.titre, body: String(u.quoi || "").slice(0, 180), url: SITE + "/" }; } catch (e) {}
+  try { const d = await (await fetch(SITE + "/data.json?t=" + Date.now())).json(); const x = (d.editions || [])[0]; if (x && x.date === jour) return { title: "Journal auto : " + x.titre, body: "L'édition du jour est en ligne.", url: SITE + "/" }; } catch (e) {}
+  return null;
+}
+async function envoiDuMatin(env) {
+  const deja = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-envoi'").bind(parisDate()).first();
+  if (deja) return;
+  const msg = await messageDuJour(); if (!msg) return;
+  const { results } = await env.DB.prepare("SELECT endpoint, p256dh, auth FROM abos").all();
+  let ok = 0; for (const a of results) { try { const s = await envoie(env, a, msg); if (s >= 200 && s < 300) ok++; } catch (e) {} }
+  await compte(env, "notif-envoi", results.length); await compte(env, "notif-ok", ok);
+}
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(envoiDuMatin(env)); },
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const u = new URL(req.url);
@@ -67,6 +125,22 @@ export default {
         await env.DB.batch(cles.map(c => env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour, c)));
         return json(req, { ok: true });
       }
+      if (req.method === "GET" && u.pathname === "/vapid") return json(req, { cle: (await vapid(env)).pub });
+      if (req.method === "POST" && (u.pathname === "/abo" || u.pathname === "/desabo" || u.pathname === "/abo-test")) {
+        const b = await req.json().catch(() => ({})); const ep = String(b.endpoint || "");
+        if (!PUSH_HOTES.test(ep) || ep.length > 800) return json(req, { erreur: "adresse" }, 400);
+        if (u.pathname === "/desabo") { await env.DB.prepare("DELETE FROM abos WHERE endpoint = ?").bind(ep).run(); return json(req, { ok: true }); }
+        if (u.pathname === "/abo") {
+          const k = b.keys || {}; if (!/^[A-Za-z0-9_-]{80,100}$/.test(k.p256dh || "") || !/^[A-Za-z0-9_-]{16,32}$/.test(k.auth || "")) return json(req, { erreur: "clés" }, 400);
+          const n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM abos").first()).n; if (n >= 5000) return json(req, { erreur: "complet" }, 429);
+          await env.DB.prepare("INSERT INTO abos (endpoint, p256dh, auth, cree) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth").bind(ep, k.p256dh, k.auth, Date.now()).run();
+          return json(req, { ok: true });
+        }
+        const a = await env.DB.prepare("SELECT endpoint, p256dh, auth FROM abos WHERE endpoint = ?").bind(ep).first(); if (!a) return json(req, { erreur: "Cet appareil n'est pas abonné." }, 404);
+        const t = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-test'").bind(parisDate()).first(); if (t && t.n >= 300) return json(req, { erreur: "Trop d'essais aujourd'hui." }, 429);
+        await compte(env, "notif-test"); const s = await envoie(env, a, { title: "🔔 Ça marche !", body: "Tu recevras l'actu du jour chaque matin vers 8 h 50.", url: SITE + "/" });
+        return json(req, s >= 200 && s < 300 ? { ok: true } : { erreur: "Le service de notifications a refusé (" + s + ")." }, s >= 200 && s < 300 ? 200 : 502);
+      }
       if (req.method === "GET" && u.pathname === "/stats") {
         const refus = await acces(req, env); if (refus) return json(req, { erreur: refus }, 401);
         const depuis = parisDate(Date.now() - 59 * 864e5), sem = semaine();
@@ -75,7 +149,8 @@ export default {
         const parties = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(AVG(score * 1.0 / total), 0) AS moy FROM scores").first();
         const semP = (await env.DB.prepare("SELECT COUNT(*) AS n FROM scores WHERE semaine = ?").bind(sem).first()).n;
         const { results: quiz } = await env.DB.prepare("SELECT quiz, COUNT(*) AS n, AVG(score * 1.0 / total) AS moy FROM scores GROUP BY quiz ORDER BY quiz DESC LIMIT 14").all();
-        return json(req, { maj: Date.now(), semaine: sem, jours, joueurs, parties: parties.n, moyenne: parties.moy, partiesSemaine: semP, quiz });
+        const abonnes = (await env.DB.prepare("SELECT COUNT(*) AS n FROM abos").first()).n;
+        return json(req, { maj: Date.now(), abonnes, semaine: sem, jours, joueurs, parties: parties.n, moyenne: parties.moy, partiesSemaine: semP, quiz });
       }
       if (u.pathname === "/duel") {
         const ok = id => typeof id === "string" && (id === parisDate() || id === parisDate(Date.now() - 864e5));
