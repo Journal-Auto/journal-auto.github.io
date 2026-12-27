@@ -39,6 +39,11 @@
   "marque": "Ferrari",
   "nom": "Ferrari Enzo à boîte manuelle par DK Engineering"
  },
+ "koenigsegg-jesko-attack-chassis-7270-viola-thirty": {
+  "maj": "2026-12-27",
+  "marque": "Koenigsegg",
+  "nom": "Koenigsegg Jesko Attack (châssis 7270, Viola Thirty)"
+ },
  "koenigsegg-sadair-s-spear-dont-l-exemplaire-ragnarok": {
   "maj": "2026-12-21",
   "marque": "Koenigsegg",
@@ -73,6 +78,11 @@
   "maj": "2026-12-16",
   "marque": "Mercedes-AMG",
   "nom": "Mercedes-AMG G 63 « 800 Elie Saab » par Brabus"
+ },
+ "mercedes-amg-restomod-hwa-hammer-par-hwa": {
+  "maj": "2026-12-27",
+  "marque": "Mercedes-AMG (restomod HWA)",
+  "nom": "Mercedes-AMG (restomod HWA) Hammer par HWA"
  },
  "porsche-911-turbo-s-par-brabus": {
   "maj": "2026-12-15",
