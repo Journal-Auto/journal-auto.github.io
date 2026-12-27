@@ -245,7 +245,7 @@ header{align-items:center}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><button class="theme" id="b-pref" type="button" hidden>🚗 Mes voitures</button><button class="theme" id="b-qui" type="button">👤 Changer</button><button class="theme" id="b-notif" type="button">🔔 Notif</button><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -309,36 +309,13 @@ header{align-items:center}
  </section>
  <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a></p>
 </div>
-<div class="ov" id="ov-login" hidden><form class="box" id="f-login">
- <h2>Bienvenue sur le Journal auto</h2><p>L'actualité automobile du jour, gratuite et ouverte à tous : nouveautés, électrique, hypercars et quiz. Chaque info renvoie à sa source.</p>
- <button class="go" type="button" id="b-lire">Lire le journal</button>
- <p style="margin-top:18px;font-size:.9rem">Tu as un accès perso ? Tape ton prénom :</p>
- <input id="nom" class="search" autocomplete="given-name" placeholder="Ton prénom" aria-label="Ton prénom">
- <button class="lien" type="submit">Entrer</button>
- <p class="err" id="err" role="status"></p>
- <button class="lien" type="button" id="b-invite" hidden>Continuer sans compte</button>
-</form></div>
-<div class="ov" id="ov-pref" hidden><form class="box" id="f-pref">
- <h2>Bienvenue <span class="pnom"></span></h2><p>Quelles voitures aimes-tu ? Touche tes marques préférées, ta page n'affichera qu'elles en tête.</p>
- <div class="filtres" id="pref-ch"></div>
- <input id="pref-autre" class="search" placeholder="Autres marques ou modèles, séparés par des virgules" aria-label="Autres marques ou modèles">
- <button class="go" type="submit">C'est parti</button>
- <p style="display:flex;gap:16px;flex-wrap:wrap"><button class="lien" type="button" id="p-plus-tard">Plus tard</button><button class="lien" type="button" id="p-pas-moi">Ce n'est pas moi</button></p>
-</form></div>
 <div class="ov" id="ov-coul" hidden><div class="box">
  <h2>Couleurs du site</h2>
  <p>Choisis le style du site.</p>
  <div class="coul" id="coul"></div>
  <p><button class="lien" type="button" id="coul-x">Fermer</button></p>
 </div></div>
-<div class="ov" id="ov-notif" hidden><div class="box">
- <h2>Notification du matin</h2>
- <p id="nt-msg">Chaque matin, le site t'envoie une notification quand le nouveau journal est en ligne.</p>
- <div class="nt-row" id="nt-row"><div><b>Notification du matin</b><small id="nt-etat">Désactivée</small></div><button class="sw" type="button" id="nt-sw" role="switch" aria-checked="false" aria-label="Notification du matin"></button></div>
- <textarea id="nt-code" class="search" rows="4" readonly hidden style="font:12px monospace;min-height:90px"></textarea>
- <button class="go" type="button" id="nt-copy" hidden>Copier le code</button>
- <p><button class="lien" type="button" id="nt-x">Fermer</button></p>
-</div></div>
+
 <script>
 {
 const RUB={nouveautes:'Nouveautés',electrique:'Électrique',marche:'Industrie et marché'};
@@ -460,7 +437,6 @@ function favoris(){
 let PERSO={iphone:[],sneakers:[]};
 function carteP(x,quand){return `<div class="card"><span class="chip nouveautes">${quand}</span><h4>${e(x.titre)}</h4><p>${e(x.quoi)}</p>${x.chiffres?`<p class="big" style="font-size:1.1rem">${e(x.chiffres)}</p>`:''}${x.pourquoi?`<p class="meta">${e(x.pourquoi)}</p>`:''}<p class="meta">${src(x)}</p></div>`}
 function perso(){
- if(!user||!USERS[user].perso){location.hash='';return}
  $('ip-list').innerHTML=PERSO.iphone.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>carteP(x,court(x.date))).join('')||'<p class="vide">Pas encore de news iPhone.</p>';
  $('sn-list').innerHTML=PERSO.sneakers.slice().sort((a,b)=>(b.mois||'').localeCompare(a.mois||'')).map(x=>carteP(x,fd((x.mois||'')+'-01',{month:'long',year:'numeric'}))).join('')||'<p class="vide">La première sneaker du mois arrive bientôt.</p>';
 }
@@ -485,7 +461,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi],[dat
 const CLT='https://journal-auto-classement.mon-journal.workers.dev';
 const joueur=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
 const post=(u,d)=>fetch(CLT+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json());
-let cltMsg='';
+let cltMsg='',cltEdit=false;
 async function envoyerScores(){if(!LS.get('ja-pseudo',''))return;const env=LS.get('ja-envoyes',{});
  for(const Q of QUIZ){if(env[Q.id])continue;const R=LS.get(qKey(Q.id),{});if(Object.keys(R).length!==Q.questions.length)continue;
   try{const r=await post('/score',{joueur,quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}}catch{}}
@@ -494,11 +470,11 @@ async function classement(){const box=$('clt');if(!box)return;const ps=LS.get('j
  let d=null;try{d=await fetch(CLT+'/top?joueur='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{}
  const top=d&&d.top||[],med=['🥇','🥈','🥉'];
  box.innerHTML=`<h3>🏆 Classement de la semaine</h3>${d?(top.length?`<ol>${top.map((t,i)=>`<li class="${ps&&t.pseudo===ps?'moi':''}"><b>${med[i]||i+1}</b><span>${e(t.pseudo)}</span><span class="pts">${t.points} pts</span></li>`).join('')}</ol>`:'<p class="msg">Personne n\'a encore joué cette semaine. Sois le premier !</p>')+(d.moi&&d.moi.rang>10?`<p class="msg">Toi : ${d.moi.rang}e avec ${d.moi.points} pts.</p>`:''):'<p class="msg">Classement indisponible pour le moment.</p>'}
- ${ps?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:`<form id="clt-f"><input id="clt-p" maxlength="16" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé.</p>`}
+ ${ps&&!cltEdit?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:`<form id="clt-f"><input id="clt-p" maxlength="16" value="${e(cltEdit?ps:'')}" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé.</p>`}
  ${cltMsg?`<p class="msg">${e(cltMsg)}</p>`:''}`}
 document.addEventListener('submit',async ev=>{if(ev.target.id!=='clt-f')return;ev.preventDefault();const p=$('clt-p').value.trim();
- try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
-document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;LS.set('ja-pseudo','');cltMsg='';classement()});
+ try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
+document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;cltEdit=true;cltMsg='';classement()});
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
 function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
@@ -541,42 +517,18 @@ fetch('anecdotes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const a=j.
 function appliquer(){
  couleur('journal');
  const U=user&&USERS[user];
- if(user==='u2'){const p=prefsU2()||{marques:[],autres:[]};extraRe={};(p.autres||[]).forEach(a=>{extraRe[a]=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i')});MES=[...(p.marques||[]),...(p.autres||[])]}
- else MES=U&&U.marques?U.marques:['Lamborghini','Koenigsegg','Mansory','Bugatti'];
- $('qui').textContent=U?'Bonjour '+LS.get('ja-nom',''):'Visiteur';document.querySelectorAll('.pnom').forEach(n=>n.textContent=LS.get('ja-nom',''));
- $('t-perso').hidden=!(U&&U.perso);
- $('b-pref').hidden=user!=='u2';
+ MES=['Lamborghini','Koenigsegg','Mansory','Bugatti'];
+ $('qui').textContent=LS.get('ja-pseudo','')?'Bonjour '+LS.get('ja-pseudo',''):'';
+ $('t-perso').hidden=false;
  document.querySelector('#marques-sec .sec-t').textContent=user==='u2'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
- if(!U||!U.perso){if(location.hash==='#perso')location.hash=''}
  route();
 }
-function prefForm(){
- const p=prefsU2()||{marques:[],autres:[]};
- $('pref-ch').innerHTML=JM.map(m=>`<button type="button" data-pm="${e(m[0])}" aria-pressed="${p.marques.includes(m[0])}">${e(m[0])}</button>`).join('');
- $('pref-autre').value=(p.autres||[]).join(', ');
- $('ov-pref').hidden=false;
-}
-$('pref-ch').addEventListener('click',ev=>{const b=ev.target.closest('[data-pm]');if(b){ev.stopPropagation();b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
-$('f-pref').addEventListener('submit',ev=>{ev.preventDefault();
- const marques=[...document.querySelectorAll('#pref-ch [aria-pressed=true]')].map(b=>b.dataset.pm);
- const autres=$('pref-autre').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,12);
- if(!marques.length&&!autres.length){$('pref-autre').placeholder='Choisis au moins une marque';return}
- LS.set('ja-pref-u2',{marques,autres});$('ov-pref').hidden=true;appliquer()});
-$('f-login').addEventListener('submit',ev=>{ev.preventDefault();const k=EMP[emp(norm($('nom').value))];
- if(!k){$('err').textContent='Je ne connais pas ce prénom.';return}
- user=k;LS.set('ja-user',k);LS.set('ja-nom',nomJoli($('nom').value));$('ov-login').hidden=true;$('err').textContent='';
- if(k==='u2'&&!prefsU2())prefForm();appliquer()});
-$('b-invite').addEventListener('click',()=>{user=null;LS.set('ja-user','invite');$('ov-login').hidden=true;appliquer()});
-$('b-qui').addEventListener('click',()=>{$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
-$('b-pref').addEventListener('click',prefForm);
-$('p-plus-tard').addEventListener('click',()=>{$('ov-pref').hidden=true;try{sessionStorage.setItem('ja-pref-later','1')}catch{}appliquer()});
-$('p-pas-moi').addEventListener('click',()=>{$('ov-pref').hidden=true;user=null;LS.set('ja-user',null);$('nom').value='';$('ov-login').hidden=false;$('nom').focus()});
-{let u=LS.get('ja-user',null);
- // Ancienne version : le prénom était gardé tel quel. On le remplace par le nouvel identifiant.
- if(typeof u==='string'&&!USERS[u]&&u!=='invite'&&EMP[emp(u)]){const v=EMP[emp(u)];
-  for(const p of ['ja-pref-','ja-couleur-']){const o=LS.get(p+u,null);if(o!==null&&LS.get(p+v,null)===null)LS.set(p+v,o);try{localStorage.removeItem(p+u)}catch{}}
-  if(!LS.get('ja-nom',''))LS.set('ja-nom',nomJoli(u));LS.set('ja-user',v);u=v}
- if(u&&USERS[u])user=u;else if(u!=='invite')$('ov-login').hidden=false}
+{// Plus de connexion par prénom : on garde les quiz et les notes de l'ancien profil.
+ const u=LS.get('ja-user',null);
+ if(typeof u==='string'&&u!=='invite'){for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);const m=n&&n.match(/^ja-(quiz|notes)-([^-]+)(.*)$/);
+  if(m&&m[2]===u){const d='ja-'+m[1]+'-invite'+m[3];if(localStorage.getItem(d)===null)localStorage.setItem(d,localStorage.getItem(n))}}}
+ for(const k of ['ja-user','ja-nom','ja-pref-u2'])try{localStorage.removeItem(k)}catch{}
+ user=null}
 fetch('perso.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(Array.isArray(j.iphone))PERSO.iphone=j.iphone;if(Array.isArray(j.sneakers))PERSO.sneakers=j.sneakers;if(location.hash==='#perso')perso()}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  for(const k in D)if(Array.isArray(j[k]))D[k]=j[k];
@@ -587,8 +539,6 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  $('status').textContent=D.editions.length+' édition'+(D.editions.length>1?'s':'');
  $('maj').textContent=j.maj?'Dernière mise à jour : '+j.maj+'.':'';
  appliquer();
- let later=false;try{later=sessionStorage.getItem('ja-pref-later')==='1'}catch{}
- if(user==='u2'&&!prefsU2()&&!later)prefForm();
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
 const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
 // L'abonnement est chiffré dans le téléphone avant l'envoi : seul l'envoi du matin peut le lire.
@@ -603,40 +553,16 @@ async function ntSend(s){const C=crypto.subtle;
  const ct=await C.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(s)));
  const r=await fetch(ABO,{method:'POST',body:JSON.stringify({v:1,epk:b64u(await C.exportKey('raw',ep.publicKey)),iv:b64u(iv),ct:b64u(ct)})});
  if(!r.ok)throw new Error('envoi '+r.status);LS.set('ja-notif-envoi',Date.now())}
-function ntMsg(t){$('nt-msg').textContent=t}
-function ntCode(sub){$('nt-code').value=JSON.stringify(sub);$('nt-code').hidden=false;$('nt-copy').hidden=false;ntMsg("L'inscription automatique n'a pas marché. Touche « Copier le code » et envoie-le moi.")}
-function ntEtat(on){$('nt-sw').setAttribute('aria-checked',on);$('nt-etat').textContent=on?'Activée':'Désactivée';$('b-notif').textContent=on?'🔔 Notif':'🔕 Notif';LS.set('ja-notif',on)}
-$('b-notif').addEventListener('click',async()=>{$('ov-notif').hidden=false;$('nt-code').hidden=true;$('nt-copy').hidden=true;$('nt-row').hidden=false;
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){$('nt-row').hidden=true;
-  ntMsg(ios&&!app?"Sur iPhone, il faut d'abord installer le site : touche le bouton Partager (le carré avec la flèche), puis « Sur l'écran d'accueil ». Ouvre ensuite le Journal auto depuis sa nouvelle icône et touche à nouveau 🔔 Notif.":"Ce navigateur ne sait pas recevoir les notifications du site.");return}
- try{const r=await navigator.serviceWorker.ready;const s=await r.pushManager.getSubscription();const on=!!s&&Notification.permission==='granted';ntEtat(on);
-  ntMsg(on?"Tu reçois une notification chaque matin quand le journal est en ligne. Touche l'interrupteur pour l'arrêter.":"Touche l'interrupteur pour recevoir une notification chaque matin quand le journal est en ligne.")}catch{}
-});
-$('nt-sw').addEventListener('click',async()=>{const sw=$('nt-sw');if(sw.disabled)return;sw.disabled=true;
- try{const r=await navigator.serviceWorker.ready;
-  if(sw.getAttribute('aria-checked')==='true'){
-   const s=await r.pushManager.getSubscription();if(s){ntSend({retirer:s.endpoint}).catch(()=>{});await s.unsubscribe()}
-   ntEtat(false);ntMsg("Notifications coupées sur cet appareil. Tu peux les remettre quand tu veux.")}
-  else{const p=await Notification.requestPermission();if(p!=='granted'){ntMsg("Les notifications sont refusées. Tu peux les autoriser dans Réglages > Notifications > Journal auto.");return}
-   ntMsg('Un instant…');const s=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
-   ntEtat(true);try{await ntSend(s);ntMsg("C'est activé ✓ Tu recevras une notification chaque matin quand le journal est en ligne.")}catch{ntCode(s)}}}
- catch(err){ntMsg("Ça n'a pas marché ("+err.message+"). Réessaie dans un instant.")}
- finally{sw.disabled=false}});
-$('nt-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nt-code').value);$('nt-copy').textContent='Copié ✓'}catch{$('nt-code').select()}});
-$('nt-x').addEventListener('click',()=>{$('ov-notif').hidden=true});
-if(LS.get('ja-notif',null)===false)$('b-notif').textContent='🔕 Notif';
-if('serviceWorker' in navigator&&'PushManager' in window&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{if(s&&!(Date.now()-(+LS.get('ja-notif-envoi',0)||0)<3*3600e3))ntSend(s).catch(()=>{})}).catch(()=>{});
+// Notifications retirées : on désinscrit l'appareil s'il était abonné.
+if('serviceWorker' in navigator&&'PushManager' in window)navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(async s=>{if(!s)return;try{await ntSend({retirer:s.endpoint})}catch{}try{await s.unsubscribe()}catch{}}).catch(()=>{});
+for(const k of ['ja-notif','ja-notif-envoi'])try{localStorage.removeItem(k)}catch{}
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 <script>
-// Accueil neutre et bouton Partager (demandé le 18 décembre 2026)
+// Bouton Partager (demandé le 18 décembre 2026)
 {
 const $=id=>document.getElementById(id);
-$('b-lire').addEventListener('click',()=>$('b-invite').click());
-$('f-login').addEventListener('submit',ev=>{if(!$('nom').value.trim()){ev.stopImmediatePropagation();ev.preventDefault();$('b-invite').click()}},true);
 function partager(titre,texte){const url='https://journal-auto.github.io/';
  if(navigator.share){navigator.share({title:titre,text:texte,url}).catch(()=>{});return}
  const t=texte+' '+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alerte('Lien copié, tu peux le coller où tu veux.')).catch(()=>prompt('Copie ce lien :',t))}
