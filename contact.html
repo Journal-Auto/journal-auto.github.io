@@ -34,7 +34,7 @@ textarea{min-height:140px;resize:vertical}
 <p>Une idée de sujet, une voiture à mettre dans le duel, une erreur repérée dans un article ? Écris-le ici, ton message arrive directement à l'éditeur.</p>
 <form id="f">
 <label for="type">C'est à propos de…</label>
-<select id="type"><option value="sujet">Une idée de sujet</option><option value="duel">Une voiture pour le duel du jour</option><option value="erreur">Une erreur dans un article</option><option value="autre">Autre chose</option><option value="perso">Personnalisé…</option></select>
+<select id="type"><option value="sujet">Une idée de sujet</option><option value="duel">Une voiture pour le duel du jour</option><option value="erreur">Une erreur dans un article</option><option value="autre">Autre chose</option><option value="perso">Personnalisé…</option><option value="officiel">Demande officielle (retrait, suppression de mes données)</option></select>
 <input id="perso" maxlength="40" placeholder="Écris ton sujet (ex. : un bug sur iPhone)" aria-label="Sujet personnalisé" hidden>
 <label for="txt">Ton message</label>
 <textarea id="txt" maxlength="600" required placeholder="Par exemple : parlez de la nouvelle Alpine A390 !"></textarea>
@@ -46,7 +46,8 @@ textarea{min-height:140px;resize:vertical}
 </div>
 <div class="box">
 <h2>Demande officielle</h2>
-<p>Pour une demande de retrait d'un contenu, de suppression de tes données (pseudo, scores, votes) ou toute question qui demande une réponse, ouvre un message sur <a href="https://github.com/journal-auto/journal-auto.github.io/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+<p>Pour demander le retrait d'un contenu ou la suppression de tes données (pseudo, scores, votes, messages), <a href="#officiel" id="l-off">choisis « Demande officielle »</a> dans le formulaire ci-dessus et explique ce que tu veux.</p>
+<p>Envoie-la depuis l'appareil où tu as joué : il permet de retrouver tes données sans nom ni e-mail. La demande est traitée dans un délai d'un mois. Le site ne peut pas te répondre par message, mais tu verras le résultat (par exemple, ton pseudo n'apparaît plus dans le classement).</p>
 </div>
 <p class="muted"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="contact.html"><b>Contact</b></a></p>
 </main>
@@ -55,10 +56,12 @@ const API='https://journal-auto-classement.mon-journal.workers.dev/idee';
 const votant=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
 const t=document.getElementById('txt'),m=document.getElementById('msg');
 const sel=document.getElementById('type'),pe=document.getElementById('perso');
+function off(){sel.value='officiel';pe.hidden=true;sel.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})}
+document.getElementById('l-off').addEventListener('click',ev=>{ev.preventDefault();off()});if(location.hash==='#officiel')off();
 sel.addEventListener('change',()=>{pe.hidden=sel.value!=='perso';if(!pe.hidden)pe.focus()});
 t.addEventListener('input',()=>document.getElementById('n').textContent=t.value.length);
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;m.className='';m.textContent='Envoi…';
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:sel.value==='perso'?'autre':sel.value,texte:sel.value==='perso'&&pe.value.trim()?'Sujet : '+pe.value.trim()+'\n'+t.value:t.value,votant})}).then(r=>r.json());
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:sel.value==='perso'||sel.value==='officiel'?'autre':sel.value,texte:sel.value==='officiel'?'[Demande officielle] '+t.value:sel.value==='perso'&&pe.value.trim()?'Sujet : '+pe.value.trim()+'\n'+t.value:t.value,votant})}).then(r=>r.json());
   if(r.ok){m.className='ok';m.textContent='Merci, ton message est bien arrivé !';t.value='';document.getElementById('n').textContent='0'}else{m.className='err';m.textContent=r.erreur||'Erreur, réessaie.'}}
  catch{m.className='err';m.textContent='Pas de connexion, réessaie plus tard.'}b.disabled=false});
 </script>
