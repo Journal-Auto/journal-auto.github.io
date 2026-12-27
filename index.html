@@ -236,6 +236,7 @@ header{align-items:center}
 .clt li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.clt li:last-child{border:0}
 .clt li b{font:italic 800 1.05rem var(--f-display);color:var(--accent)}.clt li.moi{font-weight:700}.clt .pts{font-variant-numeric:tabular-nums;font-weight:700}
 .clt form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.clt input{flex:1 1 160px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.clt .alerte{color:var(--fg);font-weight:700;background:rgba(225,6,0,.1);border-left:4px solid var(--accent);padding:8px 10px}
 .clt .msg{color:var(--muted);font-size:.9rem;margin:6px 0 0}
 .stars{display:inline-flex;gap:2px;float:right;margin:0 6px}.stars button{all:unset;cursor:pointer;font-size:1.15rem;line-height:1;color:var(--line);padding:2px}
 .stars button[aria-pressed=true]{color:#f5b301}
@@ -249,7 +250,7 @@ header{align-items:center}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> · <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
@@ -449,7 +450,7 @@ function quiz(){
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi]');if(!b||!b.dataset.qid)return;
  const Q=QUIZ.find(q=>q.id===b.dataset.qid);if(!Q||Q.id.slice(0,10)!==parisJour())return;const R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;R[b.dataset.qi]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();
- if(qzFini(Q)){document.querySelector(`.qz-bloc[data-qid="${Q.id}"] .score`)?.scrollIntoView({behavior:'smooth',block:'center'});envoyerScores()}});
+ if(qzFini(Q)){if(LS.get('ja-pseudo',''))document.querySelector(`.qz-bloc[data-qid="${Q.id}"] .score`)?.scrollIntoView({behavior:'smooth',block:'center'});else{classement().then(()=>$('clt').scrollIntoView({behavior:'smooth',block:'start'}))}envoyerScores()}});
 
 var SHARE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const CLT='https://journal-auto-classement.mon-journal.workers.dev';
@@ -463,13 +464,15 @@ async function envoyerScores(){if(!LS.get('ja-pseudo',''))return;const env=LS.ge
 async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('ja-pseudo','');
  let d=null;try{d=await fetch(CLT+'/top?joueur='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{}
  const top=d&&d.top||[],med=['🥇','🥈','🥉'];
+ const fait=QUIZ.some(q=>Object.keys(LS.get(qKey(q.id),{})).length===q.questions.length);
+ const form=`${!ps&&fait?'<p class="msg alerte">⚠️ Tes scores ne comptent pas encore : choisis un pseudo pour entrer dans le classement. Tes quiz déjà faits seront ajoutés.</p>':''}<form class="clt-f"><input class="clt-p" maxlength="16" value="${e(cltEdit?ps:'')}" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé.</p>`;
  const liste=`<h3>🏆 Classement de la semaine</h3>${d?(top.length?`<ol>${top.map((t,i)=>`<li class="${ps&&t.pseudo===ps?'moi':''}"><b>${med[i]||i+1}</b><span>${e(t.pseudo)}</span><span class="pts">${t.points} pts</span></li>`).join('')}</ol>`:'<p class="msg">Personne n\'a encore joué cette semaine. Sois le premier !</p>')+(d.moi&&d.moi.rang>10?`<p class="msg">Toi : ${d.moi.rang}e avec ${d.moi.points} pts.</p>`:''):'<p class="msg">Classement indisponible pour le moment.</p>'}`;
  const txt=top.length?'🏆 Classement du quiz Journal auto cette semaine : '+top.slice(0,3).map((t,i)=>med[i]+' '+t.pseudo+' ('+t.points+' pts)').join(', ')+'. Tu fais mieux ?':'Personne n\'est encore au classement du quiz Journal auto cette semaine. Prends la première place !';
- if(sb)sb.innerHTML=liste+`<button class="btn-share" type="button" data-share="clt" data-txt="${e(txt)}">${SHARE_IC}Partager le classement</button>`+(ps?'':'<p class="msg">Choisis un pseudo dans l\'onglet Quiz pour y entrer.</p>');
- box.innerHTML=liste+`${ps&&!cltEdit?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:`<form id="clt-f"><input id="clt-p" maxlength="16" value="${e(cltEdit?ps:'')}" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé.</p>`}
+ if(sb)sb.innerHTML=liste+`<button class="btn-share" type="button" data-share="clt" data-txt="${e(txt)}">${SHARE_IC}Partager le classement</button>`+(ps?'':form)+(cltMsg?`<p class="msg">${e(cltMsg)}</p>`:'');
+ box.innerHTML=liste+`${ps&&!cltEdit?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:form}
  ${cltMsg?`<p class="msg">${e(cltMsg)}</p>`:''}`}
-document.addEventListener('submit',async ev=>{if(ev.target.id!=='clt-f')return;ev.preventDefault();const p=$('clt-p').value.trim();
- try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
+document.addEventListener('submit',async ev=>{if(!ev.target.classList.contains('clt-f'))return;ev.preventDefault();const p=ev.target.querySelector('.clt-p').value.trim();
+ try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
 document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;cltEdit=true;cltMsg='';classement()});
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
@@ -513,7 +516,7 @@ function appliquer(){
  couleur('journal');
  const U=user&&USERS[user];
  MES=['Lamborghini','Koenigsegg','Mansory','Bugatti'];
- $('qui').textContent=LS.get('ja-pseudo','')?'Bonjour '+LS.get('ja-pseudo',''):'';
+ $('qui').textContent=LS.get('ja-pseudo','')?'· Bonjour '+LS.get('ja-pseudo',''):'';
  $('t-semaine').hidden=!dimanche();
  document.querySelector('#marques-sec .sec-t').textContent=user==='u2'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
  route();
