@@ -1,5 +1,5 @@
 // Journal auto : lecture hors ligne. Les données (JSON) viennent du réseau d'abord, les images du cache d'abord.
-const V='ja-v4',BASE=['./','index.html','logo.svg','icon.png','favicon.png','manifest.json','data.json','perso.json','quiz.json','anecdotes.json'];
+const V='ja-v5',BASE=['./','index.html','logo.svg','icon.png','favicon.png','manifest.json','data.json','perso.json','quiz.json','anecdotes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
@@ -11,7 +11,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(caches.match(key).then(m=>m||fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(ca=>ca.put(key,c))}return res})));
   return;
  }
- e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(ca=>ca.put(r.mode==='navigate'?u.origin+u.pathname:key,c))}return res})
+ e.respondWith((r.mode==='navigate'||/\.(json|html)$/.test(u.pathname)?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(ca=>ca.put(r.mode==='navigate'?u.origin+u.pathname:key,c))}return res})
   .catch(()=>caches.match(r.mode==='navigate'?u.origin+u.pathname:key).then(m=>m||caches.match(new URL('index.html',self.registration.scope).href))));
 });
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch{d={body:e.data?e.data.text():''}}
