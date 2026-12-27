@@ -17,7 +17,7 @@ h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.15}
 h1{font-size:34px;margin:8px 0 0} h2{font-size:22px;margin:22px 0 6px;color:var(--accent)}
 a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 label{display:block;font-weight:600;margin:14px 0 6px}
-select,textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent);border-radius:10px;padding:10px 12px}
+select,textarea,#perso{margin-top:8px;width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent);border-radius:10px;padding:10px 12px}
 textarea{min-height:140px;resize:vertical}
 .envoyer{margin-top:14px;font:italic 800 1rem "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
 .envoyer:disabled{opacity:.6}
@@ -34,7 +34,8 @@ textarea{min-height:140px;resize:vertical}
 <p>Une idée de sujet, une voiture à mettre dans le duel, une erreur repérée dans un article ? Écris-le ici, ton message arrive directement à l'éditeur.</p>
 <form id="f">
 <label for="type">C'est à propos de…</label>
-<select id="type"><option value="sujet">Une idée de sujet</option><option value="duel">Une voiture pour le duel du jour</option><option value="erreur">Une erreur dans un article</option><option value="autre">Autre chose</option></select>
+<select id="type"><option value="sujet">Une idée de sujet</option><option value="duel">Une voiture pour le duel du jour</option><option value="erreur">Une erreur dans un article</option><option value="autre">Autre chose</option><option value="perso">Personnalisé…</option></select>
+<input id="perso" maxlength="40" placeholder="Écris ton sujet (ex. : un bug sur iPhone)" aria-label="Sujet personnalisé" hidden>
 <label for="txt">Ton message</label>
 <textarea id="txt" maxlength="600" required placeholder="Par exemple : parlez de la nouvelle Alpine A390 !"></textarea>
 <div class="compte"><span id="n">0</span>/600</div>
@@ -53,9 +54,11 @@ textarea{min-height:140px;resize:vertical}
 const API='https://journal-auto-classement.mon-journal.workers.dev/idee';
 const votant=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
 const t=document.getElementById('txt'),m=document.getElementById('msg');
+const sel=document.getElementById('type'),pe=document.getElementById('perso');
+sel.addEventListener('change',()=>{pe.hidden=sel.value!=='perso';if(!pe.hidden)pe.focus()});
 t.addEventListener('input',()=>document.getElementById('n').textContent=t.value.length);
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;m.className='';m.textContent='Envoi…';
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:document.getElementById('type').value,texte:t.value,votant})}).then(r=>r.json());
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:sel.value==='perso'?'autre':sel.value,texte:sel.value==='perso'&&pe.value.trim()?'Sujet : '+pe.value.trim()+'\n'+t.value:t.value,votant})}).then(r=>r.json());
   if(r.ok){m.className='ok';m.textContent='Merci, ton message est bien arrivé !';t.value='';document.getElementById('n').textContent='0'}else{m.className='err';m.textContent=r.erreur||'Erreur, réessaie.'}}
  catch{m.className='err';m.textContent='Pas de connexion, réessaie plus tard.'}b.disabled=false});
 </script>
