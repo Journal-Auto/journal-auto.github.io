@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /stats/
 Allow: /
 
 Sitemap: https://journal-auto.github.io/sitemap.xml

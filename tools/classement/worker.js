@@ -1,4 +1,5 @@
 // Classement du quiz du Journal auto : pseudo seulement, aucun e-mail, aucune adresse IP gardée.
+// Statistiques de visite : uniquement des compteurs par jour (aucun cookie, aucune IP, aucun identifiant).
 const SITE = "https://journal-auto.github.io";
 const OK_ORIG = o => o === SITE || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o || "");
 const INTERDITS = ["con", "pute", "merde", "encul", "salop", "nazi", "bite", "couille", "connard", "fdp", "ntm", "pd"];
@@ -6,6 +7,7 @@ const cors = req => { const o = req.headers.get("Origin"); return { "Access-Cont
 const json = (req, d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...cors(req) } });
 function parisDate(t = Date.now()) { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)); return p; }
 function semaine(t = Date.now()) { const [y, m, d] = parisDate(t).split("-").map(Number); const dt = new Date(Date.UTC(y, m - 1, d)); const j = (dt.getUTCDay() + 6) % 7; dt.setUTCDate(dt.getUTCDate() - j + 3); const a = dt.getUTCFullYear(); const s1 = new Date(Date.UTC(a, 0, 4)); const n = 1 + Math.round(((dt - s1) / 864e5 - 3 + ((s1.getUTCDay() + 6) % 7)) / 7); return `${a}-S${String(n).padStart(2, "0")}`; }
+const PAGES = ["journal", "semaine", "agenda", "fiches", "favoris", "quiz"];
 const joueurOk = j => typeof j === "string" && /^[a-f0-9]{32}$/.test(j);
 async function quizzes() { const r = await fetch(SITE + "/quiz.json", { cf: { cacheTtl: 120, cacheEverything: true } }); if (!r.ok) throw new Error("quiz"); const j = await r.json(); return Array.isArray(j.quiz) ? j.quiz : []; }
 export default {
@@ -43,6 +45,22 @@ export default {
         Q.questions.forEach((q, i) => { if (Number(b.reponses[i]) === q.bonne) score++; });
         const r = await env.DB.prepare("INSERT OR IGNORE INTO scores (joueur, quiz, semaine, score, total, cree) VALUES (?, ?, ?, ?, ?, ?)").bind(b.joueur, Q.id, semaine(), score, total, Date.now()).run();
         return json(req, { ok: true, score, total, deja: r.meta.changes === 0 });
+      }
+      if (req.method === "POST" && u.pathname === "/hit") {
+        const b = await req.json().catch(() => ({})); const jour = parisDate();
+        const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" ? "mobile" : "ordi";
+        const cles = ["vues", "page:" + page]; if (b.nouveau === true) cles.push("visiteurs", "app:" + app);
+        await env.DB.batch(cles.map(c => env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour, c)));
+        return json(req, { ok: true });
+      }
+      if (req.method === "GET" && u.pathname === "/stats") {
+        const depuis = parisDate(Date.now() - 59 * 864e5), sem = semaine();
+        const { results: jours } = await env.DB.prepare("SELECT jour, cle, n FROM stats WHERE jour >= ? ORDER BY jour").bind(depuis).all();
+        const joueurs = (await env.DB.prepare("SELECT COUNT(*) AS n FROM joueurs").first()).n;
+        const parties = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(AVG(score * 1.0 / total), 0) AS moy FROM scores").first();
+        const semP = (await env.DB.prepare("SELECT COUNT(*) AS n FROM scores WHERE semaine = ?").bind(sem).first()).n;
+        const { results: quiz } = await env.DB.prepare("SELECT quiz, COUNT(*) AS n, AVG(score * 1.0 / total) AS moy FROM scores GROUP BY quiz ORDER BY quiz DESC LIMIT 14").all();
+        return json(req, { maj: Date.now(), semaine: sem, jours, joueurs, parties: parties.n, moyenne: parties.moy, partiesSemaine: semP, quiz });
       }
       return json(req, { erreur: "introuvable" }, 404);
     } catch (e) { return json(req, { erreur: "serveur" }, 500); }

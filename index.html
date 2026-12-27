@@ -495,7 +495,13 @@ function route(){
  for(const n in VUES){$('v-'+n).hidden=n!==k}
  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  VUES[k]();
+ compter(k);
 }
+let dejaCompte='';
+// Statistiques anonymes : un compteur par jour, sans cookie, sans IP, sans identifiant.
+function compter(k){if(location.hostname!=='journal-auto.github.io'||k===dejaCompte)return;dejaCompte=k;
+ let nouveau=false;const j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());try{if(localStorage.getItem('ja-vu')!==j){localStorage.setItem('ja-vu',j);nouveau=true}}catch{}
+ fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,appareil:matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){recherche();return}const L=liste();if(L[0]&&!L.some(x=>x.date===sel))sel=L[0].date;edition()});
 document.addEventListener('click',ev=>{

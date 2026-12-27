@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Statistiques · Journal auto</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#15171a;--panel:#1c1e22;--line:#34373e;--fg:#F2F3F5;--muted:#A3A9B2;--accent:#E10600;--bar:#E8463F;
+ --tex:repeating-linear-gradient(45deg,#1f2125 0 3px,#17191c 3px 6px);--f-body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;--f-display:"Saira Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) var(--tex);color:var(--fg);font:16px/1.5 var(--f-body)}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:22px}
+header img{width:46px;height:46px;border-radius:11px}
+h1{margin:0;font:italic 800 2rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+header a{margin-left:auto;color:var(--fg);font:italic 700 .9rem var(--f-display);text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:7px 12px;background:var(--panel)}
+.filtre{display:flex;gap:6px;margin:0 0 18px}
+.filtre button{font:italic 700 .9rem var(--f-display);text-transform:uppercase;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:7px 14px;cursor:pointer}
+.filtre button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:14px 16px}
+.tile small{display:block;color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.tile b{display:block;font:italic 800 2.4rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:.85rem}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font:italic 800 1.25rem var(--f-display);text-transform:uppercase}
+.card .sous{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}h1{font-size:1.5rem}header a{display:none}}
+.chart{position:relative;height:200px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding:18px 34px 0 0}
+.chart .c{position:relative;z-index:1;flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
+.chart .c i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px}
+.chart .c:hover i,.chart .c:focus i{background:#ff6a63}
+.chart .c.zero i{background:var(--line)}
+.axe{padding-right:34px;display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:4px}
+.grille{position:absolute;left:0;right:0;border-top:1px dashed #2a2d33;color:var(--muted);font-size:.7rem}
+.grille span{position:absolute;right:0;top:-9px;width:30px;text-align:right}
+#tip{position:fixed;pointer-events:none;background:#0d0e10;border:1px solid var(--line);padding:6px 10px;font-size:.85rem;z-index:9;display:none;white-space:nowrap}
+.hb{display:grid;gap:8px}
+.hb div{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;font-size:.92rem}
+.hb .t{height:12px;background:#24272c;border-radius:0 4px 4px 0}
+.hb .t i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88rem}
+.vide{color:var(--muted)}
+.pied{color:var(--muted);font-size:.8rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="../icon.png" alt=""><div><h1>Statistiques du site</h1><p id="maj">Chargement…</p></div><a href="../">Retour au journal</a></header>
+<div class="filtre" role="group" aria-label="Période"><button data-p="7" aria-pressed="false">7 jours</button><button data-p="30" aria-pressed="true">30 jours</button><button data-p="60" aria-pressed="false">60 jours</button></div>
+<div class="tiles" id="tiles"></div>
+<div class="card"><h2>Visiteurs par jour</h2><p class="sous">Chaque appareil ne compte qu'une fois par jour. Passe sur une barre pour voir le détail.</p><div id="chart"></div>
+<details><summary>Voir les chiffres jour par jour</summary><div id="table"></div></details></div>
+<div class="grid2">
+ <div class="card"><h2>Pages les plus vues</h2><p class="sous" id="p-sous"></p><div class="hb" id="pages"></div></div>
+ <div class="card"><h2>Téléphone ou ordi</h2><p class="sous">Répartition des visiteurs sur la période.</p><div class="hb" id="apps"></div></div>
+</div>
+<div class="card"><h2>Quiz</h2><p class="sous">Les parties comptées sont celles des joueurs qui ont un pseudo.</p><div class="tiles" id="qtiles" style="margin-bottom:14px"></div><div id="qtable"></div></div>
+<p class="pied">Aucun cookie, aucune adresse IP, aucun identifiant : le site compte seulement des visites par jour. Les chiffres se mettent à jour toutes les minutes.</p>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const API='https://journal-auto-classement.mon-journal.workers.dev/stats';
+const $=id=>document.getElementById(id);
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOMS={journal:'Journal',semaine:'La semaine',agenda:'Agenda',fiches:'Fiches hypercars',favoris:'Top & favoris',quiz:'Quiz'};
+const nf=n=>Number(n||0).toLocaleString('fr-FR');
+const jourP=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(t);
+const court=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+let S=null,P=30;
+function jours(n){const L=[];for(let i=n-1;i>=0;i--)L.push(jourP(new Date(Date.now()-i*864e5)));return L}
+function val(j,c){const r=S.jours.find(x=>x.jour===j&&x.cle===c);return r?r.n:0}
+function somme(L,c){return L.reduce((a,j)=>a+val(j,c),0)}
+function rendu(){
+ if(!S)return;const L=jours(P),auj=L[L.length-1];
+ const vis=somme(L,'visiteurs'),vues=somme(L,'vues');
+ $('tiles').innerHTML=[["Visiteurs aujourd'hui",val(auj,'visiteurs'),nf(val(auj,'vues'))+' pages vues'],['Visiteurs sur '+P+' jours',vis,'en moyenne '+nf(Math.round(vis/P))+' par jour'],['Pages vues sur '+P+' jours',vues,vis?(vues/vis).toLocaleString('fr-FR',{maximumFractionDigits:1})+' pages par visiteur':'—']]
+  .map(([t,b,s])=>`<div class="tile"><small>${e(t)}</small><b>${nf(b)}</b><span>${e(s)}</span></div>`).join('');
+ const V=L.map(j=>val(j,'visiteurs')),max=Math.max(1,...V),pas=max<=5?1:Math.pow(10,Math.floor(Math.log10(max)))*(max/Math.pow(10,Math.floor(Math.log10(max)))>5?2:1),haut=Math.ceil(max/pas)*pas;
+ let grille='';for(let g=pas;g<=haut;g+=pas)grille+=`<div class="grille" style="bottom:${g/haut*100}%"><span>${nf(g)}</span></div>`;
+ $('chart').innerHTML=`<div class="chart">${grille}${L.map((j,i)=>`<div class="c${V[i]?'':' zero'}" tabindex="0" data-j="${j}" aria-label="${court(j)} : ${V[i]} visiteurs"><i style="height:${V[i]/haut*100}%"></i></div>`).join('')}</div><div class="axe"><span>${court(L[0])}</span><span>${court(L[Math.floor(L.length/2)])}</span><span>Aujourd'hui</span></div>`;
+ $('table').innerHTML=`<table><thead><tr><th>Jour</th><th class="n">Visiteurs</th><th class="n">Pages vues</th></tr></thead><tbody>${L.slice().reverse().map(j=>`<tr><td>${court(j)}</td><td class="n">${nf(val(j,'visiteurs'))}</td><td class="n">${nf(val(j,'vues'))}</td></tr>`).join('')}</tbody></table>`;
+ const pg=Object.keys(NOMS).map(k=>[NOMS[k],somme(L,'page:'+k)]).sort((a,b)=>b[1]-a[1]),pm=Math.max(1,...pg.map(x=>x[1]));
+ $('p-sous').textContent='Nombre de fois où chaque onglet a été ouvert sur '+P+' jours.';
+ $('pages').innerHTML=pg.map(([n,v])=>`<div><span>${e(n)}</span><span class="t"><i style="width:${v/pm*100}%"></i></span><span class="v">${nf(v)}</span></div>`).join('');
+ const ap=[['📱 Téléphone',somme(L,'app:mobile')],['💻 Ordinateur',somme(L,'app:ordi')]],at=ap[0][1]+ap[1][1];
+ $('apps').innerHTML=at?ap.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/at*100}%"></i></span><span class="v">${Math.round(v/at*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de visiteur sur cette période.</p>';
+ $('qtiles').innerHTML=[['Joueurs avec pseudo',nf(S.joueurs)],['Parties jouées',nf(S.parties)],['Parties cette semaine',nf(S.partiesSemaine)],['Bonnes réponses en moyenne',S.parties?Math.round(S.moyenne*100)+' %':'—']].map(([t,b])=>`<div class="tile"><small>${e(t)}</small><b>${b}</b></div>`).join('');
+ $('qtable').innerHTML=S.quiz.length?`<table><thead><tr><th>Quiz</th><th class="n">Parties</th><th class="n">Bonnes réponses</th></tr></thead><tbody>${S.quiz.map(q=>`<tr><td>${court(q.quiz.slice(0,10))}${q.quiz.length>10?(q.quiz.endsWith('b')?' · n°2':' · n°1'):''}</td><td class="n">${nf(q.n)}</td><td class="n">${Math.round(q.moy*100)} %</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Aucune partie pour le moment.</p>';
+}
+async function charger(){try{S=await fetch(API,{cache:'no-store'}).then(r=>r.json());$('maj').textContent='Mis à jour à '+new Date(S.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});rendu()}catch{$('maj').textContent='Statistiques indisponibles pour le moment.'}}
+document.querySelector('.filtre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;P=+b.dataset.p;document.querySelectorAll('.filtre button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendu()});
+const tip=$('tip');
+function montre(c,x,y){const j=c.dataset.j;tip.innerHTML=`<b>${court(j)}</b><br>${nf(val(j,'visiteurs'))} visiteurs · ${nf(val(j,'vues'))} pages vues`;tip.style.display='block';tip.style.left=Math.min(x+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y-48)+'px'}
+$('chart').addEventListener('mousemove',ev=>{const c=ev.target.closest('.c');if(c)montre(c,ev.clientX,ev.clientY);else tip.style.display='none'});
+$('chart').addEventListener('mouseleave',()=>tip.style.display='none');
+$('chart').addEventListener('focusin',ev=>{const c=ev.target.closest('.c');if(c){const r=c.getBoundingClientRect();montre(c,r.left,r.top)}});
+$('chart').addEventListener('focusout',()=>tip.style.display='none');
+charger();setInterval(charger,60000);
+</script>
+</body>
+</html>
