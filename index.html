@@ -604,9 +604,7 @@ function saisonDuJour(){const t=new URLSearchParams(location.search).get('saison
 let pluieFaite=false;
 function saison(on){const id=on?saisonDuJour():null,S=SAISONS[id],h=document.documentElement;
  if(id)h.dataset.saison=id;else delete h.dataset.saison;document.body.classList.toggle('sans-saison',!id);
- $('deco').hidden=!S;$('deco').innerHTML=S?S.deco:'';let sl=document.getElementById('salut');
- if(!sl){sl=document.createElement('span');sl.id='salut';sl.className='salut';document.querySelector('header .status').prepend(sl)}
- sl.hidden=!S;sl.textContent=S?S.salut:'';
+ $('deco').hidden=!S;$('deco').innerHTML=S?S.deco:'';
  if(S&&!pluieFaite&&!document.body.classList.contains('calme')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pluieFaite=true;
   const w=document.createElement('div');w.className='flocons';w.setAttribute('aria-hidden','true');
   for(let k=0;k<18;k++){const i=document.createElement('i');i.textContent=S.pluie[k%S.pluie.length];i.style.left=Math.random()*100+'vw';i.style.fontSize=(16+Math.random()*18)+'px';i.style.animationDuration=(5+Math.random()*5)+'s';i.style.animationDelay=(Math.random()*3)+'s';w.appendChild(i)}
