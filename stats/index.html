@@ -52,12 +52,16 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88rem}
 .vide{color:var(--muted)}
+.idee{border-top:1px solid var(--line);padding:10px 0}.idee:first-child{border:0}.idee small{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.72rem;letter-spacing:.05em}.idee p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#f-login{display:flex;gap:8px;flex-wrap:wrap}#f-login input{flex:1 1 180px;font:inherit;padding:8px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}#f-login button,.oubli{font:italic 700 .9rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:8px 14px;cursor:pointer}.oubli{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:10px}
 .pied{color:var(--muted);font-size:.8rem;margin-top:24px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><img src="../icon.png" alt=""><div><h1>Statistiques du site</h1><p id="maj">Chargement…</p></div><a href="../">Retour au journal</a></header>
+<div class="card" id="login" hidden><h2>🔒 Accès réservé</h2><p class="sous">Connecte-toi pour voir les statistiques et les messages.</p><form id="f-login"><input id="l-u" placeholder="Identifiant" autocomplete="username" aria-label="Identifiant"><input id="l-p" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe"><button type="submit">Se connecter</button></form><p class="sous" id="l-err" role="status"></p></div>
+<div id="contenu" hidden>
 <div class="filtre" role="group" aria-label="Période"><button data-p="7" aria-pressed="false">7 jours</button><button data-p="30" aria-pressed="true">30 jours</button><button data-p="60" aria-pressed="false">60 jours</button></div>
 <div class="tiles" id="tiles"></div>
 <div class="card"><h2>Visiteurs par jour</h2><p class="sous">Chaque appareil ne compte qu'une fois par jour. Passe sur une barre pour voir le détail.</p><div id="chart"></div>
@@ -67,7 +71,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
  <div class="card"><h2>Téléphone ou ordi</h2><p class="sous">Répartition des visiteurs sur la période.</p><div class="hb" id="apps"></div></div>
 </div>
 <div class="card"><h2>Quiz</h2><p class="sous">Les parties comptées sont celles des joueurs qui ont un pseudo.</p><div class="tiles" id="qtiles" style="margin-bottom:14px"></div><div id="qtable"></div></div>
-<p class="pied">Aucun cookie, aucune adresse IP, aucun identifiant : le site compte seulement des visites par jour. Les chiffres se mettent à jour toutes les minutes.</p>
+<div class="card" id="boite"><h2>📬 Messages reçus</h2><p class="sous">Les messages envoyés depuis la page Contact.</p><div id="idees"></div></div>
+</div>
+<p class="pied"><button class="oubli" type="button" id="oubli" style="margin:0 0 10px">Se déconnecter</button><br><a href="../contact.html" style="color:inherit">Contact</a> · Aucun cookie, aucune adresse IP, aucun identifiant : le site compte seulement des visites par jour. Les chiffres se mettent à jour toutes les minutes.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -79,6 +85,9 @@ const nf=n=>Number(n||0).toLocaleString('fr-FR');
 const jourP=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(t);
 const court=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 let S=null,P=30;
+const AUTH=()=>localStorage.getItem('ja-acces-stats')||'';
+const H=()=>({Authorization:'Basic '+AUTH()});
+function verrou(msg){localStorage.removeItem('ja-acces-stats');$('contenu').hidden=true;$('login').hidden=false;$('l-err').textContent=msg||'';$('maj').textContent='Accès réservé'}
 function jours(n){const L=[];for(let i=n-1;i>=0;i--)L.push(jourP(new Date(Date.now()-i*864e5)));return L}
 function val(j,c){const r=S.jours.find(x=>x.jour===j&&x.cle===c);return r?r.n:0}
 function somme(L,c){return L.reduce((a,j)=>a+val(j,c),0)}
@@ -99,7 +108,7 @@ function rendu(){
  $('qtiles').innerHTML=[['Joueurs avec pseudo',nf(S.joueurs)],['Parties jouées',nf(S.parties)],['Parties cette semaine',nf(S.partiesSemaine)],['Bonnes réponses en moyenne',S.parties?Math.round(S.moyenne*100)+' %':'—']].map(([t,b])=>`<div class="tile"><small>${e(t)}</small><b>${b}</b></div>`).join('');
  $('qtable').innerHTML=S.quiz.length?`<table><thead><tr><th>Quiz</th><th class="n">Parties</th><th class="n">Bonnes réponses</th></tr></thead><tbody>${S.quiz.map(q=>`<tr><td>${court(q.quiz.slice(0,10))}${q.quiz.length>10?(q.quiz.endsWith('b')?' · n°2':' · n°1'):''}</td><td class="n">${nf(q.n)}</td><td class="n">${Math.round(q.moy*100)} %</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Aucune partie pour le moment.</p>';
 }
-async function charger(){try{S=await fetch(API,{cache:'no-store'}).then(r=>r.json());$('maj').textContent='Mis à jour à '+new Date(S.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});rendu()}catch{$('maj').textContent='Statistiques indisponibles pour le moment.'}}
+async function charger(){if(!AUTH()){verrou();return}try{const rr=await fetch(API,{cache:'no-store',headers:H()});const j=await rr.json();if(rr.status===401){verrou(j.erreur);return}S=j;$('login').hidden=true;$('contenu').hidden=false;$('maj').textContent='Mis à jour à '+new Date(S.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});rendu()}catch{$('maj').textContent='Statistiques indisponibles pour le moment.'}}
 document.querySelector('.filtre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;P=+b.dataset.p;document.querySelectorAll('.filtre button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendu()});
 const tip=$('tip');
 function montre(c,x,y){const j=c.dataset.j;tip.innerHTML=`<b>${court(j)}</b><br>${nf(val(j,'visiteurs'))} visiteurs · ${nf(val(j,'vues'))} pages vues`;tip.style.display='block';tip.style.left=Math.min(x+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y-48)+'px'}
@@ -107,7 +116,15 @@ $('chart').addEventListener('mousemove',ev=>{const c=ev.target.closest('.c');if(
 $('chart').addEventListener('mouseleave',()=>tip.style.display='none');
 $('chart').addEventListener('focusin',ev=>{const c=ev.target.closest('.c');if(c){const r=c.getBoundingClientRect();montre(c,r.left,r.top)}});
 $('chart').addEventListener('focusout',()=>tip.style.display='none');
-charger();setInterval(charger,60000);
+const TYP={sujet:'💡 Idée de sujet',duel:'🗳️ Voiture pour le duel',erreur:'⚠️ Erreur signalée',autre:'✉️ Autre'};
+async function idees(){const box=$('idees');if(!AUTH())return;
+ let r;try{r=await fetch(API.replace('/stats','/idees'),{cache:'no-store',headers:H()}).then(x=>x.json())}catch{box.innerHTML='<p class="vide">Messages indisponibles pour le moment.</p>';return}
+ if(!r.idees){box.innerHTML='<p class="vide">'+e(r.erreur||'Erreur')+'</p>';return}
+ box.innerHTML=(r.idees.length?r.idees.map(x=>`<div class="idee"><small>${e(TYP[x.type]||x.type)} · ${e(new Date(x.cree).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small><p>${e(x.texte)}</p></div>`).join(''):'<p class="vide">Aucun message pour le moment.</p>')}
+document.addEventListener('submit',ev=>{if(ev.target.id!=='f-login')return;ev.preventDefault();const u=$('l-u').value.trim(),pw=$('l-p').value;
+ localStorage.setItem('ja-acces-stats',btoa(unescape(encodeURIComponent(u+':'+pw))));$('l-p').value='';$('l-err').textContent='Connexion…';charger().then(idees)});
+document.addEventListener('click',ev=>{if(ev.target.id==='oubli'){verrou('Déconnecté.')}});
+charger().then(idees);setInterval(()=>{if(AUTH())charger().then(idees)},60000);
 </script>
 </body>
 </html>

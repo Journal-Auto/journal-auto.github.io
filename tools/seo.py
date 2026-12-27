@@ -120,7 +120,7 @@ def page(chemin, titre, description, corps, jsonld=None, image=None):
 <p><a href="{rac}">← {NOM} : l'actualité automobile du jour</a></p>
 {corps}
 <p class="muted" style="margin-top:28px">Le {NOM} est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Chaque information renvoie à sa source.<br>
-<a href="{rac}hypercars/">Toutes les fiches techniques</a> · <a href="{rac}editions/">Toutes les éditions</a> · <a href="{rac}feed.xml">Flux RSS</a> · <a href="{rac}mentions-legales.html">Mentions légales</a> · <a href="{rac}confidentialite.html">Confidentialité</a></p>
+<a href="{rac}hypercars/">Toutes les fiches techniques</a> · <a href="{rac}editions/">Toutes les éditions</a> · <a href="{rac}feed.xml">Flux RSS</a> · <a href="{rac}mentions-legales.html">Mentions légales</a> · <a href="{rac}confidentialite.html">Confidentialité</a> · <a href="{rac}contact.html"><b>Contact</b></a></p>
 </main></body>
 </html>
 """

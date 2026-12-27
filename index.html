@@ -204,6 +204,14 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
 .badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:.78rem}
 .badge i{font-style:normal;font-size:1.7rem}.badge b{font:italic 800 .9rem var(--f-display);text-transform:uppercase}.badge.off{opacity:.38;filter:grayscale(1)}
+.une-news #v-journal:not([hidden]){display:block}.une-news #v-journal>aside,.une-news #anec,.une-news #hist,.une-news #duel,.une-news #suivi-sec{display:none!important}
+.une{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:0 0 24px;overflow:hidden}
+.une-k{padding:14px 24px;font:italic 800 .9rem var(--f-display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.une img{display:block;width:100%;max-height:520px;object-fit:cover}
+.une h2{margin:18px 24px 0;font:italic 800 clamp(1.8rem,5vw,3.2rem)/1.02 var(--f-display);text-transform:uppercase}
+.une p{margin:12px 24px 0;font-size:1.12rem}.une .une-q{font-size:1.3rem;font-weight:600}.une .src{font-size:.85rem;color:var(--muted)}
+.une-b{margin:20px 24px 0;font:italic 800 1rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:12px 22px;cursor:pointer}
+#b-1news[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .lien{all:unset;cursor:pointer;color:var(--accent-txt,var(--accent));font-weight:600;text-decoration:underline}
 .ov{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:var(--tex)}
 .box{width:min(100%,460px);background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:28px 24px;display:grid;gap:12px}
@@ -284,7 +292,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
   <img class="logo" id="logo" src="logo.svg" alt="" width="60" height="60">
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
-  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
+  <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-1news" type="button" aria-pressed="false" title="Afficher une seule actu, en grand">⚡ 1 news</button><button class="theme" id="b-theme" type="button" aria-label="Changer de thème"></button></span></span>
  </header>
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
@@ -341,7 +349,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
   <div class="clt" id="clt"></div>
   <div id="qz-box"></div>
  </section>
- <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a></p>
+ <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a> · <a href="contact.html"><b>Contact</b></a></p>
 </div>
 <div class="ov" id="ov-coul" hidden><div class="box">
  <h2>Couleurs du site</h2>
@@ -406,7 +414,10 @@ function filtres(){return;
  if(ms.length)h+=ms.map(m=>b(m[0],m[1],f.marque===m[0],'m:'+m[0])).join('');
  $('filtres').innerHTML=h;
 }
+function uneNews(){const on=LS.get('ja-1news',false)&&!$('q').value.trim();document.body.classList.toggle('une-news',on);$('b-1news').setAttribute('aria-pressed',on);return on}
 function edition(){
+ if(uneNews()){const x=D.editions[0];if(x){const its=x.items||[];const n=Math.max(0,its.findIndex(i=>i.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(i.photo)));const it=its[n];
+  if(it){$('edition').innerHTML=`<article class="une"><div class="une-k">⚡ L'actu du jour · ${fd(x.date)}</div>${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<img src="${e(it.photo)}" alt="${e(it.titre)}">`:''}<h2>${e(it.titre)}</h2><p class="une-q">${e(it.quoi)}</p>${it.pourquoi?`<p>${e(it.pourquoi)}</p>`:''}<p class="src">Source : ${src(it)}</p><button class="une-b" type="button" id="b-tout">Voir tout le journal (${its.length} actus)</button></article>`;return}}}
  const x=D.editions.find(y=>y.date===sel);
  if(!x){$('edition').innerHTML='<p class="vide">Aucune édition pour le moment.</p>';return}
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
@@ -541,6 +552,7 @@ function banniere(){
 function fermerBan(id){if(id){const L=LS.get('ja-ban',[]);L.push(id);LS.set('ja-ban',L.slice(-30))}$('ban').hidden=true;document.documentElement.classList.remove('ban-on')}
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('ban').hidden)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
 document.addEventListener('click',ev=>{const g=ev.target.closest('#ban .go,#ban .ban-a');if(g)fermerBan($('ban').querySelector('[data-banx]').dataset.banx)});
+document.addEventListener('click',ev=>{if(ev.target.id==='b-1news'||ev.target.id==='b-tout'){LS.set('ja-1news',ev.target.id==='b-1news'?!LS.get('ja-1news',false):false);if(location.hash&&location.hash!=='#'){history.pushState(null,'',location.pathname);route()}else journal();scrollTo({top:0,behavior:'smooth'})}});
 document.addEventListener('click',ev=>{const x=ev.target.closest('[data-banx]');if(x)fermerBan(x.dataset.banx)});
 // Ce jour-là dans l'histoire
 const jourMD=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',month:'2-digit',day:'2-digit'}).format(new Date()).replace('/','-');

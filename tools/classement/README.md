@@ -21,3 +21,14 @@ La personne donne l'identifiant de son appareil (clé `ja-joueur` du navigateur,
 ```sql
 DELETE FROM votes WHERE votant = 'identifiant32caracteres';
 ```
+
+## Accès éditeur (page /stats/) et messages de contact
+
+`/stats` et `/idees` demandent l'identifiant et le mot de passe de l'éditeur (en-tête `Authorization: Basic`). Ils sont gardés en **secrets du Worker** `ADMIN_USER` et `ADMIN_PASS`, jamais dans ce dépôt. Après 100 essais ratés dans la journée, l'accès est bloqué jusqu'au lendemain.
+Table `idees(id, jour, votant, type, texte, cree)` : messages de la page Contact (5 par appareil et par jour au plus).
+
+Important : pour republier le Worker par l'API, garder les secrets avec `"keep_bindings": ["secret_text"]` dans les métadonnées, sinon ils sont effacés.
+
+```sql
+DELETE FROM idees WHERE votant = 'identifiant32caracteres';
+```
