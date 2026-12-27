@@ -320,6 +320,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 <label class="rg-cb"><input type="checkbox" name="duel"> Le duel du jour</label>
 <label class="rg-cb"><input type="checkbox" name="suivi"> Sujets suivis</label>
 <label class="rg-cb"><input type="checkbox" name="calme"> Réduire les animations</label></fieldset>
+<fieldset><legend>🔔 Notifications</legend><label class="rg-cb"><input type="checkbox" id="nt-on"> Recevoir l'actu du jour chaque matin (vers 8 h 50)</label><button type="button" class="theme" id="nt-test" hidden>Envoyer une notif de test</button><p class="msg" id="nt-msg" role="status"></p></fieldset>
 <div class="rg-bas"><button type="button" id="reg-raz">Par défaut</button><button class="ok" value="ok">Fermer</button></div></form></dialog>
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
@@ -694,22 +695,31 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
  fetch('une.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.date&&j.titre){UNE=j;if(!location.hash||location.hash==='#')edition()}}).catch(()=>{});
  fetch('duels.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{VOIT=Array.isArray(j.voitures)?j.voitures:[];duel()}).catch(()=>{});
 }).catch(()=>{$('status').textContent='';$('edition').innerHTML='<p class="vide">Impossible de charger les éditions. Recharge la page dans un instant.</p>'});
-const VAPID='BAJ88mE2UIvGsFHC-oK7FQRsnrpIEa8IbTzGuhNgRb6Hf0l1gE8B3yOvkyeIIzJaqEsLStajF_zCmanlh1zRwyI';
-// L'abonnement est chiffré dans le téléphone avant l'envoi : seul l'envoi du matin peut le lire.
-const ABO='https://ntfy.sh/ja-abo-7233777fe7079864',ABOK='BMWkaqAd8KqdezPVOQJe-CjUW89ZJiV_NMMxs465fJgSEQX2i6By33pyldTXHT4lKyPL9nf-9QGQmnt_dYqc32w';
-const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+// Notifications (redemandées le 27 décembre) : abonnement envoyé tout seul au serveur du classement, rien à copier.
 const u8=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-async function ntSend(s){const C=crypto.subtle;
- const pk=await C.importKey('raw',u8(ABOK),{name:'ECDH',namedCurve:'P-256'},false,[]);
- const ep=await C.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
- const k=await C.importKey('raw',await C.digest('SHA-256',await C.deriveBits({name:'ECDH',public:pk},ep.privateKey,256)),'AES-GCM',false,['encrypt']);
- const iv=crypto.getRandomValues(new Uint8Array(12));
- const ct=await C.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(s)));
- const r=await fetch(ABO,{method:'POST',body:JSON.stringify({v:1,epk:b64u(await C.exportKey('raw',ep.publicKey)),iv:b64u(iv),ct:b64u(ct)})});
- if(!r.ok)throw new Error('envoi '+r.status);LS.set('ja-notif-envoi',Date.now())}
-// Notifications retirées : on désinscrit l'appareil s'il était abonné.
-if('serviceWorker' in navigator&&'PushManager' in window)navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(async s=>{if(!s)return;try{await ntSend({retirer:s.endpoint})}catch{}try{await s.unsubscribe()}catch{}}).catch(()=>{});
 for(const k of ['ja-notif','ja-notif-envoi'])try{localStorage.removeItem(k)}catch{}
+const NT={ok:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,
+ ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ seul:navigator.standalone===true||matchMedia('(display-mode: standalone)').matches};
+const ntMsg=t=>{$('nt-msg').textContent=t};
+async function ntSub(){if(!NT.ok)return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
+async function ntEtat(){const c=$('nt-on'),t=$('nt-test');
+ if(NT.ios&&!NT.seul&&!('PushManager' in window)){c.disabled=true;t.hidden=true;ntMsg("Sur iPhone : touche Partager puis « Sur l'écran d'accueil », ouvre le Journal auto depuis l'icône, puis reviens ici.");return}
+ if(!NT.ok){c.disabled=true;t.hidden=true;ntMsg("Ce navigateur ne gère pas les notifications.");return}
+ const s=await ntSub().catch(()=>null);c.checked=!!s&&LS.get('ja-notif2',false)&&Notification.permission==='granted';t.hidden=!c.checked;
+ if(Notification.permission==='denied')ntMsg("Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.")}
+async function ntTest(){const s=await ntSub();if(!s)throw new Error("Abonnement introuvable.");const r=await post('/abo-test',{endpoint:s.endpoint});if(!r.ok)throw new Error(r.erreur||'Échec du test.')}
+async function ntActive(){ntMsg('Activation…');
+ if(await Notification.requestPermission()!=='granted'){$('nt-on').checked=false;ntMsg("Tu n'as pas autorisé les notifications. Tu peux les autoriser dans les réglages du navigateur.");return}
+ const r=await navigator.serviceWorker.ready,old=await r.pushManager.getSubscription();if(old)await old.unsubscribe().catch(()=>{});
+ const k=(await fetch(CLT+'/vapid',{cache:'no-store'}).then(x=>x.json())).cle;
+ const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
+ const a=await post('/abo',s.toJSON());if(!a.ok)throw new Error(a.erreur||"Le serveur n'a pas enregistré l'abonnement.");
+ LS.set('ja-notif2',true);$('nt-test').hidden=false;await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
+async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;ntMsg('Notifications coupées.')}
+$('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checked?ntActive():ntCoupe()).catch(e=>{ntMsg('Ça n\'a pas marché : '+e.message);ntEtat()})});
+$('nt-test').addEventListener('click',()=>{ntMsg('Envoi…');ntTest().then(()=>ntMsg('Notif de test envoyée !')).catch(e=>ntMsg(e.message))});
+$('b-reg').addEventListener('click',()=>{ntMsg('');ntEtat()});
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

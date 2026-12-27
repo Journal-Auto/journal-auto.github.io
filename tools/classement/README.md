@@ -32,3 +32,14 @@ Important : pour republier le Worker par l'API, garder les secrets avec `"keep_b
 ```sql
 DELETE FROM idees WHERE votant = 'identifiant32caracteres';
 ```
+
+## Notifications (abos, config)
+
+Table `abos(endpoint, p256dh, auth, cree)` : adresses d'abonnement des appareils (données par Apple, Google ou Mozilla, sans nom ni e-mail). `POST /abo`, `POST /desabo`, `POST /abo-test` (envoie une notif de test à cet appareil seulement), `GET /vapid` (clé publique).
+Table `config` : la clé VAPID, créée par le Worker lui-même au premier appel. Ne jamais la copier ailleurs.
+Envoi chaque matin par la tâche planifiée du Worker (`50 7 * * *` UTC, soit 8 h 50 l'hiver à Paris) : l'actu de `une.json` si elle est du jour, sinon le titre de l'édition du jour. Un seul envoi par jour. Les appareils désabonnés (réponse 404 ou 410) sont retirés tout seuls.
+Pour republier le Worker par l'API, remettre aussi la planification (`PUT .../schedules`).
+
+```sql
+DELETE FROM abos;  -- retire tous les abonnements
+```
