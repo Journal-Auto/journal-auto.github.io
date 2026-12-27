@@ -1,0 +1,14 @@
+{
+ "_note": "Erreurs corrigées après publication, la plus récente en premier. La relecture automatique du matin ajoute ici chaque correction.",
+ "corrections": [
+  {"corrige": "2026-12-27", "edition": "2026-12-27", "sujet": "HWA AMG Hammer", "avant": "789 ch", "apres": "800 ch (789 hp)", "pourquoi": "La source américaine donne 789 hp, ce qui fait 800 ch."},
+  {"corrige": "2026-12-27", "edition": "2026-12-27", "sujet": "Koenigsegg Jesko Attack", "avant": "1 600 ch à l'E85", "apres": "1 625 ch à l'E85", "pourquoi": "1 600 hp correspondent à 1 625 ch."},
+  {"corrige": "2026-12-27", "edition": "2026-12-27", "sujet": "Tesla en Allemagne", "avant": "Info dans « L'essentiel » sans article ni source", "apres": "Retirée de « L'essentiel »", "pourquoi": "Chaque information doit avoir sa source."},
+  {"corrige": "2026-12-27", "edition": "2026-12-27", "sujet": "Slate", "avant": "Livraisons repoussées à juillet 2027", "apres": "Livraisons repoussées à juillet 2027 pour les nouvelles commandes", "pourquoi": "La source précise que la date concerne les nouveaux acheteurs."},
+  {"corrige": "2026-12-27", "edition": "2026-12-26", "sujet": "Bugatti W16 Mistral", "avant": "1 577 ch", "apres": "1 600 ch", "pourquoi": "Bugatti annonce 1 600 PS (ch)."},
+  {"corrige": "2026-12-27", "edition": "2026-12-26", "sujet": "Aston Martin Valhalla", "avant": "1 065 ch", "apres": "1 079 ch", "pourquoi": "1 064 hp correspondent à 1 079 ch."},
+  {"corrige": "2026-12-27", "edition": "2026-12-22", "sujet": "Lamborghini Revuelto", "avant": "1 001 ch", "apres": "1 015 ch (1 001 hp)", "pourquoi": "Lamborghini annonce 1 015 CV, soit 1 001 hp."},
+  {"corrige": "2026-12-27", "edition": "2026-12-16", "sujet": "Conduite assistée Tesla", "avant": "« l'Europe dit oui »", "apres": "« feu vert des États de l'UE »", "pourquoi": "La décision de la Commission européenne était encore attendue."},
+  {"corrige": "2026-12-27", "edition": "2026-12-13", "sujet": "Fiat Grizzly (sujets suivis)", "avant": "Arrivée le 5 janvier", "apres": "Lancement prévu en avril 2027", "pourquoi": "Date incohérente avec l'article du 27 décembre."}
+ ]
+}

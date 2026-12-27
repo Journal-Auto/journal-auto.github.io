@@ -230,6 +230,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .rg-cb{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer}.rg-cb input{width:18px;height:18px;accent-color:var(--accent)}
 .rg-bas{display:flex;gap:8px;justify-content:space-between;margin-top:18px}.rg-bas button{font:italic 800 .95rem var(--f-display);text-transform:uppercase;padding:10px 18px;cursor:pointer;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .rg-bas .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.ed-h .ia{margin:8px 0 0;font-size:.88rem;color:var(--muted)}.ed-h .ia a{color:var(--accent-txt,var(--accent));font-weight:600}
 .plus-actus{display:block;margin:14px auto 0;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:11px 20px;cursor:pointer}
 /* Décors de saison (changent tout seuls selon la date) */
 html[data-saison]:not([data-marque]){--accent:var(--s1)}
@@ -318,7 +319,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 .clt form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.clt input{flex:1 1 160px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
 .clt .alerte{color:var(--fg);font-weight:700;background:rgba(225,6,0,.1);border-left:4px solid var(--accent);padding:8px 10px}
 .clt .msg{color:var(--muted);font-size:.9rem;margin:6px 0 0}
-.stars{display:inline-flex;gap:2px;float:right;margin:0 6px}.stars button{all:unset;cursor:pointer;font-size:1.15rem;line-height:1;color:var(--line);padding:2px}
+.stars{display:inline-flex;gap:2px;float:right;margin:0 6px}.stars button{all:unset;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--line);padding:6px 3px;min-width:30px;text-align:center}
 .stars button[aria-pressed=true]{color:#f5b301}
 .top-m{list-style:none;margin:0;padding:0;display:grid;gap:8px}.top-m li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
 .top-m .rk{font:italic 900 1.6rem var(--f-display);color:var(--accent);min-width:1.4em}.top-m h4{margin:0 0 2px;font-size:1rem}.top-m small{color:#f5b301}.top-m .off{color:var(--line)}
@@ -477,20 +478,22 @@ function edition(){
  if(!x){$('edition').innerHTML='<p class="vide">Aucune édition pour le moment.</p>';return}
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
  const tous=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));const lim=+RG().n||0;const coupe=lim>1&&!plusActus&&!actif()&&!$('q').value.trim()&&tous.length>lim;const its=coupe?tous.slice(0,lim):tous;
- $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2></div>
+ $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2><p class="ia">🤖 Résumé chaque matin par une IA à partir des sources citées. <a href="contact.html#erreur">Signaler une erreur</a> · <a href="corrections.html">Corrections</a></p></div>
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
-  ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}">${it.credit?`<figcaption>${e(it.credit)}</figcaption>`:''}</figure>`:''}
+  ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
   <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
  ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
 }
+let suiviTout=false;
 function suivi(){
  const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' '))));
  $('suivi-sec').hidden=!L.length;
- $('suivi').innerHTML=L.map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span><h4>${e(t.sujet)}</h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
+ const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span><h4>${e(t.sujet)}</h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
+ if(!tout)$('suivi').insertAdjacentHTML('beforeend',`<button class="plus-actus" type="button" id="b-suivi">Voir les ${L.length-4} autres sujets</button>`);
 }
 function journal(){const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
 
@@ -566,15 +569,17 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi]');if
 
 var SHARE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const CLT='https://journal-auto-classement.mon-journal.workers.dev';
-const joueur=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
+// Identifiant d'appareil : créé seulement au premier score, pseudo ou vote (pas à l'ouverture du site).
+let joueur=(()=>{const j=localStorage.getItem('ja-joueur');return /^[a-f0-9]{32}$/.test(j||'')?j:null})();
+function idJ(){if(!joueur){joueur=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('ja-joueur',joueur)}catch{}}return joueur}
 const post=(u,d)=>fetch(CLT+u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json());
 let cltMsg='',cltEdit=false;
 async function envoyerScores(){if(!LS.get('ja-pseudo',''))return;const env=LS.get('ja-envoyes',{});
  for(const Q of QUIZ){if(env[Q.id])continue;const R=LS.get(qKey(Q.id),{});if(Object.keys(R).length!==Q.questions.length)continue;
-  try{const r=await post('/score',{joueur,quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}}catch{}}
+  try{const r=await post('/score',{joueur:idJ(),quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}}catch{}}
  classement()}
 async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('ja-pseudo','');
- let d=null;try{d=await fetch(CLT+'/top?joueur='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{}
+ let d=null;try{d=await fetch(CLT+'/top'+(joueur?'?joueur='+joueur:''),{cache:'no-store'}).then(r=>r.json())}catch{}
  const top=d&&d.top||[],med=['🥇','🥈','🥉'];
  const fait=QUIZ.some(q=>Object.keys(LS.get(qKey(q.id),{})).length===q.questions.length);
  const form=`${!ps&&fait?'<p class="msg alerte">⚠️ Tes scores ne comptent pas encore : choisis un pseudo pour entrer dans le classement. Tes quiz déjà faits seront ajoutés.</p>':''}<form class="clt-f"><input class="clt-p" maxlength="16" value="${e(cltEdit?ps:'')}" placeholder="Choisis un pseudo" aria-label="Pseudo" autocomplete="off"><button class="theme" type="submit">Entrer dans le classement</button></form><p class="msg">N'utilise pas ton vrai nom. Aucun e-mail n'est demandé. Moins de 15 ans : demande l'accord d'un parent. <a href="confidentialite.html">En savoir plus</a></p>`;
@@ -584,7 +589,7 @@ async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('
  box.innerHTML=liste+`${ps&&!cltEdit?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:form}
  ${cltMsg?`<p class="msg">${e(cltMsg)}</p>`:''}`}
 document.addEventListener('submit',async ev=>{if(!ev.target.classList.contains('clt-f'))return;ev.preventDefault();const p=ev.target.querySelector('.clt-p').value.trim();
- try{const r=await post('/pseudo',{joueur,pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
+ try{const r=await post('/pseudo',{joueur:idJ(),pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
 document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;cltEdit=true;cltMsg='';classement()});
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
@@ -608,11 +613,7 @@ function saisonDuJour(){const t=new URLSearchParams(location.search).get('saison
 let pluieFaite=false;
 function saison(on){const id=on?saisonDuJour():null,S=SAISONS[id],h=document.documentElement;
  if(id)h.dataset.saison=id;else delete h.dataset.saison;document.body.classList.toggle('sans-saison',!id);
- $('deco').hidden=!S;$('deco').innerHTML=S?S.deco:'';
- if(S&&!pluieFaite&&!document.body.classList.contains('calme')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){pluieFaite=true;
-  const w=document.createElement('div');w.className='flocons';w.setAttribute('aria-hidden','true');
-  for(let k=0;k<18;k++){const i=document.createElement('i');i.textContent=S.pluie[k%S.pluie.length];i.style.left=Math.random()*100+'vw';i.style.fontSize=(16+Math.random()*18)+'px';i.style.animationDuration=(5+Math.random()*5)+'s';i.style.animationDelay=(Math.random()*3)+'s';w.appendChild(i)}
-  document.body.appendChild(w);setTimeout(()=>w.remove(),14000)}}
+ $('deco').hidden=!S;$('deco').innerHTML=S?S.deco:'';}
 const RGD={n:'0',t:'n',photos:true,anec:true,hist:true,duel:true,suivi:true,saison:true,calme:false};let plusActus=false,UNE=null;
 function RG(){const r=Object.assign({},RGD,LS.get('ja-reglages',{}));r.n=LS.get('ja-1news',false)?'1':(r.n==='1'?'0':r.n);return r}
 function appliqueRG(){const r=RG(),h=document.documentElement,b=document.body;h.classList.toggle('t-grand',r.t==='grand');h.classList.toggle('t-tgrand',r.t==='tgrand');
@@ -625,7 +626,7 @@ $('b-reg').addEventListener('click',()=>{remplitRG();$('reg').showModal()});
 $('reg-f').addEventListener('change',lisRG);
 $('reg-raz').addEventListener('click',()=>{LS.set('ja-reglages',RGD);LS.set('ja-1news',false);theme('auto');remplitRG();lisRG()});
 $('reg').addEventListener('click',ev=>{if(ev.target.id==='reg')$('reg').close()});
-document.addEventListener('click',ev=>{if(ev.target.id==='b-plus'){plusActus=true;edition()}});
+document.addEventListener('click',ev=>{if(ev.target.id==='b-plus'){plusActus=true;edition()}if(ev.target.id==='b-suivi'){suiviTout=true;suivi()}});
 
 // Grande bannière pour les grands événements (voiture de l'année, grands salons, Le Mans…), fermable avec la croix.
 const GRANDS=/voiture (europ[ée]enne )?de l.ann[ée]e|car of the year|24 heures du mans|mondial de l.auto|salon (de l.automobile )?de (gen[eè]ve|paris)|\bgims\b|goodwood|pebble beach|monterey car week|r[ée]tromobile|\biaa\b|(tokyo|japan) mobility show|salon de tokyo/i;
@@ -657,12 +658,12 @@ function duelPaire(){const F=VOIT;if(F.length<2)return null;const id=parisJour()
  const a=h%F.length;let b=(a+1+(Math.floor(h/F.length)%(F.length-1)))%F.length;let t=0;while(F[b].marque===F[a].marque&&t++<F.length)b=(b+1)%F.length;if(b===a)return null;
  const x=v=>({marque:v.marque,modele:v.modele,puissance:v.infos});return {id,A:x(F[a]),B:x(F[b])}}
 async function duel(res){const el=$('duel');if(!DUEL)DUEL=duelPaire();if(!DUEL){el.hidden=true;return}
- if(!res){try{res=await fetch(CLT+'/duel?id='+DUEL.id+'&votant='+joueur,{cache:'no-store'}).then(r=>r.json())}catch{res=null}}
+ if(!res){try{res=await fetch(CLT+'/duel?id='+DUEL.id+(joueur?'&votant='+joueur:''),{cache:'no-store'}).then(r=>r.json())}catch{res=null}}
  const vote=res&&res.moi!=null,tot=res?res.a+res.b:0,pc=k=>tot?Math.round((k?res.b:res.a)/tot*100):0;
  const carte=(x,k)=>`<div class="duel-c${vote&&res.moi===k?' moi':''}"><small>${e(x.marque)}</small><b>${e(x.modele)}</b><span>${e(x.puissance||'')}</span>${vote?`<span class="duel-p">${pc(k)} %</span><div class="duel-r"><i style="width:${pc(k)}%"></i></div>`:`<button type="button" data-duel="${k}">Je préfère</button>`}</div>`;
  el.innerHTML=`<h3>🗳️ Le duel <span>du jour</span></h3><div class="duel-g">${carte(DUEL.A,0)}<span class="duel-vs">VS</span>${carte(DUEL.B,1)}</div><p class="msg">${vote?`${tot} vote${tot>1?'s':''} aujourd'hui. Nouveau duel demain !`:res?'Un seul vote par personne. Les résultats s\'affichent après ton vote.':'Le vote est indisponible pour le moment.'}</p>`;el.hidden=false}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-duel]');if(!b||!DUEL)return;b.disabled=true;
- try{const r=await post('/duel',{id:DUEL.id,votant:joueur,choix:+b.dataset.duel});if(r&&r.moi!=null)duel(r);else b.disabled=false}catch{b.disabled=false}});
+ try{const r=await post('/duel',{id:DUEL.id,votant:idJ(),choix:+b.dataset.duel});if(r&&r.moi!=null)duel(r);else b.disabled=false}catch{b.disabled=false}});
 // Séries et trophées du quiz (gardés sur l'appareil)
 function trophees(){const el=$('troph');if(!el)return;const S=LS.get('ja-scores',{});
  QUIZ.forEach(q=>{const R=LS.get(qKey(q.id),{});if(Object.keys(R).length===q.questions.length)S[q.id]=q.questions.filter((x,i)=>R[i]===x.bonne).length*5/q.questions.length});
@@ -679,7 +680,7 @@ const VUES={journal,semaine,agenda,fiches,favoris,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
- document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const a=document.querySelector('.tabs a[aria-current=page]'),n=a&&a.parentNode.closest('.tabs')||document.querySelector('.tabs');if(a&&n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
  VUES[k]();
  compter(k);
 }

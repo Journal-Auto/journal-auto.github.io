@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrections · Journal auto</title>
+<meta name="description" content="Les erreurs corrigées dans le Journal auto, avec la version d'origine et la version corrigée.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#E9EBEE;--panel:#fff;--fg:#111317;--muted:#59606A;--accent:#D50000}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D0F;--panel:#17191D;--fg:#ECEEF1;--muted:#A3A9B2}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Saira",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.box{background:var(--panel);border-radius:14px;padding:6px 22px 18px;margin-top:16px}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.15}
+h1{font-size:34px;margin:8px 0 0} h2{font-size:22px;margin:22px 0 6px;color:var(--accent)}
+a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select,textarea,#perso{margin-top:8px;width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent);border-radius:10px;padding:10px 12px}
+textarea{min-height:140px;resize:vertical}
+.envoyer{margin-top:14px;font:italic 800 1rem "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+.envoyer:disabled{opacity:.6}
+.ok{background:color-mix(in srgb,#1a9c55 15%,var(--panel));border-left:4px solid #1a9c55;padding:10px 14px;border-radius:8px}
+.err{color:var(--accent);font-weight:600}
+.compte{color:var(--muted);font-size:13px;text-align:right}
+.cor{border-top:1px solid color-mix(in srgb,var(--muted) 30%,transparent);padding:12px 0}.cor:first-of-type{border:0}.cor b{display:block}.av{text-decoration:line-through;color:var(--muted)}.ap{font-weight:600}
+</style>
+</head>
+<body><main>
+<p><a href="./">← Retour au Journal auto</a></p>
+<h1>Corrections</h1>
+<div class="box">
+<p>Le Journal auto est résumé chaque matin par une IA à partir des sources citées. Quand une erreur est trouvée, elle est corrigée dans l'article et notée ici, avec la version d'origine.</p>
+<p>Tu as repéré une erreur ? <a href="contact.html#erreur"><b>Signale-la</b></a>.</p>
+</div>
+<div class="box" id="liste"><p class="muted">Chargement…</p></div>
+<p class="muted"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="contact.html"><b>Contact</b></a></p>
+</main>
+<script>
+const e=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+fetch('corrections.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{const L=j.corrections||[];
+ document.getElementById('liste').innerHTML=L.length?L.map(c=>`<div class="cor"><b>${e(c.sujet)}</b><span class="muted">Édition du ${fd(c.edition)} · corrigé le ${fd(c.corrige)}</span><br><span class="av">${e(c.avant)}</span> → <span class="ap">${e(c.apres)}</span><br><span class="muted">${e(c.pourquoi)}</span></div>`).join(''):'<p>Aucune correction pour l\'instant.</p>'}).catch(()=>{document.getElementById('liste').innerHTML='<p>Impossible de charger la liste.</p>'});
+</script>
+</body>
+</html>

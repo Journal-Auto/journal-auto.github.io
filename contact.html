@@ -53,15 +53,15 @@ textarea{min-height:140px;resize:vertical}
 </main>
 <script>
 const API='https://journal-auto-classement.mon-journal.workers.dev/idee';
-const votant=(()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j})();
+const votant=()=>{let j=localStorage.getItem('ja-joueur');if(!/^[a-f0-9]{32}$/.test(j||'')){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('ja-joueur',j)}return j};
 const t=document.getElementById('txt'),m=document.getElementById('msg');
 const sel=document.getElementById('type'),pe=document.getElementById('perso');
 function off(){sel.value='officiel';pe.hidden=true;sel.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})}
-document.getElementById('l-off').addEventListener('click',ev=>{ev.preventDefault();off()});if(location.hash==='#officiel')off();
+document.getElementById('l-off').addEventListener('click',ev=>{ev.preventDefault();off()});if(location.hash==='#officiel')off();if(location.hash==='#erreur'){sel.value='erreur';t.focus()}
 sel.addEventListener('change',()=>{pe.hidden=sel.value!=='perso';if(!pe.hidden)pe.focus()});
 t.addEventListener('input',()=>document.getElementById('n').textContent=t.value.length);
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const b=ev.target.querySelector('button');b.disabled=true;m.className='';m.textContent='Envoi…';
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:sel.value==='perso'||sel.value==='officiel'?'autre':sel.value,texte:sel.value==='officiel'?'[Demande officielle] '+t.value:sel.value==='perso'&&pe.value.trim()?'Sujet : '+pe.value.trim()+'\n'+t.value:t.value,votant})}).then(r=>r.json());
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:sel.value==='perso'||sel.value==='officiel'?'autre':sel.value,texte:sel.value==='officiel'?'[Demande officielle] '+t.value:sel.value==='perso'&&pe.value.trim()?'Sujet : '+pe.value.trim()+'\n'+t.value:t.value,votant:votant()})}).then(r=>r.json());
   if(r.ok){m.className='ok';m.textContent='Merci, ton message est bien arrivé !';t.value='';document.getElementById('n').textContent='0'}else{m.className='err';m.textContent=r.erreur||'Erreur, réessaie.'}}
  catch{m.className='err';m.textContent='Pas de connexion, réessaie plus tard.'}b.disabled=false});
 </script>
