@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-28-b",
+   "titre": "Quiz du 28 décembre · n°2",
+   "questions": [
+    {
+     "q": "À partir de quelle année la nouvelle AMG Hammer de HWA doit-elle être produite ?",
+     "choix": [
+      "2027",
+      "2029",
+      "2028",
+      "2031"
+     ],
+     "bonne": 1,
+     "explication": "La production doit commencer en 2029, avec un V8 biturbo de 789 ch.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Quelle puissance développe la Ferrari 296 Speciale ?",
+     "choix": [
+      "880 ch",
+      "720 ch",
+      "1 050 ch",
+      "800 ch"
+     ],
+     "bonne": 0,
+     "explication": "Son V6 biturbo hybride atteint 880 ch, dont jusqu'à 180 ch électriques.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "En quelle année Michael Schumacher a-t-il commandé sa Bugatti EB110 Super Sport ?",
+     "choix": [
+      "1991",
+      "1997",
+      "2003",
+      "1994"
+     ],
+     "bonne": 3,
+     "explication": "Il l'a commandée neuve en 1994 et l'a gardée jusqu'en 2003.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "Combien de modèles Toyota veut-il équiper de sa conduite assistée par IA d'ici 2031 ?",
+     "choix": [
+      "5",
+      "10",
+      "15",
+      "25"
+     ],
+     "bonne": 2,
+     "explication": "Toyota vise 15 modèles d'ici 2031, avec un conducteur qui doit toujours surveiller la route.",
+     "date": "2026-12-24"
+    },
+    {
+     "q": "Combien de Lamborghini Temerario sont rappelées aux États-Unis ?",
+     "choix": [
+      "12",
+      "47",
+      "130",
+      "310"
+     ],
+     "bonne": 1,
+     "explication": "Le rappel vise 47 exemplaires, pour des raccords du circuit de carburant mal remontés.",
+     "date": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-a",
+   "titre": "Quiz du 28 décembre · n°1",
+   "questions": [
+    {
+     "q": "Quelle puissance cumulée Brabus annonce-t-il pour sa Bentley Continental GTC Speed ?",
+     "choix": [
+      "782 ch",
+      "1 001 ch",
+      "888 ch",
+      "650 ch"
+     ],
+     "bonne": 2,
+     "explication": "Le V8 biturbo et le moteur électrique donnent ensemble 888 ch et 1 100 Nm.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Quel super-héros inspire une édition spéciale de la Zeekr 001 ?",
+     "choix": [
+      "Batman",
+      "Superman",
+      "Spider-Man",
+      "Iron Man"
+     ],
+     "bonne": 0,
+     "explication": "L'édition Batman, noire à touches jaunes, doit être lancée en Chine le 8 janvier.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Combien d'Alpine A390 sont rappelées en France et ne doivent plus rouler ?",
+     "choix": [
+      "478",
+      "3 250",
+      "985",
+      "1 783"
+     ],
+     "bonne": 3,
+     "explication": "1 783 voitures sont concernées, à cause d'un défaut possible de l'onduleur des moteurs arrière.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "À combien passe le plafond du malus CO2 au 1er janvier 2027 ?",
+     "choix": [
+      "70 000 €",
+      "90 000 €",
+      "100 000 €",
+      "120 000 €"
+     ],
+     "bonne": 1,
+     "explication": "Le plafond est relevé de 80 000 à 90 000 €.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "À quel prix la borne Tesla Wall Connector est-elle vendue en France ?",
+     "choix": [
+      "390 €",
+      "890 €",
+      "570 €",
+      "1 150 €"
+     ],
+     "bonne": 2,
+     "explication": "Elle est vendue 570 €, mais elle est actuellement épuisée.",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
    "id": "2026-12-27-b",
    "titre": "Quiz du 27 décembre · n°2",
    "questions": [
