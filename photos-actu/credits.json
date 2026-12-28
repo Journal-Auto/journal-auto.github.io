@@ -42,5 +42,27 @@
  "2026-12-25-1": "newsroom.bugatti.com",
  "2026-12-26-1": "media.astonmartin.com",
  "2026-12-26-0": "newsroom.bugatti.com",
- "2026-12-27-0": "koenigsegg.com"
+ "2026-12-27-0": "koenigsegg.com",
+ "2026-12-28-0": "brabus.com",
+ "2026-12-28-3": "media.alpinecars.com",
+ "2026-12-27-2": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : 9yz, CC BY 4.0, via Wikimedia Commons"
+ },
+ "2026-12-27-3": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+ },
+ "2026-12-27-4": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : Bagnole55, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "2026-12-23-1": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo : Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "2026-12-28-1": {
+  "source": "commons.wikimedia.org",
+  "texte": "Photo (Zeekr 001 de série) : Zotyefan, CC BY-SA 4.0, via Wikimedia Commons"
+ }
 }
