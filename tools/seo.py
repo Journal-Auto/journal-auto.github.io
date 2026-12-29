@@ -266,6 +266,7 @@ pages["editions/"] = dates[0] if dates else ""
 
 # ---------------------------------------------------------------- une page par article (pour le partage)
 FIAB = (lire_json("fiabilite.json", {}) or {}).get("niveaux") or {}
+POURTOI = (lire_json("pourtoi.json", {}) or {}).get("textes") or {}
 FIAB_TXT = {"officiel": "✅ Officiel : annoncé par la marque ou l'organisme concerné", "plusieurs": "🟢 Confirmé par plusieurs médias",
             "rumeur": "🟠 Rumeur : information non confirmée", "un": "🔵 Rapporté par un seul média pour l'instant"}
 nb_art = 0
@@ -287,6 +288,7 @@ for ed in editions:
 <p><b>Ce qui se passe.</b> {e(it.get('quoi'))}</p>
 {f'<p><b>Chiffres clés.</b> {e(it["chiffres"])}</p>' if it.get('chiffres') else ''}
 {f'<p><b>Pourquoi ça compte.</b> {e(it["pourquoi"])}</p>' if it.get('pourquoi') else ''}
+{f'<p><b>👤 Ce que ça change pour toi.</b> {e(POURTOI[it["url"]])}</p>' if POURTOI.get(it.get("url") or "") else ''}
 <p class="muted">Source : {source(it)}</p>
 </div>
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="../editions/{d}.html">Toute l’édition du {date_fr(d)}</a>

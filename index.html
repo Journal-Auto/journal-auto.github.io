@@ -329,6 +329,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 .stars button[aria-pressed=true]{color:#f5b301}
 .top-m{list-style:none;margin:0;padding:0;display:grid;gap:8px}.top-m li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
 .top-m .rk{font:italic 900 1.6rem var(--f-display);color:var(--accent);min-width:1.4em}.top-m h4{margin:0 0 2px;font-size:1rem}.top-m small{color:#f5b301}.top-m .off{color:var(--line)}
+dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px solid var(--accent);padding:6px 10px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -492,7 +493,7 @@ function edition(){
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
   <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span>${fiab(it)}<h4>${e(it.titre)}</h4>
-  <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
+  <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="articles/${e(x.date)}-${slugS(it.titre)}.html" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
  ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
@@ -516,6 +517,7 @@ document.addEventListener('click',ev=>{const c=ev.target.closest('.b-cal');if(c)
 let FIAB={};const OFF=/(^|\.)(lamborghini|bugatti|koenigsegg|pagani|ferrari|maserati|mclaren\.press|astonmartin|bentleymedia|rolls-roycemotorcars|mercedes-benz|bmwgroup|porsche|audi-mediacenter|volkswagen-newsroom|renault|renaultgroup|alpinecars|stellantis|peugeot|nissannews|rimac-automobili|rimac-newsroom|tesla|bmw-m)\.(com|fr|press)$/;
 const FL={officiel:['✅','Officiel','Annoncé par la marque ou l\'organisme concerné'],plusieurs:['🟢','Plusieurs médias','Confirmé par au moins deux médias indépendants'],un:['🔵','Un média','Rapporté par un seul média pour l\'instant'],rumeur:['🟠','Rumeur','Information non confirmée']};
 function fiab(it){let n=FIAB[it.url];if(!n){try{n=OFF.test(new URL(it.url).hostname)?'officiel':'un'}catch{n='un'}}const L=FL[n]||FL.un;return `<span class="fiab f-${n}" title="${e(L[2])}">${L[0]} ${L[1]}</span>`}
+let PT={};fetch('pourtoi.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{PT=j.textes||{};if(D.editions.length&&(!location.hash||location.hash==='#'))edition()}).catch(()=>{});
 fetch('fiabilite.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{FIAB=j.niveaux||{};if(D.editions.length&&(!location.hash||location.hash==='#'))edition()}).catch(()=>{});
 // Depuis ta dernière visite : ce qui a changé dans les sujets suivis.
 const VJ=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
