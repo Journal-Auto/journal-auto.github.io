@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rappels de voitures en cours · Journal auto</title>
+<meta name="description" content="Les derniers rappels officiels de voitures, motos et scooters en France : modèle concerné, risque, que faire, lien vers la fiche officielle RappelConso.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#E9EBEE;--panel:#fff;--fg:#111317;--muted:#59606A;--accent:#D50000}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D0F;--panel:#17191D;--fg:#ECEEF1;--muted:#A3A9B2}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Saira",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.box{background:var(--panel);border-radius:14px;padding:6px 22px 18px;margin-top:16px}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.15}
+h1{font-size:34px;margin:8px 0 0} h2{font-size:22px;margin:22px 0 6px;color:var(--accent)}
+a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select,textarea,#perso{margin-top:8px;width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 40%,transparent);border-radius:10px;padding:10px 12px}
+textarea{min-height:140px;resize:vertical}
+.envoyer{margin-top:14px;font:italic 800 1rem "Saira Condensed",sans-serif;text-transform:uppercase;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+.envoyer:disabled{opacity:.6}
+.ok{background:color-mix(in srgb,#1a9c55 15%,var(--panel));border-left:4px solid #1a9c55;padding:10px 14px;border-radius:8px}
+.err{color:var(--accent);font-weight:600}
+.compte{color:var(--muted);font-size:13px;text-align:right}
+.cor{border-top:1px solid color-mix(in srgb,var(--muted) 30%,transparent);padding:12px 0}.cor:first-of-type{border:0}.cor b{display:block}.av{text-decoration:line-through;color:var(--muted)}.ap{font-weight:600}
+.rp{border-top:1px solid color-mix(in srgb,var(--muted) 30%,transparent);padding:14px 0}.rp:first-child{border:0}
+.rp h3{margin:2px 0 4px;font-family:"Saira Condensed",sans-serif;font-size:21px;line-height:1.15;text-transform:capitalize}
+.rk{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.filtres{display:flex;gap:8px;flex-wrap:wrap}.filtres select,.filtres input{flex:1 1 180px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--muted) 40%,transparent);background:var(--bg);color:var(--fg)}
+details summary{cursor:pointer;color:var(--accent);font-weight:600}
+</style>
+</head>
+<body><main>
+<p><a href="./">← Retour au Journal auto</a></p>
+<h1>Rappels de voitures en cours</h1>
+<div class="box">
+<p>Les derniers rappels officiels de voitures, motos et scooters vendus en France, mis à jour automatiquement à chaque visite depuis le site du gouvernement <a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener">RappelConso</a>.</p>
+<p><b>Ta voiture est concernée ?</b> Le constructeur doit t'écrire. Tu peux aussi vérifier avec ton numéro de série (VIN, sur la carte grise, case E) sur le site de la marque ou chez un concessionnaire. La réparation d'un rappel est gratuite.</p>
+<div class="filtres"><select id="marque" aria-label="Marque"><option value="">Toutes les marques</option></select><input id="q" type="search" placeholder="Chercher un modèle (ex. : Clio)" aria-label="Chercher un modèle"></div>
+</div>
+<div class="box" id="liste"><p class="muted">Chargement des rappels…</p></div>
+<p class="muted">Source : RappelConso, ministère de l'Économie (données ouvertes, Licence Ouverte Etalab). Le Journal auto affiche ces fiches telles quelles ; seule la fiche officielle fait foi.</p>
+<p class="muted"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="contact.html"><b>Contact</b></a></p>
+</main>
+<script>
+const e=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const maj=t=>{t=String(t||'').trim();return t?t[0].toUpperCase()+t.slice(1):''};
+const fd=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const API='https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records';
+const W='sous_categorie_produit="automobiles, motos, scooters"';
+let R=[];
+async function charge(){const m=document.getElementById('marque').value,q=document.getElementById('q').value.trim().replace(/"/g,'');
+ let w=W;if(m)w+=' AND marque_produit="'+m.replace(/"/g,'')+'"';if(q)w+=' AND (search(libelle,"'+q+'") OR search(modeles_ou_references,"'+q+'"))';
+ const u=API+'?'+new URLSearchParams({where:w,order_by:'date_publication desc',limit:'40',select:'date_publication,marque_produit,libelle,modeles_ou_references,risques_encourus,motif_rappel,conduites_a_tenir_par_le_consommateur,lien_vers_la_fiche_rappel,date_debut_commercialisation,date_date_fin_commercialisation'});
+ const L=document.getElementById('liste');
+ try{const d=await fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});R=d.results||[];
+  L.innerHTML=R.length?R.map(r=>`<div class="rp"><span class="rk">⚠️ ${e(maj(r.risques_encourus||'risque'))}</span> <span class="muted">${fd(r.date_publication)}</span>
+<h3>${e(r.marque_produit)} · ${e(String(r.libelle||'').replace(/\s*(voiture particulière|fourgonnette à passagers|motocyclette)\s*$/i,''))}</h3>
+<p>${e(maj(r.motif_rappel).slice(0,260))}${String(r.motif_rappel||'').length>260?'…':''}</p>
+${r.conduites_a_tenir_par_le_consommateur?`<p><b>Que faire :</b> ${e(maj(String(r.conduites_a_tenir_par_le_consommateur).split('|').join(', ')))}</p>`:''}
+${/^https:\/\/rappel\.conso\.gouv\.fr\//.test(r.lien_vers_la_fiche_rappel||'')?`<p><a href="${e(r.lien_vers_la_fiche_rappel)}" target="_blank" rel="noopener">Voir la fiche officielle</a></p>`:''}</div>`).join(''):'<p>Aucun rappel trouvé pour cette recherche.</p>'}
+ catch{L.innerHTML='<p>Impossible de charger les rappels pour le moment. Réessaie plus tard ou va sur <a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener">rappel.conso.gouv.fr</a>.</p>'}}
+fetch(API+'?'+new URLSearchParams({where:W,select:'marque_produit,count(*) as n',group_by:'marque_produit',order_by:'n desc',limit:'60'})).then(r=>r.json()).then(d=>{
+ const s=document.getElementById('marque');(d.results||[]).map(x=>x.marque_produit).filter(Boolean).sort().forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=maj(m);s.appendChild(o)})}).catch(()=>{});
+let tq;document.getElementById('q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(charge,400)});document.getElementById('marque').addEventListener('change',charge);
+charge();
+</script>
+</body>
+</html>
