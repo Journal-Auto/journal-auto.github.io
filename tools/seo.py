@@ -176,6 +176,39 @@ liste = sorted(man_h.items(), key=lambda kv: (kv[1]["marque"].lower(), kv[1]["no
 corps = "<h1>Fiches techniques des hypercars</h1>\n<p>Puissance, 0 à 100 km/h, prix et nombre d'exemplaires des hypercars et voitures d'exception suivies par le " + NOM + ".</p>\n<div class=\"box\"><ul class=\"l\">" + \
     "".join(f'<li><a href="{e(sl)}.html">{e(m["nom"])}</a></li>' for sl, m in liste) + "</ul></div>"
 maj_h = max([m["maj"] for m in man_h.values() if m.get("maj")] or [""])
+def _ch(t):
+    t = str(t or "").replace("\u202f", " ").replace("\xa0", " ")
+    vals = []
+    for m in re.finditer(r"(\d[\d ]{0,6})\s*(ch|hp|bhp)\b", t):
+        v = int(m.group(1).replace(" ", ""))
+        vals.append(round(v * 1.014) if m.group(2) != "ch" else v)
+    return max(vals) if vals else None
+def _nb(t):
+    m = re.match(r"\s*(\d[\d ]*)", str(t or "").replace("\u202f", " "))
+    return int(m.group(1).replace(" ", "")) if m else None
+def _prix(t):
+    t = str(t or "").replace("\u202f", " ")
+    m = re.search(r"(\d+(?:,\d+)?)\s*millions?", t)
+    if m:
+        v = float(m.group(1).replace(",", ".")) * 1e6
+    else:
+        m = re.search(r"(\d[\d ]{2,})\s*€", t)
+        v = float(m.group(1).replace(" ", "")) if m else None
+    if v and "dollar" in t and "€" not in t and "euro" not in t:
+        v *= 0.92
+    return v
+cl = []
+for f in fiches:
+    nom = "%s %s" % (f["marque"], f["modele"])
+    cl.append({"nom": nom, "sl": slug(nom), "ch": _ch(f.get("puissance")), "p": f.get("puissance"), "nb": _nb(f.get("exemplaires")), "ex": f.get("exemplaires"), "prix": _prix(f.get("prix")), "px": f.get("prix")})
+def _top(cle, aff, rev=True):
+    L = sorted([x for x in cl if x[cle]], key=lambda x: x[cle], reverse=rev)[:5]
+    return "".join(f'<li><a href="{e(x["sl"])}.html">{e(x["nom"])}</a> <span class="muted">· {e(x[aff])}</span></li>' for x in L)
+classements = f"""<h2 id="classements">🏆 Les classements</h2>
+<div class="box"><h2>Les plus puissantes</h2><ol class="l">{_top("ch", "p")}</ol></div>
+<div class="box"><h2>Les plus rares</h2><ol class="l">{_top("nb", "ex", False)}</ol></div>
+<div class="box"><h2>Les plus chères</h2><ol class="l">{_top("prix", "px")}</ol><p class="muted">Seulement les fiches dont le prix est connu. Prix en dollars convertis à titre indicatif.</p></div>"""
+corps = corps.replace('<div class="box"><ul class="l">', classements + '\n<h2>Toutes les fiches</h2>\n<div class="box"><ul class="l">', 1)
 ecrire("hypercars/index.html", page("hypercars/index.html", "Fiches techniques des hypercars : puissance, prix, exemplaires · " + NOM,
                                     "Les fiches techniques des hypercars : Bugatti, Lamborghini, Rimac, Koenigsegg… Puissance, 0 à 100 km/h, prix et exemplaires.", corps))
 for sl, m in man_h.items():

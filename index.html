@@ -236,6 +236,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .f-officiel{color:#1a7f37;border-color:#1a7f37}.f-plusieurs{color:#1a7f37;border-color:color-mix(in srgb,#1a7f37 50%,transparent)}.f-rumeur{color:#b35900;border-color:#b35900}
 .depuis{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);padding:12px 18px;margin:0 0 18px}.depuis h3{margin:0 0 6px;font:italic 800 1.1rem var(--f-display);text-transform:uppercase}.depuis h3 small{font:inherit;font-size:.8em;color:var(--muted);text-transform:none}
 .depuis ul{margin:0;padding-left:18px}.depuis li{margin:4px 0}.depuis a{color:inherit}.btn-art{margin-top:10px}
+.b-cal,.b-ecoute{margin-top:10px;font:italic 800 .9rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border:1.5px solid var(--accent);background:transparent;color:var(--accent-txt,var(--accent));cursor:pointer;border-radius:999px}.b-cal:hover,.b-ecoute:hover{background:var(--accent);color:#fff}
 .plus-actus{display:block;margin:14px auto 0;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:11px 20px;cursor:pointer}
 /* Décors de saison (changent tout seuls selon la date) */
 html[data-saison]:not([data-marque]){--accent:var(--s1)}
@@ -391,6 +392,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
  <section class="view" id="v-fiches" hidden>
   <h2>Fiches hypercars</h2>
   <p class="lead">Les chiffres clés des modèles d'exception croisés dans le journal. « Non communiqué » veut dire que la source ne donne pas l'info.</p>
+  <p><a class="b-cal" style="display:inline-block;text-decoration:none" href="hypercars/#classements">🏆 Voir les classements : plus puissantes, plus rares, plus chères</a></p>
   <div class="cmp" id="cmp"><h3 class="sec-t">Comparer 2 hypercars</h3><div class="cmp-sel"><select id="cmp-a" aria-label="Première voiture"></select><span class="vs" aria-hidden="true"><b>VS</b></span><select id="cmp-b" aria-label="Deuxième voiture"></select></div><div id="cmp-box"></div></div>
   <div class="filtres" id="fi-filtres"></div><div class="cards" id="fi-list"></div>
  </section>
@@ -484,7 +486,7 @@ function edition(){
  if(!x){$('edition').innerHTML='<p class="vide">Aucune édition pour le moment.</p>';return}
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
  const tous=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));const lim=+RG().n||0;const coupe=lim>1&&!plusActus&&!actif()&&!$('q').value.trim()&&tous.length>lim;const its=coupe?tous.slice(0,lim):tous;
- $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2><p class="ia">🤖 Résumé chaque matin par une IA à partir des sources citées. <a href="contact.html#erreur">Signaler une erreur</a> · <a href="corrections.html">Corrections</a></p></div>
+ $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2><p class="ia">🤖 Résumé chaque matin par une IA à partir des sources citées. <a href="contact.html#erreur">Signaler une erreur</a> · <a href="corrections.html">Corrections</a></p>${'speechSynthesis' in window?`<button class="b-ecoute" type="button" id="b-ecoute" data-d="${e(x.date)}">🔊 Écouter le journal (2 min)</button>`:''}</div>
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
@@ -495,6 +497,20 @@ function edition(){
  ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
 }
 let suiviTout=false;
+// Agenda : ajouter une date à son calendrier (fichier .ics, sans compte).
+function ics(b){const d=b.dataset.cal.replace(/-/g,''),f=b.dataset.fin||b.dataset.cal,n=new Date(f+'T12:00:00Z');n.setUTCDate(n.getUTCDate()+1);const fin=n.toISOString().slice(0,10).replace(/-/g,'');
+ const x=t=>String(t).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');
+ const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Journal auto//FR','BEGIN:VEVENT','UID:'+d+'-'+slugS(b.dataset.t)+'@journal-auto.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+fin,'SUMMARY:'+x(b.dataset.t),b.dataset.l?'LOCATION:'+x(b.dataset.l):'','DESCRIPTION:'+x('Journal auto · '+(b.dataset.u||'https://journal-auto.github.io/#agenda')),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download=slugS(b.dataset.t)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+// Écouter le journal : lecture vocale du navigateur (rien n'est envoyé).
+function ecoute(b){const S=speechSynthesis;if(S.speaking){S.cancel();b.textContent='🔊 Écouter le journal (2 min)';return}
+ const x=D.editions.find(y=>y.date===b.dataset.d);if(!x)return;
+ const txt=['Journal auto du '+fd(x.date)+'.',...(x.essentiel||[]).length?['L\'essentiel.',...x.essentiel]:[],...(x.items||[]).filter(okIt).map(it=>it.titre+'. '+it.quoi+(it.pourquoi?' '+it.pourquoi:'')),'C\'était le Journal auto. À demain !'];
+ const v=S.getVoices().find(v=>/^fr(-|_)FR/i.test(v.lang))||S.getVoices().find(v=>/^fr/i.test(v.lang));
+ txt.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t.replace(/(\d) (\d{3})/g,'$1$2'));u.lang='fr-FR';if(v)u.voice=v;u.rate=1.05;if(i===txt.length-1)u.onend=()=>{b.textContent='🔊 Écouter le journal (2 min)'};S.speak(u)});
+ b.textContent='⏹ Arrêter la lecture'}
+document.addEventListener('click',ev=>{const c=ev.target.closest('.b-cal');if(c)ics(c);if(ev.target.id==='b-ecoute')ecoute(ev.target)});
+
 // Indice de fiabilité (fiabilite.json, rempli par la relecture du matin ; à part de data.json qui est réécrit chaque matin).
 let FIAB={};const OFF=/(^|\.)(lamborghini|bugatti|koenigsegg|pagani|ferrari|maserati|mclaren\.press|astonmartin|bentleymedia|rolls-roycemotorcars|mercedes-benz|bmwgroup|porsche|audi-mediacenter|volkswagen-newsroom|renault|renaultgroup|alpinecars|stellantis|peugeot|nissannews|rimac-automobili|rimac-newsroom|tesla|bmw-m)\.(com|fr|press)$/;
 const FL={officiel:['✅','Officiel','Annoncé par la marque ou l\'organisme concerné'],plusieurs:['🟢','Plusieurs médias','Confirmé par au moins deux médias indépendants'],un:['🔵','Un média','Rapporté par un seul média pour l\'instant'],rumeur:['🟠','Rumeur','Information non confirmée']};
@@ -532,7 +548,7 @@ function agenda(){
  const L=D.agenda.filter(a=>(a.fin||a.date||'')>=auj);
  $('ag-list').innerHTML=L.map(a=>{const p=P(a.date);return `<div class="ag"><div class="d"><b>${p?p.getDate():'?'}</b><span>${p?p.toLocaleDateString('fr-FR',{month:'short'}):''}</span></div><div>
  <span class="chip nouveautes">${e(a.type||a.marque||'')}</span><h4>${e(a.titre)}</h4>${a.fin&&a.fin!==a.date?`<p class="quand">Jusqu'au ${fd(a.fin)}</p>`:`<p class="quand">${fd(a.date)}</p>`}
- ${a.lieu?`<p>${e(a.lieu)}</p>`:''}${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${src(a)}</p></div></div>`}).join('')||'<p class="vide">Aucune date à venir pour le moment.</p>';
+ ${a.lieu?`<p>${e(a.lieu)}</p>`:''}${a.details?`<p>${e(a.details)}</p>`:''}<p class="src">${src(a)}</p><button class="b-cal" type="button" data-cal="${e(a.date||'')}" data-fin="${e(a.fin||'')}" data-t="${e(a.titre)}" data-l="${e(a.lieu||'')}" data-u="${e(a.url||'')}">📅 Ajouter à mon calendrier</button></div></div>`}).join('')||'<p class="vide">Aucune date à venir pour le moment.</p>';
 }
 function fiches(){
  cmp();
