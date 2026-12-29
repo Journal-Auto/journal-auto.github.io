@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-29-b",
+   "titre": "Quiz du 29 décembre · n°2",
+   "questions": [
+    {
+     "q": "Avec quel créateur Brabus signe-t-il sa Bentley Continental GTC Speed unique ?",
+     "choix": [
+      "Giorgio Armani",
+      "Paul Smith",
+      "Elie Saab",
+      "Virgil Abloh"
+     ],
+     "bonne": 2,
+     "explication": "Cette Bentley vert profond complète le trio Brabus x Elie Saab, après un G 63 et un Cullinan.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Quel pays autorise la conduite assistée de Tesla depuis le 22 décembre ?",
+     "choix": [
+      "L'Allemagne",
+      "La France",
+      "L'Espagne",
+      "La Belgique"
+     ],
+     "bonne": 0,
+     "explication": "L'Allemagne l'autorise, à 99 € par mois, sur les Tesla équipées du matériel HW4.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Quelle puissance développe l'Aston Martin Valhalla ?",
+     "choix": [
+      "812 ch",
+      "950 ch",
+      "1 160 ch",
+      "1 065 ch"
+     ],
+     "bonne": 3,
+     "explication": "Son V8 biturbo et ses trois moteurs électriques donnent 1 065 ch.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Combien de voitures électriques ont été immatriculées dans l'UE sur onze mois en 2026 ?",
+     "choix": [
+      "1,66 million",
+      "2,52 millions",
+      "3,40 millions",
+      "4,15 millions"
+     ],
+     "bonne": 1,
+     "explication": "L'UE en compte 2,52 millions, contre 1,66 million un an plus tôt.",
+     "date": "2026-12-25"
+    },
+    {
+     "q": "À partir de quel prix la Volkswagen ID. Tiguan est-elle proposée ?",
+     "choix": [
+      "34 990 €",
+      "38 450 €",
+      "42 695 €",
+      "49 900 €"
+     ],
+     "bonne": 2,
+     "explication": "Elle démarre à 42 695 €, avec des batteries de 58 ou 77 kWh.",
+     "date": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-a",
+   "titre": "Quiz du 29 décembre · n°1",
+   "questions": [
+    {
+     "q": "En combien de temps la Koenigsegg Sadair's Spear a-t-elle bouclé le circuit de Top Gear ?",
+     "choix": [
+      "1 min 05,2 s",
+      "1 min 08,8 s",
+      "1 min 09,6 s",
+      "1 min 12,4 s"
+     ],
+     "bonne": 1,
+     "explication": "Avec 1 min 08,8 s, elle bat de 0,8 s l'Aston Martin Valkyrie.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Dans quel pays Ferrari a-t-il déposé le dessin d'une mystérieuse hypercar ?",
+     "choix": [
+      "Au Japon",
+      "En Suisse",
+      "En Inde",
+      "Au Vietnam"
+     ],
+     "bonne": 3,
+     "explication": "Le dessin a été déposé au Vietnam, et un brevet américain l'accompagne ; Ferrari n'a rien confirmé.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Quelle chimie de batterie adopte la Renault Mégane E-Tech restylée ?",
+     "choix": [
+      "LFP",
+      "NMC",
+      "Sodium-ion",
+      "NCA"
+     ],
+     "bonne": 0,
+     "explication": "Elle passe au LFP, moins cher que le NMC, avec une batterie de 67 kWh.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Dans quelle usine française Stellantis arrêtera-t-il l'assemblage après 2028 ?",
+     "choix": [
+      "Mulhouse",
+      "Sochaux",
+      "Poissy",
+      "Rennes"
+     ],
+     "bonne": 2,
+     "explication": "L'assemblage doit s'arrêter à Poissy après 2028, dans un plan de réduction des capacités en Europe.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Sur quel circuit la BMW M3 électrique a-t-elle bouclé un tour en 2:04,66 ?",
+     "choix": [
+      "Spa-Francorchamps",
+      "Paul Ricard",
+      "Monza",
+      "Magny-Cours"
+     ],
+     "bonne": 1,
+     "explication": "C'est au circuit Paul Ricard, avec des pneus Pirelli en option, contre 2:05,30 pour la M4 GT4 EVO.",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
    "id": "2026-12-28-b",
    "titre": "Quiz du 28 décembre · n°2",
    "questions": [
