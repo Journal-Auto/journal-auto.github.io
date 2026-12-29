@@ -9,6 +9,11 @@
   "marque": "Aston Martin",
   "nom": "Aston Martin Valhalla"
  },
+ "bentley-continental-gtc-speed-par-brabus-900-elie-saab": {
+  "maj": "2026-12-28",
+  "marque": "Bentley",
+  "nom": "Bentley Continental GTC Speed par Brabus (« 900 Elie Saab »)"
+ },
  "bugatti-eb110-super-sport-ex-michael-schumacher": {
   "maj": "2026-12-25",
   "marque": "Bugatti",
@@ -45,7 +50,7 @@
   "nom": "Koenigsegg Jesko Attack (châssis 7270, Viola Thirty)"
  },
  "koenigsegg-sadair-s-spear-dont-l-exemplaire-ragnarok": {
-  "maj": "2026-12-21",
+  "maj": "2026-12-29",
   "marque": "Koenigsegg",
   "nom": "Koenigsegg Sadair's Spear (dont l'exemplaire « Ragnarok »)"
  },

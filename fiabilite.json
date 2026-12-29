@@ -1,0 +1,6 @@
+{
+ "_note": "Niveau de fiabilité de chaque info, par adresse de la source : officiel (communiqué de la marque ou de l'organisme), plusieurs (confirmé par au moins deux médias indépendants), rumeur. Une source absente d'ici = un seul média. Rempli par la relecture du matin.",
+ "niveaux": {
+  "https://france.nissannews.com/fr-FR/releases/nissan-devoile-la-nouvelle-skyline-et-perpetue-lesprit-gt": "officiel"
+ }
+}

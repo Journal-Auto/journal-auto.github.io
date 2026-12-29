@@ -93,7 +93,7 @@ def page(chemin, titre, description, corps, jsonld=None, image=None):
     prof = chemin.count("/")
     rac = "../" * prof or "./"
     url = SITE_URL + (chemin[:-10] if chemin.endswith("index.html") else chemin)
-    img = SITE_URL + (image or "icon-512.png")
+    img = SITE_URL + (image or "og.jpg")
     ld = ('<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/")) if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -230,6 +230,42 @@ ecrire("editions/index.html", page("editions/index.html", "Archives : toutes les
 for d in dates:
     pages["editions/%s.html" % d] = d
 pages["editions/"] = dates[0] if dates else ""
+
+# ---------------------------------------------------------------- une page par article (pour le partage)
+FIAB = (lire_json("fiabilite.json", {}) or {}).get("niveaux") or {}
+FIAB_TXT = {"officiel": "✅ Officiel : annoncé par la marque ou l'organisme concerné", "plusieurs": "🟢 Confirmé par plusieurs médias",
+            "rumeur": "🟠 Rumeur : information non confirmée", "un": "🔵 Rapporté par un seul média pour l'instant"}
+nb_art = 0
+for ed in editions:
+    d = ed["date"]
+    for it in ed.get("items") or []:
+        if not isinstance(it, dict) or not it.get("titre"):
+            continue
+        sl = "%s-%s" % (d, slug(it["titre"]))
+        ph = it.get("photo") if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9a-z-]{1,30}\.jpg", it.get("photo") or "") and os.path.exists(os.path.join(SITE, it.get("photo"))) else None
+        cred = re.sub(r"^Photos?\s*:\s*", "", str(it.get("credit") or ""), flags=re.I)
+        niv = FIAB.get(it.get("url") or "", "un")
+        desc = (it.get("quoi") or it["titre"])[:300]
+        corps = f"""<span class="chip">{e(RUB.get(it.get('rubrique'), it.get('rubrique') or ''))}</span>
+<h1>{e(it['titre'])}</h1>
+<p class="muted">{date_fr(d)} · {e(FIAB_TXT.get(niv, FIAB_TXT['un']))}</p>
+{f'<img src="../{e(ph)}" alt="{e(it["titre"])}"><p class="muted">Photo d’illustration{(" · " + e(cred)) if cred else ""}</p>' if ph else ''}
+<div class="box">
+<p><b>Ce qui se passe.</b> {e(it.get('quoi'))}</p>
+{f'<p><b>Chiffres clés.</b> {e(it["chiffres"])}</p>' if it.get('chiffres') else ''}
+{f'<p><b>Pourquoi ça compte.</b> {e(it["pourquoi"])}</p>' if it.get('pourquoi') else ''}
+<p class="muted">Source : {source(it)}</p>
+</div>
+<a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="../editions/{d}.html">Toute l’édition du {date_fr(d)}</a>
+<p class="muted">Résumé par une IA à partir de la source citée. <a href="../contact.html#erreur">Signaler une erreur</a> · <a href="../corrections.html">Corrections</a></p>"""
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": it["titre"][:110], "datePublished": d, "dateModified": d,
+              "inLanguage": "fr", "description": desc, "mainEntityOfPage": SITE_URL + "articles/" + sl + ".html",
+              "author": {"@type": "Organization", "name": NOM, "url": SITE_URL}, "publisher": {"@type": "Organization", "name": NOM, "url": SITE_URL},
+              "image": [SITE_URL + (ph or "og.jpg")]}
+        ecrire("articles/%s.html" % sl, page("articles/%s.html" % sl, "%s · %s" % (it["titre"], NOM), desc, corps, ld, ph or "og.jpg"))
+        pages["articles/%s.html" % sl] = d
+        nb_art += 1
+print("articles :", nb_art)
 
 # ---------------------------------------------------------------- sujets suivis : une page par sujet
 STOP = set("avec dans pour plus sans entre leur leurs cette cela elle elles nouvelle nouveau nouveaux premier première premières premiers depuis avant après sous chez vers suivi".split())

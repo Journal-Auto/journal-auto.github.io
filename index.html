@@ -232,6 +232,10 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .rg-bas .ok{background:var(--accent);border-color:var(--accent);color:#fff}
 .ed-h .ia{margin:8px 0 0;font-size:.88rem;color:var(--muted)}.ed-h .ia a{color:var(--accent-txt,var(--accent));font-weight:600}
 .t-lien{color:inherit;text-decoration:none}.t-lien:hover{text-decoration:underline}.t-lien::after{content:" →";color:var(--accent)}
+.fiab{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle;cursor:help}
+.f-officiel{color:#1a7f37;border-color:#1a7f37}.f-plusieurs{color:#1a7f37;border-color:color-mix(in srgb,#1a7f37 50%,transparent)}.f-rumeur{color:#b35900;border-color:#b35900}
+.depuis{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);padding:12px 18px;margin:0 0 18px}.depuis h3{margin:0 0 6px;font:italic 800 1.1rem var(--f-display);text-transform:uppercase}.depuis h3 small{font:inherit;font-size:.8em;color:var(--muted);text-transform:none}
+.depuis ul{margin:0;padding-left:18px}.depuis li{margin:4px 0}.depuis a{color:inherit}.btn-art{margin-top:10px}
 .plus-actus{display:block;margin:14px auto 0;font:italic 800 .95rem var(--f-display);text-transform:uppercase;color:#fff;background:var(--accent);border:0;padding:11px 20px;cursor:pointer}
 /* Décors de saison (changent tout seuls selon la date) */
 html[data-saison]:not([data-marque]){--accent:var(--s1)}
@@ -365,6 +369,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
   </aside>
   <main>
    <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
+   <div class="depuis" id="depuis" hidden></div>
    <div id="edition"></div>
    <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="btn-share" type="button" data-share="anec"></button></div></div>
    <div class="hist" id="hist" hidden></div>
@@ -483,13 +488,28 @@ function edition(){
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
-  <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
+  <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span>${fiab(it)}<h4>${e(it.titre)}</h4>
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}</dl>
-  <p class="src">Source : ${src(it)}</p></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
+  <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="articles/${e(x.date)}-${slugS(it.titre)}.html" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
  ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
 }
 let suiviTout=false;
+// Indice de fiabilité (fiabilite.json, rempli par la relecture du matin ; à part de data.json qui est réécrit chaque matin).
+let FIAB={};const OFF=/(^|\.)(lamborghini|bugatti|koenigsegg|pagani|ferrari|maserati|mclaren\.press|astonmartin|bentleymedia|rolls-roycemotorcars|mercedes-benz|bmwgroup|porsche|audi-mediacenter|volkswagen-newsroom|renault|renaultgroup|alpinecars|stellantis|peugeot|nissannews|rimac-automobili|rimac-newsroom|tesla|bmw-m)\.(com|fr|press)$/;
+const FL={officiel:['✅','Officiel','Annoncé par la marque ou l\'organisme concerné'],plusieurs:['🟢','Plusieurs médias','Confirmé par au moins deux médias indépendants'],un:['🔵','Un média','Rapporté par un seul média pour l\'instant'],rumeur:['🟠','Rumeur','Information non confirmée']};
+function fiab(it){let n=FIAB[it.url];if(!n){try{n=OFF.test(new URL(it.url).hostname)?'officiel':'un'}catch{n='un'}}const L=FL[n]||FL.un;return `<span class="fiab f-${n}" title="${e(L[2])}">${L[0]} ${L[1]}</span>`}
+fetch('fiabilite.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{FIAB=j.niveaux||{};if(D.editions.length&&(!location.hash||location.hash==='#'))edition()}).catch(()=>{});
+// Depuis ta dernière visite : ce qui a changé dans les sujets suivis.
+const VJ=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
+(()=>{try{const v=localStorage.getItem('ja-visite');if(v!==VJ){if(v)localStorage.setItem('ja-visite-prec',v);localStorage.setItem('ja-visite',VJ)}}catch{}})();
+function depuis(){const box=$('depuis');if(!box)return;const prec=LS.get('ja-visite-prec',null)||(()=>{try{return localStorage.getItem('ja-visite-prec')}catch{return null}})();
+ if(!prec||!D.suivi){box.hidden=true;return}
+ const L=[];for(const t of D.suivi)for(const n of t.entrees||[])if(n.date>prec)L.push([n.date,t,n]);L.sort((a,b)=>b[0].localeCompare(a[0]));
+ const vus=new Set(),U=L.filter(([,t])=>!vus.has(t.sujet)&&vus.add(t.sujet));
+ if(!U.length){box.hidden=true;return}
+ box.hidden=false;box.innerHTML=`<h3>🔄 Depuis ta dernière visite <small>(${court(prec)})</small></h3><ul>${U.slice(0,3).map(([d,t,n])=>`<li><a href="sujets/${slugS(t.sujet)}.html"><b>${e(t.sujet)}</b></a> : ${e(n.texte.split(' À suivre')[0].slice(0,100))}${n.texte.split(' À suivre')[0].length>100?'…':''}</li>`).join('')}</ul>${U.length>3?`<p class="msg">+ ${U.length-3} autre${U.length-3>1?'s':''} sujet${U.length-3>1?'s':''} mis à jour · <a href="sujets/">tous les sujets</a></p>`:''}`}
+
 const slugS=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'page';
 function suivi(){
  const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' '))));
@@ -497,7 +517,7 @@ function suivi(){
  const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span><h4><a class="t-lien" href="sujets/${slugS(t.sujet)}.html">${e(t.sujet)}</a></h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
  if(!tout)$('suivi').insertAdjacentHTML('beforeend',`<button class="plus-actus" type="button" id="b-suivi">Voir les ${L.length-4} autres sujets</button>`);
 }
-function journal(){const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
+function journal(){depuis();const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
 
 const parisJour=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
 const dimanche=()=>new Date().toLocaleDateString('en-US',{timeZone:'Europe/Paris',weekday:'short'})==='Sun';
@@ -783,8 +803,10 @@ function alerte(m){const d=document.createElement('div');d.textContent=m;d.style
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-share]');if(!b)return;
  if(b.dataset.share==='anec')partager('L\'anecdote auto du jour',($('anec-t').textContent||'')+' · Lu sur le Journal auto :');
  else if(b.dataset.share==='clt')partager('Classement du quiz auto',b.dataset.txt||'');
+ else if(b.dataset.share==='art'){const url='https://journal-auto.github.io/'+b.dataset.u;if(navigator.share){navigator.share({title:b.dataset.t,text:b.dataset.t+' · Journal auto',url}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>alerte('Lien de l\'article copié !')).catch(()=>prompt('Copie ce lien :',url))}
  else{const sc=b.closest('.score');partager('Quiz auto','J\'ai fait '+(sc&&sc.querySelector('b')?sc.querySelector('b').textContent:'')+' au quiz du Journal auto. Tu fais mieux ?')}});
 const IC=SHARE_IC;const an=document.querySelector('[data-share="anec"]');if(an)an.innerHTML=IC+'Partager';
+new MutationObserver(()=>document.querySelectorAll('.btn-art:not([data-ic])').forEach(b=>{b.dataset.ic=1;b.innerHTML=IC+'Partager l\'article'})).observe(document.getElementById('edition'),{childList:true,subtree:true});
 const qz=$('qz-box');if(qz)new MutationObserver(()=>{qz.querySelectorAll('.score').forEach(sc=>{if(!sc.querySelector('[data-share]')){const b=document.createElement('button');b.type='button';b.className='btn-share';b.dataset.share='quiz';b.innerHTML=IC+'Partager mon score';sc.appendChild(b)}})}).observe(qz,{childList:true,subtree:true});
 }
 </script>
