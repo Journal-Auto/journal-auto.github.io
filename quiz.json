@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-30-b",
+   "titre": "Quiz du 30 décembre · n°2",
+   "questions": [
+    {
+     "q": "Quelle voiture la Koenigsegg Sadair's Spear a-t-elle détrônée sur le circuit de Top Gear ?",
+     "choix": [
+      "Ferrari SF90 XX",
+      "McLaren Senna",
+      "Aston Martin Valkyrie",
+      "Pagani Huayra R"
+     ],
+     "bonne": 2,
+     "explication": "La Valkyrie avait tourné en 1 min 09,6 s, soit 0,8 s de plus que la Sadair's Spear.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "À partir de combien de g/km de CO2 le malus s'applique-t-il en 2027 ?",
+     "choix": [
+      "103 g/km",
+      "108 g/km",
+      "113 g/km",
+      "118 g/km"
+     ],
+     "bonne": 0,
+     "explication": "Le seuil descend à 103 g/km au 1er janvier 2027, contre 108 g/km en 2026.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Quel anniversaire la Fiat 500 fête-t-elle au salon de Bruxelles 2027 ?",
+     "choix": [
+      "50 ans",
+      "60 ans",
+      "80 ans",
+      "70 ans"
+     ],
+     "bonne": 3,
+     "explication": "Fiat y ouvre les célébrations des 70 ans de la 500, à côté de ses deux SUV Grizzly.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Quel modèle Jaguar Land Rover accuse-t-il BYD d'avoir copié avec le Ti7 ?",
+     "choix": [
+      "Le Range Rover Evoque",
+      "Le Defender",
+      "Le Discovery",
+      "Le Jaguar F-Pace"
+     ],
+     "bonne": 1,
+     "explication": "JLR estime que le Ti7 copie le Defender, mais le tribunal de Rotterdam a rejeté sa plainte.",
+     "date": "2026-12-26"
+    },
+    {
+     "q": "Quel patron du design quitte Stellantis après 16 ans, dont 13 chez DS ?",
+     "choix": [
+      "Thierry Métroz",
+      "Gilles Vidal",
+      "Pierre Leclercq",
+      "Laurens van den Acker"
+     ],
+     "bonne": 0,
+     "explication": "Thierry Métroz s'en va, et Sandeep Bhambra dirige désormais le design de Citroën et DS.",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-a",
+   "titre": "Quiz du 30 décembre · n°1",
+   "questions": [
+    {
+     "q": "Quel célèbre amateur de voitures vient de recevoir une Czinger 21C Vmax verte ?",
+     "choix": [
+      "Jeff Bezos",
+      "Jay Leno",
+      "Gordon Ramsay",
+      "Ralph Lauren"
+     ],
+     "bonne": 1,
+     "explication": "Jay Leno a pris livraison d'une 21C Vmax en carbone apparent vert.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "Comment s'appellera la future rivale de la Renault Twingo chez Volkswagen ?",
+     "choix": [
+      "ID.1",
+      "ID. Lupo",
+      "ID. Fox",
+      "ID.Up"
+     ],
+     "bonne": 3,
+     "explication": "L'ID.Up, jusqu'ici appelée ID. EVERY1, est attendue en 2027 à moins de 20 000 €.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "Où la supercar Kode28 de Ken Okuyama sera-t-elle dévoilée en août 2027 ?",
+     "choix": [
+      "À Pebble Beach",
+      "À Goodwood",
+      "À la Villa d'Este",
+      "À Tokyo"
+     ],
+     "bonne": 0,
+     "explication": "La Kode28 sera présentée à Pebble Beach le 15 août 2027.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "Quelle part du marché européen l'électrique a-t-elle atteinte en novembre 2026 ?",
+     "choix": [
+      "18,5 %",
+      "24,9 %",
+      "33,5 %",
+      "41,2 %"
+     ],
+     "bonne": 2,
+     "explication": "Avec 388 133 voitures, l'électrique a pris 33,5 % du marché en novembre.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "Quel équipementier français présentera une voiture « agentique » au CES de Las Vegas ?",
+     "choix": [
+      "Forvia",
+      "Valeo",
+      "Michelin",
+      "Plastic Omnium"
+     ],
+     "bonne": 1,
+     "explication": "Valeo y montrera aussi un lidar de troisième génération et de la recharge sans fil.",
+     "date": "2026-12-30"
+    }
+   ]
+  },
+  {
    "id": "2026-12-29-b",
    "titre": "Quiz du 29 décembre · n°2",
    "questions": [
