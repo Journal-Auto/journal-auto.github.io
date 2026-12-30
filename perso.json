@@ -1,6 +1,33 @@
 {
  "iphone": [
   {
+   "date": "2026-12-29",
+   "titre": "iPhone 18e : le bouton photo arriverait aussi",
+   "quoi": "D'après le leaker chinois Digital Chat Station, l'iPhone 18e aurait un nouveau châssis et un bouton dédié à l'appareil photo (Camera Control), absent des iPhone 16e et 17e.",
+   "chiffres": "Sortie attendue au printemps 2027 ; écran de 6,3 pouces selon une autre fuite, contre 6,1 pour le 17e.",
+   "pourquoi": "Le modèle le moins cher se rapprocherait des autres iPhone pour prendre une photo vite, mais ça reste une rumeur qu'Apple n'a pas confirmée.",
+   "source": "MacRumors, 29 décembre 2026",
+   "url": "https://www.macrumors.com/2026/12/29/iphone-18e-camera-control-rumor/"
+  },
+  {
+   "date": "2026-12-28",
+   "titre": "AirPods Pro 3 : un bug peut remplir ton iPhone",
+   "quoi": "Chez certains utilisateurs, l'iPhone télécharge en boucle le logiciel des AirPods Pro 3 alors qu'il est déjà installé, et les copies s'entassent dans le stockage.",
+   "chiffres": "Environ 18 Mo par copie ; certains disent dépasser 130 Go de « Données système ».",
+   "pourquoi": "Si tu as ces AirPods, surveille Réglages, Général, Stockage iPhone, Données système ; en attendant un correctif, les oublier dans les réglages Bluetooth devrait arrêter le problème.",
+   "source": "MacRumors, 28 décembre 2026",
+   "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+  },
+  {
+   "date": "2026-12-27",
+   "titre": "iPhone 20 Pro : plus large, avec une plus grosse batterie ?",
+   "quoi": "Le leaker Fixed Focus Digital affirme que les iPhone 20 Pro et 20 Pro Max seraient un peu plus larges que les 18 Pro et auraient de plus grosses batteries.",
+   "chiffres": "Pour comparer, l'iPhone 18 Pro mesure 71,9 mm de large ; sortie attendue en septembre 2027.",
+   "pourquoi": "Tu pourrais gagner en autonomie, mais avec un téléphone un peu moins facile à tenir d'une main ; aucune mesure précise n'a fuité.",
+   "source": "MacRumors, 27 décembre 2026",
+   "url": "https://www.macrumors.com/2026/12/27/iphone-20-pro-to-be-wider-with-bigger-battery/"
+  },
+  {
    "date": "2026-12-23",
    "titre": "iPhone 20 Pro : pourquoi il ne serait pas tout en verre",
    "quoi": "Selon Mark Gurman (Bloomberg), le verre d'un premier prototype de l'iPhone 20 Pro se serait fissuré à l'assemblage, et Apple garderait donc une fine bande de métal entre l'avant et le dos.",
