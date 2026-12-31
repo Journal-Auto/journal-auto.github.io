@@ -118,7 +118,7 @@ header p{margin:0;color:var(--muted)}
 .item dd,.card dd{margin:0}
 .src{margin-top:10px;font-size:.9rem;color:var(--muted)}
 .fav{float:right;margin:-4px -6px 0 10px;min-width:44px;min-height:44px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font-size:1.35rem;line-height:1;cursor:pointer}
-.fav[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.fav[aria-pressed=true]{color:#E10600;border-color:#E10600}
 .suite{margin:22px 0}
 .suivi{margin-top:36px}
 .suivi-grid,.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
@@ -404,7 +404,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
  </section>
  <section class="view" id="v-favoris" hidden>
   <h2>Mon top et mes favoris</h2>
-  <p class="lead">Les actualités gardées avec l'étoile ☆. Elles restent dans ce navigateur, sur cet appareil.</p>
+  <p class="lead">Les actualités gardées avec le cœur ♡. Elles restent dans ce navigateur, sur cet appareil.</p>
   <div id="top-m" style="margin-bottom:26px"></div>
   <h3 class="sec-t">Mes favoris</h3><div class="cards" id="fav-list"></div>
  </section>
@@ -456,7 +456,7 @@ const txt=it=>[it.titre,it.quoi,it.chiffres,it.pourquoi].join(' ');
 const okIt=it=>(!f.rub||it.rubrique===f.rub)&&(!f.marque||re(f.marque).test(txt(it)));
 const actif=()=>!!(f.rub||f.marque);
 const src=x=>u(x.url)?`<a href="${u(x.url)}" target="_blank" rel="noopener">${e(x.source||'Source')}</a>`:e(x.source);
-const favB=k=>`<button class="fav" data-f="${e(k)}" aria-pressed="${favs.has(k)}" aria-label="${favs.has(k)?'Retirer des favoris':'Ajouter aux favoris'}">${favs.has(k)?'★':'☆'}</button>`;
+const favB=k=>`<button class="fav" data-f="${e(k)}" aria-pressed="${favs.has(k)}" aria-label="${favs.has(k)?'Retirer des favoris':'Ajouter aux favoris'}">${favs.has(k)?'♥\uFE0E':'♡'}</button>`;
 
 const sn=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function liste(){
@@ -735,7 +735,7 @@ $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){r
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;
  if(t.dataset.f!==undefined){const k=t.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);
-  document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'★':'☆'}});if(location.hash==='#favoris')favoris();return}
+  document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'♥\uFE0E':'♡'}});if(location.hash==='#favoris')favoris();return}
  if(t.dataset.d){sel=t.dataset.d;jours();edition();t.scrollIntoView({block:'nearest',inline:'nearest'});if(innerWidth<=760)$('edition').scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.go){f={rub:'',marque:''};$('q').value='';jours();sel=t.dataset.go;if(location.hash&&location.hash!=='#'){history.pushState(null,'',location.pathname);route()}journal();document.getElementById('it-'+t.dataset.go+'-'+t.dataset.n)?.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.dataset.fa){const a=t.dataset.fa;if(a==='tout')f={rub:'',marque:''};else if(a.startsWith('r:')){const r=a.slice(2);f.rub=f.rub===r?'':r}else{const m=a.slice(2);f.marque=f.marque===m?'':m}journal();return}
