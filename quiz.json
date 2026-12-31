@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2026-12-31-b",
+   "titre": "Quiz du 31 décembre · n°2",
+   "questions": [
+    {
+     "q": "Quelle vitesse de pointe Czinger annonce-t-il pour la 21C Vmax ?",
+     "choix": [
+      "350 km/h",
+      "378 km/h",
+      "407 km/h",
+      "452 km/h"
+     ],
+     "bonne": 2,
+     "explication": "Czinger annonce 407 km/h en pointe et 1 250 ch pour la 21C Vmax.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "Quelle est la capacité de la nouvelle batterie de la Renault Mégane E-Tech ?",
+     "choix": [
+      "67 kWh",
+      "52 kWh",
+      "75 kWh",
+      "87 kWh"
+     ],
+     "bonne": 0,
+     "explication": "La batterie passe de 60 à 67 kWh, pour une autonomie allant jusqu'à 500 km WLTP.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Que doivent accepter les bornes rapides des grands axes dès le 1er janvier 2027 ?",
+     "choix": [
+      "Les espèces",
+      "Les chèques",
+      "Les tickets de péage",
+      "La carte bancaire"
+     ],
+     "bonne": 3,
+     "explication": "Le paiement par carte bancaire devient obligatoire sur ces bornes de 50 kW et plus.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Quel milliardaire soutient Slate, le fabricant de pick-up électriques ?",
+     "choix": [
+      "Bill Gates",
+      "Jeff Bezos",
+      "Elon Musk",
+      "Mark Zuckerberg"
+     ],
+     "bonne": 1,
+     "explication": "Slate, soutenue par Jeff Bezos, a lancé la production de son pick-up le 21 décembre en Indiana.",
+     "date": "2026-12-27"
+    },
+    {
+     "q": "Qui est le PDG de Lamborghini ?",
+     "choix": [
+      "Christophe Piochon",
+      "Ansar Ali",
+      "Stephan Winkelmann",
+      "Ken Okuyama"
+     ],
+     "bonne": 2,
+     "explication": "Stephan Winkelmann ne sait pas si 2026 fera mieux que le record de livraisons de 2025.",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-a",
+   "titre": "Quiz du 31 décembre · n°1",
+   "questions": [
+    {
+     "q": "Dans quelle voiture un YouTubeur veut-il greffer le V8 d'une Koenigsegg Regera ?",
+     "choix": [
+      "Toyota GR86",
+      "Honda S2000",
+      "Volkswagen Golf",
+      "Mazda MX-5"
+     ],
+     "bonne": 3,
+     "explication": "Steve Hamilton a choisi une Mazda MX-5 de première génération, avec au moins 1 100 ch visés.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "Quelle pénalité minimale Tesla prévoit-il en cas de revente non autorisée de la Cybercab ?",
+     "choix": [
+      "10 000 $",
+      "50 000 $",
+      "100 000 $",
+      "250 000 $"
+     ],
+     "bonne": 1,
+     "explication": "La pénalité est de 50 000 $, ou la valeur de revente si elle est plus élevée.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "Combien de moteurs compte le prototype de la BMW M3 électrique ?",
+     "choix": [
+      "Quatre",
+      "Un",
+      "Deux",
+      "Trois"
+     ],
+     "bonne": 0,
+     "explication": "Le prototype a quatre moteurs et pèse près de 2,5 tonnes.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "Sur l'architecture de quel modèle Audi bâtit-il son futur tout-terrain ?",
+     "choix": [
+      "Porsche Cayenne",
+      "Volkswagen Amarok",
+      "Scout Traveler",
+      "Ford Bronco"
+     ],
+     "bonne": 2,
+     "explication": "Ce rival du Classe G reprend l'architecture du Scout Traveler et doit arriver vers 2030, en Amérique du Nord uniquement.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "Combien de radars compte le système God's Eye C de BYD ?",
+     "choix": [
+      "3",
+      "5",
+      "8",
+      "12"
+     ],
+     "bonne": 1,
+     "explication": "Le God's Eye C utilise 5 radars et 12 caméras, sans LiDAR.",
+     "date": "2026-12-31"
+    }
+   ]
+  },
+  {
    "id": "2026-12-30-b",
    "titre": "Quiz du 30 décembre · n°2",
    "questions": [
