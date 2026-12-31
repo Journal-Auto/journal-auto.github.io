@@ -81,9 +81,31 @@ async function envoiDuMatin(env) {
   let ok = 0; for (const a of results) { try { const s = await envoie(env, a, msg); if (s >= 200 && s < 300) ok++; } catch (e) {} }
   await compte(env, "notif-envoi", results.length); await compte(env, "notif-ok", ok);
 }
+// Quiz : prévenir les joueurs du top 3 qui viennent de se faire doubler (s'ils ont activé les notifications et l'option).
+const ORDRE = "SELECT joueur, SUM(score) AS p FROM scores WHERE semaine = ? GROUP BY joueur ORDER BY p DESC, COUNT(*) ASC, MIN(cree) ASC LIMIT 10";
+async function podium(env) { const { results } = await env.DB.prepare(ORDRE).bind(semaine()).all(); return results.map(x => x.joueur); }
+async function doublage(env, avant, auteur) {
+  const apres = await podium(env); const jour = parisDate();
+  const qui = await env.DB.prepare("SELECT pseudo FROM joueurs WHERE joueur = ?").bind(auteur).first();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS notif_dbl (joueur TEXT NOT NULL, jour TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (joueur, jour))").run();
+  for (let i = 0; i < Math.min(3, avant.length); i++) {
+    const j = avant[i]; if (j === auteur) continue;
+    const k = apres.indexOf(j), rang = k < 0 ? null : k + 1;
+    if (rang !== null && rang <= i + 1) continue;
+    if (apres.indexOf(auteur) < 0 || apres.indexOf(auteur) > (k < 0 ? 99 : k)) continue;
+    const abos = (await env.DB.prepare("SELECT endpoint, p256dh, auth FROM abos WHERE joueur = ?").bind(j).all()).results;
+    if (!abos.length) continue;
+    const d = await env.DB.prepare("SELECT n FROM notif_dbl WHERE joueur = ? AND jour = ?").bind(j, jour).first();
+    if (d && d.n >= 3) continue;
+    await env.DB.prepare("INSERT INTO notif_dbl (joueur, jour, n) VALUES (?, ?, 1) ON CONFLICT(joueur, jour) DO UPDATE SET n = n + 1").bind(j, jour).run();
+    const msg = { title: "🏁 Tu t'es fait doubler !", body: (qui ? qui.pseudo : "Quelqu'un") + " vient de te dépasser au quiz. " + (rang && rang <= 3 ? "Tu es maintenant n°" + rang + " de la semaine." : "Tu sors du podium de la semaine.") + " Joue le prochain quiz pour reprendre ta place !", url: SITE + "/#quiz" };
+    for (const a of abos) { try { await envoie(env, a, msg); } catch (e) {} }
+    await compte(env, "notif-doublage");
+  }
+}
 export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(envoiDuMatin(env)); },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     const u = new URL(req.url);
     try {
@@ -115,7 +137,9 @@ export default {
         if (!(age >= 0 && age <= 7)) return json(req, { erreur: "Ce quiz est trop ancien pour le classement." }, 400);
         const total = Q.questions.length; let score = 0;
         Q.questions.forEach((q, i) => { if (Number(b.reponses[i]) === q.bonne) score++; });
+        const avant = await podium(env);
         const r = await env.DB.prepare("INSERT OR IGNORE INTO scores (joueur, quiz, semaine, score, total, cree) VALUES (?, ?, ?, ?, ?, ?)").bind(b.joueur, Q.id, semaine(), score, total, Date.now()).run();
+        if (r.meta.changes > 0 && score > 0 && ctx) ctx.waitUntil(doublage(env, avant, b.joueur).catch(() => {}));
         return json(req, { ok: true, score, total, deja: r.meta.changes === 0 });
       }
       if (req.method === "POST" && u.pathname === "/hit") {
@@ -140,6 +164,14 @@ export default {
         const t = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-test'").bind(parisDate()).first(); if (t && t.n >= 300) return json(req, { erreur: "Trop d'essais aujourd'hui." }, 429);
         await compte(env, "notif-test"); const s = await envoie(env, a, { title: "🔔 Ça marche !", body: "Tu recevras l'actu du jour chaque matin vers 8 h 50.", url: SITE + "/" });
         return json(req, s >= 200 && s < 300 ? { ok: true } : { erreur: "Le service de notifications a refusé (" + s + ")." }, s >= 200 && s < 300 ? 200 : 502);
+      }
+      if (req.method === "POST" && u.pathname === "/abo-joueur") {
+        const b = await req.json().catch(() => ({})); const ep = String(b.endpoint || "");
+        if (!PUSH_HOTES.test(ep) || ep.length > 800) return json(req, { erreur: "adresse" }, 400);
+        const j = b.joueur == null ? null : joueurOk(b.joueur) ? b.joueur : undefined; if (j === undefined) return json(req, { erreur: "joueur" }, 400);
+        try { await env.DB.prepare("ALTER TABLE abos ADD COLUMN joueur TEXT").run(); } catch (e) {}
+        await env.DB.prepare("UPDATE abos SET joueur = ? WHERE endpoint = ?").bind(j, ep).run();
+        return json(req, { ok: true });
       }
       if (req.method === "GET" && u.pathname === "/stats") {
         const refus = await acces(req, env); if (refus) return json(req, { erreur: refus }, 401);

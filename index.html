@@ -352,7 +352,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
 <label class="rg-cb"><input type="checkbox" name="suivi"> Sujets suivis</label>
 <label class="rg-cb"><input type="checkbox" name="saison"> Décors de saison (Halloween, Noël…)</label>
 <label class="rg-cb"><input type="checkbox" name="calme"> Réduire les animations</label></fieldset>
-<fieldset><legend>🔔 Notifications</legend><label class="rg-cb"><input type="checkbox" id="nt-on"> Recevoir l'actu du jour chaque matin (vers 8 h 50)</label><button type="button" class="theme" id="nt-test" hidden>Envoyer une notif de test</button><p class="msg" id="nt-msg" role="status"></p></fieldset>
+<fieldset><legend>🔔 Notifications</legend><label class="rg-cb"><input type="checkbox" id="nt-on"> Recevoir l'actu du jour chaque matin (vers 8 h 50)</label><label class="rg-cb" id="nt-quiz-l" hidden><input type="checkbox" id="nt-quiz"> 🏁 Me prévenir quand quelqu'un me double au quiz (si je suis dans le top 3)</label><button type="button" class="theme" id="nt-test" hidden>Envoyer une notif de test</button><p class="msg" id="nt-msg" role="status"></p></fieldset>
 <fieldset id="tr"><legend>📲 Mon compte sur un autre appareil</legend><p class="msg" style="margin-top:0">Retrouve ton pseudo, tes points, tes favoris, tes notes et tes réglages sur ton téléphone, ta tablette ou ton ordinateur. Pas de mot de passe, pas d'e-mail.</p>
 <button type="button" class="theme" id="tr-env">Envoyer vers un autre appareil</button>
 <div id="tr-code" hidden><p class="msg">Sur l'autre appareil, ouvre ⚙️ Réglages et tape ce code (valable 10 minutes, une seule fois) :</p><p id="tr-c" style="font:800 1.7rem var(--f-display);letter-spacing:.12em;margin:4px 0;user-select:all"></p></div>
@@ -624,7 +624,7 @@ async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('
  box.innerHTML=liste+`${ps&&!cltEdit?`<p class="msg">Tu joues sous le pseudo <b>${e(ps)}</b>. <button class="lien" type="button" id="clt-chg">Changer</button></p>`:form}
  ${cltMsg?`<p class="msg">${e(cltMsg)}</p>`:''}`}
 document.addEventListener('submit',async ev=>{if(!ev.target.classList.contains('clt-f'))return;ev.preventDefault();const p=ev.target.querySelector('.clt-p').value.trim();
- try{const r=await post('/pseudo',{joueur:idJ(),pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
+ try{const r=await post('/pseudo',{joueur:idJ(),pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);ntLie();cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
 document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;cltEdit=true;cltMsg='';classement()});
 fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
@@ -791,7 +791,7 @@ async function ntSub(){if(!NT.ok)return null;const r=await navigator.serviceWork
 async function ntEtat(){const c=$('nt-on'),t=$('nt-test');
  if(NT.ios&&!NT.seul&&!('PushManager' in window)){c.disabled=true;t.hidden=true;ntMsg("Sur iPhone : touche Partager puis « Sur l'écran d'accueil », ouvre le Journal auto depuis l'icône, puis reviens ici.");return}
  if(!NT.ok){c.disabled=true;t.hidden=true;ntMsg("Ce navigateur ne gère pas les notifications.");return}
- const s=await ntSub().catch(()=>null);c.checked=!!s&&LS.get('ja-notif2',false)&&Notification.permission==='granted';t.hidden=!c.checked;
+ const s=await ntSub().catch(()=>null);c.checked=!!s&&LS.get('ja-notif2',false)&&Notification.permission==='granted';t.hidden=!c.checked;$('nt-quiz-l').hidden=!c.checked;$('nt-quiz').checked=LS.get('ja-notif-quiz',true);
  if(Notification.permission==='denied')ntMsg("Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur.")}
 async function ntTest(){const s=await ntSub();if(!s)throw new Error("Abonnement introuvable.");const r=await post('/abo-test',{endpoint:s.endpoint});if(!r.ok)throw new Error(r.erreur||'Échec du test.')}
 async function ntActive(){ntMsg('Activation…');
@@ -800,9 +800,13 @@ async function ntActive(){ntMsg('Activation…');
  const k=(await fetch(CLT+'/vapid',{cache:'no-store'}).then(x=>x.json())).cle;
  const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
  const a=await post('/abo',s.toJSON());if(!a.ok)throw new Error(a.erreur||"Le serveur n'a pas enregistré l'abonnement.");
- LS.set('ja-notif2',true);$('nt-test').hidden=false;await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
-async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;ntMsg('Notifications coupées.')}
+ LS.set('ja-notif2',true);$('nt-test').hidden=false;$('nt-quiz-l').hidden=false;$('nt-quiz').checked=LS.get('ja-notif-quiz',true);await ntLie();await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
+// Lier l'abonnement au joueur du quiz (pour l'alerte « on t'a doublé »), seulement si l'option est cochée.
+async function ntLie(){try{if(!LS.get('ja-notif2',false))return;const s=await ntSub();if(!s)return;await post('/abo-joueur',{endpoint:s.endpoint,joueur:LS.get('ja-notif-quiz',true)&&joueur?joueur:null})}catch{}}
+async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;$('nt-quiz-l').hidden=true;ntMsg('Notifications coupées.')}
 $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checked?ntActive():ntCoupe()).catch(e=>{ntMsg('Ça n\'a pas marché : '+e.message);ntEtat()})});
+$('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
+ntLie();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
 const TR_SANS=/^ja-(notif|visite|vu$|acces)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';

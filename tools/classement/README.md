@@ -36,6 +36,10 @@ DELETE FROM idees WHERE votant = 'identifiant32caracteres';
 ## Notifications (abos, config)
 
 Table `abos(endpoint, p256dh, auth, cree)` : adresses d'abonnement des appareils (données par Apple, Google ou Mozilla, sans nom ni e-mail). `POST /abo`, `POST /desabo`, `POST /abo-test` (envoie une notif de test à cet appareil seulement), `GET /vapid` (clé publique).
+
+Colonne `abos.joueur` : remplie seulement si la personne coche « Me prévenir quand quelqu'un me double au quiz » (`POST /abo-joueur`). Quand un score fait reculer un joueur du top 3 de la semaine, il reçoit une notif (3 au plus par jour, table `notif_dbl`).
+
+Table `transferts(id, d, cree)` : transfert de compte vers un autre appareil. `d` est chiffré dans le navigateur avec le code, `id` est une empreinte du code ; le serveur ne voit ni l'un ni l'autre en clair. Effacé à la lecture ou après 10 minutes.
 Table `config` : la clé VAPID, créée par le Worker lui-même au premier appel. Ne jamais la copier ailleurs.
 Envoi chaque matin par la tâche planifiée du Worker (`50 7 * * *` UTC, soit 8 h 50 l'hiver à Paris) : l'actu de `une.json` si elle est du jour, sinon le titre de l'édition du jour. Un seul envoi par jour. Les appareils désabonnés (réponse 404 ou 410) sont retirés tout seuls.
 Pour republier le Worker par l'API, remettre aussi la planification (`PUT .../schedules`).
