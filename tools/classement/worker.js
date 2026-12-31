@@ -120,7 +120,7 @@ export default {
       }
       if (req.method === "POST" && u.pathname === "/hit") {
         const b = await req.json().catch(() => ({})); const jour = parisDate();
-        const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" ? "mobile" : "ordi";
+        const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" || b.appareil === "tablette" ? b.appareil : "ordi";
         const cles = ["vues", "page:" + page]; if (b.nouveau === true) cles.push("visiteurs", "app:" + app);
         await env.DB.batch(cles.map(c => env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour, c)));
         return json(req, { ok: true });

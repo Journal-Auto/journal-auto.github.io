@@ -212,7 +212,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
 .badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:.78rem}
 .badge i{font-style:normal;font-size:1.7rem}.badge b{font:italic 800 .9rem var(--f-display);text-transform:uppercase}.badge.off{opacity:.38;filter:grayscale(1)}
-.une-news #v-journal:not([hidden]){display:block}.une-news #v-journal>aside,.une-news #anec,.une-news #hist,.une-news #duel,.une-news #suivi-sec{display:none!important}
+.une-news #v-journal:not([hidden]){display:block}.une-news #v-journal>aside,.une-news #suivi-sec{display:none!important}
 .une{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--accent);padding:0 0 24px;overflow:hidden}
 .une-k{padding:14px 24px;font:italic 800 .9rem var(--f-display);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
 .une img{display:block;width:100%;max-height:520px;object-fit:cover}
@@ -329,6 +329,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 .top-m{list-style:none;margin:0;padding:0;display:grid;gap:8px}.top-m li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
 .top-m .rk{font:italic 900 1.6rem var(--f-display);color:var(--accent);min-width:1.4em}.top-m h4{margin:0 0 2px;font-size:1rem}.top-m small{color:#f5b301}.top-m .off{color:var(--line)}
 dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px solid var(--accent);padding:6px 10px;border-radius:6px}
+.qz-plus{margin-top:22px;display:grid;gap:14px}
 </style>
 </head>
 <body>
@@ -377,9 +378,6 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
    <section id="marques-sec" hidden><h3 class="sec-t">Mes marques · dernières nouvelles</h3><div class="marques" id="marques"></div></section>
    <div class="depuis" id="depuis" hidden></div>
    <div id="edition"></div>
-   <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="btn-share" type="button" data-share="anec"></button></div></div>
-   <div class="hist" id="hist" hidden></div>
-   <section class="duel" id="duel" hidden aria-label="Le duel du jour"></section>
    <section class="suivi" id="suivi-sec" hidden><h3>Sujets suivis</h3><div class="suivi-grid" id="suivi"></div></section>
   </main>
  </div>
@@ -415,6 +413,11 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <div class="troph" id="troph"></div>
   <div class="clt" id="clt"></div>
   <div id="qz-box"></div>
+  <div class="qz-plus">
+   <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="btn-share" type="button" data-share="anec"></button></div></div>
+   <div class="hist" id="hist" hidden></div>
+   <section class="duel" id="duel" hidden aria-label="Le duel du jour"></section>
+  </div>
  </section>
  <div class="cta-contact"><div><b>Une idée, une erreur, une voiture pour le duel ?</b><span>Écris à la rédaction, ton message arrive directement.</span></div><a class="b-contact" href="contact.html"><span aria-hidden="true">✉️</span> Contact</a></div>
  <p class="note">Ce journal est préparé chaque matin par un assistant IA qui cherche les informations sur internet et les résume avec ses propres mots. Les liens permettent de vérifier chaque information auprès du média d'origine. Photos des nouveautés : sites presse officiels des marques. <span id="maj"></span><br><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="hypercars/">Fiches techniques</a> · <a href="editions/">Archives</a> · <a href="feed.xml">Flux RSS</a> · <a href="rappels.html">Rappels en cours</a> · <a href="sujets/">Sujets suivis</a> · <a href="contact.html"><b>Contact</b></a></p>
@@ -721,7 +724,7 @@ let dejaCompte='';
 // Statistiques anonymes : un compteur par jour, sans cookie, sans IP, sans identifiant.
 function compter(k){if(location.hostname!=='journal-auto.github.io'||k===dejaCompte)return;dejaCompte=k;
  let nouveau=false;const j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());try{if(localStorage.getItem('ja-vu')!==j){localStorage.setItem('ja-vu',j);nouveau=true}}catch{}
- fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,appareil:matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
+ fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){recherche();return}const L=liste();if(L[0]&&!L.some(x=>x.date===sel))sel=L[0].date;edition()});
 document.addEventListener('click',ev=>{

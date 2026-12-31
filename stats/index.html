@@ -103,7 +103,7 @@ function rendu(){
  const pg=Object.keys(NOMS).map(k=>[NOMS[k],somme(L,'page:'+k)]).sort((a,b)=>b[1]-a[1]),pm=Math.max(1,...pg.map(x=>x[1]));
  $('p-sous').textContent='Nombre de fois où chaque onglet a été ouvert sur '+P+' jours.';
  $('pages').innerHTML=pg.map(([n,v])=>`<div><span>${e(n)}</span><span class="t"><i style="width:${v/pm*100}%"></i></span><span class="v">${nf(v)}</span></div>`).join('');
- const ap=[['📱 Téléphone',somme(L,'app:mobile')],['💻 Ordinateur',somme(L,'app:ordi')]],at=ap[0][1]+ap[1][1];
+ const ap=[['📱 Téléphone',somme(L,'app:mobile')],['📲 Tablette (iPad)',somme(L,'app:tablette')],['💻 Ordinateur',somme(L,'app:ordi')]],at=ap.reduce((t,x)=>t+x[1],0);
  $('apps').innerHTML=at?ap.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/at*100}%"></i></span><span class="v">${Math.round(v/at*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de visiteur sur cette période.</p>';
  $('qtiles').innerHTML=[['Joueurs avec pseudo',nf(S.joueurs)],['Parties jouées',nf(S.parties)],['Parties cette semaine',nf(S.partiesSemaine)],['Bonnes réponses en moyenne',S.parties?Math.round(S.moyenne*100)+' %':'—']].map(([t,b])=>`<div class="tile"><small>${e(t)}</small><b>${b}</b></div>`).join('');
  $('qtable').innerHTML=S.quiz.length?`<table><thead><tr><th>Quiz</th><th class="n">Parties</th><th class="n">Bonnes réponses</th></tr></thead><tbody>${S.quiz.map(q=>`<tr><td>${court(q.quiz.slice(0,10))}${q.quiz.length>10?(q.quiz.endsWith('b')?' · n°2':' · n°1'):''}</td><td class="n">${nf(q.n)}</td><td class="n">${Math.round(q.moy*100)} %</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Aucune partie pour le moment.</p>';
