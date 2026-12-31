@@ -50,4 +50,4 @@ DELETE FROM abos;  -- retire tous les abonnements
 
 ## Sponsor (sponsor, sponsor_vu)
 
-Table `sponsor` (une seule ligne, id = 1) : lien, description, photo (image réduite, en data URL), actif, début et fin. Réglée depuis la page de stats (`GET`/`POST /sponsor/admin`, accès éditeur). `GET /sponsor` donne le sponsor en ligne au site. Il est montré une fois par jour : par appareil, et pour les appareils appareillés (même identifiant de joueur) une seule fois pour l'ensemble (table `sponsor_vu`, gardée 3 jours).
+Table `sponsor` (une seule ligne, id = 1) : lien, description, photo (image réduite, en data URL), actif, début et fin. Réglée depuis la page de stats (`GET`/`POST /sponsor/admin`, accès éditeur). `GET /sponsor` donne le sponsor en ligne au site. Il est montré N fois par jour : par appareil, et pour les appareils appareillés (même identifiant de joueur) N fois pour l'ensemble (table `sponsor_vus` qui compte les apparitions, gardée 3 jours ; nombre d’apparitions par jour réglable de 1 à 10, colonne `parjour`).

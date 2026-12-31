@@ -177,20 +177,23 @@ export default {
       if (u.pathname === "/sponsor" || u.pathname === "/sponsor/admin") {
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS sponsor (id INTEGER PRIMARY KEY, lien TEXT, description TEXT, photo TEXT, actif INTEGER, debut INTEGER, fin INTEGER, maj INTEGER)").run();
         if (req.method === "GET" && u.pathname === "/sponsor") {
-          const s = await env.DB.prepare("SELECT lien, description, photo, maj FROM sponsor WHERE id = 1 AND actif = 1 AND fin > ?").bind(Date.now()).first();
+          const s = await env.DB.prepare("SELECT lien, description, photo, maj, parjour FROM sponsor WHERE id = 1 AND actif = 1 AND fin > ?").bind(Date.now()).first();
           if (!s) return json(req, {});
+          const pj = Math.max(1, Math.min(10, s.parjour || 1));
           // Appareils appareillés (même identifiant de joueur) : le sponsor n'est montré qu'une fois par jour pour l'ensemble.
           const jr = u.searchParams.get("joueur");
           if (joueurOk(jr)) {
-            await env.DB.prepare("CREATE TABLE IF NOT EXISTS sponsor_vu (joueur TEXT NOT NULL, jour TEXT NOT NULL, PRIMARY KEY (joueur, jour))").run();
+            await env.DB.prepare("CREATE TABLE IF NOT EXISTS sponsor_vus (joueur TEXT NOT NULL, jour TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (joueur, jour))").run();
             const jour = parisDate();
-            if (u.searchParams.get("vu") === "1") { await env.DB.prepare("INSERT OR IGNORE INTO sponsor_vu (joueur, jour) VALUES (?, ?)").bind(jr, jour).run(); await env.DB.prepare("DELETE FROM sponsor_vu WHERE jour < ?").bind(parisDate(Date.now() - 3 * 864e5)).run(); return json(req, { ok: true }); }
-            if (await env.DB.prepare("SELECT 1 FROM sponsor_vu WHERE joueur = ? AND jour = ?").bind(jr, jour).first()) return json(req, { deja: true });
+            if (u.searchParams.get("vu") === "1") { await env.DB.prepare("INSERT INTO sponsor_vus (joueur, jour, n) VALUES (?, ?, 1) ON CONFLICT(joueur, jour) DO UPDATE SET n = n + 1").bind(jr, jour).run(); await env.DB.prepare("DELETE FROM sponsor_vus WHERE jour < ?").bind(parisDate(Date.now() - 3 * 864e5)).run(); return json(req, { ok: true }); }
+            const vu = await env.DB.prepare("SELECT n FROM sponsor_vus WHERE joueur = ? AND jour = ?").bind(jr, jour).first();
+            if (vu && vu.n >= pj) return json(req, { deja: true });
           }
-          return json(req, { lien: s.lien, description: s.description, photo: s.photo || "", v: s.maj });
+          return json(req, { lien: s.lien, description: s.description, photo: s.photo || "", v: s.maj, parjour: pj });
         }
         const refus = await acces(req, env); if (refus) return json(req, { erreur: refus }, 401);
-        if (req.method === "GET") return json(req, { sponsor: await env.DB.prepare("SELECT lien, description, photo, actif, debut, fin, maj FROM sponsor WHERE id = 1").first() });
+        try { await env.DB.prepare("ALTER TABLE sponsor ADD COLUMN parjour INTEGER").run(); } catch (e) {}
+        if (req.method === "GET") return json(req, { sponsor: await env.DB.prepare("SELECT lien, description, photo, actif, debut, fin, maj, parjour FROM sponsor WHERE id = 1").first() });
         if (req.method === "POST") {
           const b = await req.json().catch(() => ({}));
           const lien = String(b.lien || "").trim(), desc = String(b.description || "").trim().slice(0, 300), photo = String(b.photo || "");
@@ -202,7 +205,8 @@ export default {
           if (mois + jours > 0) { const d = new Date(); d.setUTCMonth(d.getUTCMonth() + mois); d.setUTCDate(d.getUTCDate() + jours); debut = Date.now(); fin = d.getTime(); }
           if (actif && (!lien || !desc)) return json(req, { erreur: "Il faut au moins un lien et une description." }, 400);
           if (actif && !(fin > Date.now())) return json(req, { erreur: "Choisis une durée (mois ou jours)." }, 400);
-          await env.DB.prepare("INSERT OR REPLACE INTO sponsor (id, lien, description, photo, actif, debut, fin, maj) VALUES (1, ?, ?, ?, ?, ?, ?, ?)").bind(lien, desc, photo, actif, debut, fin, Date.now()).run();
+          const parjour = Math.max(1, Math.min(10, parseInt(b.parjour, 10) || 1));
+          await env.DB.prepare("INSERT OR REPLACE INTO sponsor (id, lien, description, photo, actif, debut, fin, maj, parjour) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)").bind(lien, desc, photo, actif, debut, fin, Date.now(), parjour).run();
           return json(req, { ok: true, fin });
         }
       }

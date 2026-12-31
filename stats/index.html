@@ -75,14 +75,14 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
  <div class="card"><h2>Appareils</h2><p class="sous">Répartition des visiteurs sur la période.</p><div class="hb" id="apps"></div></div>
 </div>
 <div class="card"><h2>Quiz</h2><p class="sous">Les parties comptées sont celles des joueurs qui ont un pseudo.</p><div class="tiles" id="qtiles" style="margin-bottom:14px"></div><div id="qtable"></div></div>
-<div class="card" id="sponsor"><h2>🤝 Sponsor</h2><p class="sous">Le sponsor s'affiche dans une fenêtre à l'ouverture du site, une fois par jour et par appareil, avec la mention « Sponsorisé ».</p>
+<div class="card" id="sponsor"><h2>🤝 Sponsor</h2><p class="sous">Le sponsor s'affiche dans une fenêtre à l'ouverture du site, autant de fois par jour que tu le choisis, avec la mention « Sponsorisé ».</p>
 <p class="sp-etat" id="sp-etat">…</p><button type="button" class="sp-btn" id="sp-ouvre">➕ Ajouter un sponsor</button>
 <form class="sp-f" id="sp-f" hidden>
 <label>Lien du sponsor<input type="url" id="sp-lien" placeholder="https://…" required></label>
 <label>Description<textarea id="sp-desc" maxlength="300" placeholder="Ex. : Le garage Dupont entretient ta voiture près de chez toi. -10 % avec le code JOURNAL."></textarea></label>
 <label>Photo<input type="file" id="sp-photo" accept="image/*"></label><img class="sp-prev" id="sp-prev" alt="" hidden><button type="button" class="oubli" id="sp-sansphoto" hidden style="justify-self:start">Retirer la photo</button>
 <div class="sp-dur"><label>Mois<input type="number" id="sp-mois" min="0" max="24" value="1"></label><label>Jours<input type="number" id="sp-jours" min="0" max="365" value="0"></label><span class="sous" style="margin:0 0 8px">Durée à partir de maintenant. Mets 0 et 0 pour garder la fin actuelle.</span></div>
-<label class="sp-ok"><input type="checkbox" id="sp-actif"> Mettre en ligne</label>
+<label style="max-width:260px">Apparitions par jour et par personne<select id="sp-pj" style="font:inherit;font-weight:400;padding:8px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="5">5 fois</option><option value="10">10 fois</option></select></label><label class="sp-ok"><input type="checkbox" id="sp-actif"> Mettre en ligne</label>
 <button type="submit" class="sp-btn">Enregistrer</button><p class="sous" id="sp-msg" role="status"></p></form></div>
 <div class="card" id="boite"><h2>📬 Messages reçus</h2><p class="sous">Les messages envoyés depuis la page Contact.</p><div id="idees"></div></div>
 </div>
@@ -143,15 +143,15 @@ const spFin=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long
 function spPrev(){$('sp-prev').hidden=!spPhoto;if(spPhoto)$('sp-prev').src=spPhoto;$('sp-sansphoto').hidden=!spPhoto}
 async function sponsor(){if(!AUTH())return;let r;try{r=await fetch(SP,{cache:'no-store',headers:H()}).then(x=>x.json())}catch{$('sp-etat').textContent='Sponsor indisponible pour le moment.';return}
  const s=r.sponsor;const enLigne=s&&s.actif&&s.fin>Date.now();
- $('sp-etat').textContent=!s?'Aucun sponsor pour le moment.':enLigne?'🟢 En ligne jusqu\'au '+spFin(s.fin)+' (encore '+Math.ceil((s.fin-Date.now())/864e5)+' jours)':s.actif?'⚪ Terminé le '+spFin(s.fin):'⚪ Hors ligne';
+ $('sp-etat').textContent=!s?'Aucun sponsor pour le moment.':enLigne?'🟢 En ligne jusqu\'au '+spFin(s.fin)+' (encore '+Math.ceil((s.fin-Date.now())/864e5)+' jours) · '+(s.parjour||1)+' fois par jour':s.actif?'⚪ Terminé le '+spFin(s.fin):'⚪ Hors ligne';
  $('sp-ouvre').textContent=s?'✏️ Modifier le sponsor':'➕ Ajouter un sponsor';
- if(s&&$('sp-f').hidden){$('sp-lien').value=s.lien||'';$('sp-desc').value=s.description||'';spPhoto=s.photo||'';$('sp-actif').checked=!!s.actif;if(enLigne){$('sp-mois').value=0;$('sp-jours').value=0}spPrev()}}
+ if(s&&$('sp-f').hidden){$('sp-lien').value=s.lien||'';$('sp-desc').value=s.description||'';spPhoto=s.photo||'';$('sp-actif').checked=!!s.actif;$('sp-pj').value=String(s.parjour||1);if(enLigne){$('sp-mois').value=0;$('sp-jours').value=0}spPrev()}}
 $('sp-ouvre').addEventListener('click',()=>{$('sp-f').hidden=!$('sp-f').hidden});
 $('sp-sansphoto').addEventListener('click',()=>{spPhoto='';$('sp-photo').value='';spPrev()});
 $('sp-photo').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
  let q=.85;spPhoto=c.toDataURL('image/jpeg',q);while(spPhoto.length>650000&&q>.4){q-=.1;spPhoto=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(img.src);spPrev()};img.onerror=()=>{$('sp-msg').textContent='Cette image ne peut pas être lue.'};img.src=URL.createObjectURL(f)});
 $('sp-f').addEventListener('submit',async ev=>{ev.preventDefault();$('sp-msg').textContent='Enregistrement…';
- try{const r=await fetch(SP,{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({lien:$('sp-lien').value.trim(),description:$('sp-desc').value.trim(),photo:spPhoto,actif:$('sp-actif').checked,mois:$('sp-mois').value,jours:$('sp-jours').value})});const j=await r.json();
+ try{const r=await fetch(SP,{method:'POST',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({lien:$('sp-lien').value.trim(),description:$('sp-desc').value.trim(),photo:spPhoto,actif:$('sp-actif').checked,parjour:$('sp-pj').value,mois:$('sp-mois').value,jours:$('sp-jours').value})});const j=await r.json();
   if(!r.ok){$('sp-msg').textContent=j.erreur||'Erreur';return}$('sp-msg').textContent=$('sp-actif').checked?'C\'est en ligne ! Le sponsor apparaîtra à la prochaine ouverture du site.':'Enregistré (hors ligne).';$('sp-f').hidden=true;sponsor()}catch{$('sp-msg').textContent='Pas de connexion.'}});
 charger().then(idees).then(sponsor);setInterval(()=>{if(AUTH())charger().then(idees)},60000);
 </script>
