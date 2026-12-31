@@ -808,16 +808,20 @@ async function ntLie(){try{if(!LS.get('ja-notif2',false))return;const s=await nt
 async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;$('nt-quiz-l').hidden=true;ntMsg('Notifications coupées.')}
 $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checked?ntActive():ntCoupe()).catch(e=>{ntMsg('Ça n\'a pas marché : '+e.message);ntEtat()})});
 // Sponsor : N fois par jour (réglé dans les stats), compté aussi pour l'ensemble des appareils appareillés, à l'ouverture du site.
-setTimeout(()=>{const jour=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date()),V=LS.get('ja-sponsor-vu',{}),nv=V&&V.j===jour?V.n:0;
- fetch(CLT+'/sponsor'+(joueur?'?joueur='+joueur:''),{cache:'no-store'}).then(r=>r.json()).then(sp=>{if(!sp||!/^https:\/\//.test(sp.lien||'')||!sp.description)return;if(nv>=(sp.parjour||1))return;
+// Affiché tout de suite depuis la dernière version gardée sur l'appareil, puis mis à jour en arrière-plan.
+(()=>{const jour=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date()),V=LS.get('ja-sponsor-vu',{}),nv=V&&V.j===jour?V.n:0;let vu=false;
+ const ok=sp=>sp&&/^https:\/\//.test(sp.lien||'')&&sp.description;
+ const montre=sp=>{if(vu||!ok(sp)||nv>=(sp.parjour||1))return;vu=true;
   $('sp-txt').textContent=sp.description;$('sp-go').href=sp.lien;if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(sp.photo||''))$('sp-ov').style.setProperty('--ban-img','url("'+sp.photo+'")');
-  $('sp-ov').hidden=false;LS.set('ja-sponsor-vu',{j:jour,n:nv+1});if(joueur)fetch(CLT+'/sponsor?vu=1&joueur='+joueur,{cache:'no-store'}).catch(()=>{});$('sp-x').focus()}).catch(()=>{})},0);
+  $('sp-ov').hidden=false;LS.set('ja-sponsor-vu',{j:jour,n:nv+1});if(joueur)fetch(CLT+'/sponsor?vu=1&joueur='+joueur,{cache:'no-store'}).catch(()=>{});$('sp-x').focus()};
+ montre(LS.get('ja-sponsor-c',null));
+ fetch(CLT+'/sponsor'+(joueur?'?joueur='+joueur:''),{cache:'no-store'}).then(r=>r.json()).then(sp=>{if(ok(sp)){try{LS.set('ja-sponsor-c',sp)}catch{}montre(sp)}else if(sp&&!sp.deja){try{localStorage.removeItem('ja-sponsor-c')}catch{}if(vu&&!$('sp-ov').hidden)$('sp-ov').hidden=true}}).catch(()=>{})})();
 const spFerme=()=>{$('sp-ov').hidden=true};$('sp-x').addEventListener('click',spFerme);$('sp-go').addEventListener('click',()=>setTimeout(spFerme,300));
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidden)spFerme()});
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
 ntLie();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
-const TR_SANS=/^ja-(notif|visite|vu$|acces)/;
+const TR_SANS=/^ja-(notif|visite|vu$|acces|sponsor-c)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const trB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),trBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function trCles(code){const E=new TextEncoder(),id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('journal-auto-id:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');
