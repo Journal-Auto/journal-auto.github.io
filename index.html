@@ -352,6 +352,11 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
 <label class="rg-cb"><input type="checkbox" name="saison"> Décors de saison (Halloween, Noël…)</label>
 <label class="rg-cb"><input type="checkbox" name="calme"> Réduire les animations</label></fieldset>
 <fieldset><legend>🔔 Notifications</legend><label class="rg-cb"><input type="checkbox" id="nt-on"> Recevoir l'actu du jour chaque matin (vers 8 h 50)</label><button type="button" class="theme" id="nt-test" hidden>Envoyer une notif de test</button><p class="msg" id="nt-msg" role="status"></p></fieldset>
+<fieldset id="tr"><legend>📲 Mon compte sur un autre appareil</legend><p class="msg" style="margin-top:0">Retrouve ton pseudo, tes points, tes favoris, tes notes et tes réglages sur ton téléphone, ta tablette ou ton ordinateur. Pas de mot de passe, pas d'e-mail.</p>
+<button type="button" class="theme" id="tr-env">Envoyer vers un autre appareil</button>
+<div id="tr-code" hidden><p class="msg">Sur l'autre appareil, ouvre ⚙️ Réglages et tape ce code (valable 10 minutes, une seule fois) :</p><p id="tr-c" style="font:800 1.7rem var(--f-display);letter-spacing:.12em;margin:4px 0;user-select:all"></p></div>
+<div class="rg-tr" style="display:flex;gap:8px;margin-top:10px"><input id="tr-in" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Code reçu" aria-label="Code reçu" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-transform:uppercase"><button type="button" class="theme" id="tr-rec">Recevoir</button></div>
+<p class="msg" id="tr-msg" role="status"></p></fieldset>
 <div class="rg-bas"><button type="button" id="reg-raz">Par défaut</button><button class="ok" value="ok">Fermer</button></div></form></dialog>
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
@@ -793,6 +798,34 @@ async function ntActive(){ntMsg('Activation…');
  LS.set('ja-notif2',true);$('nt-test').hidden=false;await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
 async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;ntMsg('Notifications coupées.')}
 $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checked?ntActive():ntCoupe()).catch(e=>{ntMsg('Ça n\'a pas marché : '+e.message);ntEtat()})});
+// Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
+const TR_SANS=/^ja-(notif|visite|vu$|acces)/;
+const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const trB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),trBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function trCles(code){const E=new TextEncoder(),id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('journal-auto-id:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ const base=await crypto.subtle.importKey('raw',E.encode(code),'PBKDF2',false,['deriveKey']);
+ const cle=await crypto.subtle.deriveKey({name:'PBKDF2',salt:E.encode('journal-auto-transfert'),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);return{id,cle}}
+const trMsg=t=>{$('tr-msg').textContent=t};
+async function trEnvoie(){const b=$('tr-env');b.disabled=true;trMsg('Préparation…');
+ try{const o={};for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n&&n.startsWith('ja-')&&!TR_SANS.test(n))o[n]=localStorage.getItem(n)}
+  const r=crypto.getRandomValues(new Uint8Array(8)),code=[...r].map(x=>trAB[x%trAB.length]).join('');
+  const {id,cle}=await trCles(code),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},cle,new TextEncoder().encode(JSON.stringify({v:1,o}))));
+  const d=new Uint8Array(12+c.length);d.set(iv);d.set(c,12);
+  const rep=await fetch(CLT+'/transfert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,d:trB64(d)})});const j=await rep.json();if(!rep.ok)throw new Error(j.erreur||'erreur');
+  $('tr-c').textContent=code.slice(0,4)+'-'+code.slice(4);$('tr-code').hidden=false;trMsg('');
+ }catch(e){trMsg("Ça n'a pas marché : "+e.message)}finally{b.disabled=false}}
+async function trRecoit(){const code=$('tr-in').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length!==8||[...code].some(c=>!trAB.includes(c))){trMsg('Le code a 8 caractères, par exemple K7PQ-3MXA.');return}
+ const b=$('tr-rec');b.disabled=true;trMsg('Récupération…');
+ try{const {id,cle}=await trCles(code);const rep=await fetch(CLT+'/transfert/lire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});const j=await rep.json();if(!rep.ok)throw new Error(j.erreur||'erreur');
+  const d=trBin(j.d),x=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},cle,d.slice(12))));
+  const o=x&&x.o||{};let n=0;for(const [k,v] of Object.entries(o))if(/^ja-[a-z0-9-]+$/.test(k)&&!TR_SANS.test(k)&&typeof v==='string'&&v.length<200000){try{localStorage.setItem(k,v);n++}catch{}}
+  trMsg('C\'est fait ! Ton compte est sur cet appareil. La page va se recharger.');setTimeout(()=>location.reload(),1500);
+ }catch(e){trMsg(e.name==='OperationError'?'Code incorrect.':"Ça n'a pas marché : "+e.message)}finally{b.disabled=false}}
+$('tr-env').addEventListener('click',trEnvoie);$('tr-rec').addEventListener('click',trRecoit);
+$('tr-in').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();trRecoit()}});
+['change','input'].forEach(t=>$('tr').addEventListener(t,ev=>ev.stopPropagation()));
 $('nt-test').addEventListener('click',()=>{ntMsg('Envoi…');ntTest().then(()=>ntMsg('Notif de test envoyée !')).catch(e=>ntMsg(e.message))});
 $('b-reg').addEventListener('click',()=>{ntMsg('');ntEtat()});
 }

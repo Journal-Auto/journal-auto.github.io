@@ -174,6 +174,27 @@ export default {
         const { results } = await env.DB.prepare("SELECT type, texte, cree FROM idees ORDER BY cree DESC LIMIT 100").all();
         return json(req, { idees: results });
       }
+      // Transfert vers un autre appareil : le navigateur chiffre ses données avec le code avant l'envoi.
+      // Le serveur ne reçoit ni le code ni les données en clair, seulement une empreinte (id) et un bloc chiffré, effacé à la lecture ou après 10 minutes.
+      if (req.method === "POST" && (u.pathname === "/transfert" || u.pathname === "/transfert/lire")) {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS transferts (id TEXT PRIMARY KEY, d TEXT NOT NULL, cree INTEGER NOT NULL)").run();
+        const lim = Date.now() - 600000;
+        await env.DB.prepare("DELETE FROM transferts WHERE cree < ?").bind(lim).run();
+        const b = await req.json(); const id = String(b.id || "");
+        if (!/^[a-f0-9]{64}$/.test(id)) return json(req, { erreur: "Code invalide." }, 400);
+        if (u.pathname === "/transfert") {
+          const d = String(b.d || "");
+          if (!/^[A-Za-z0-9+/=]{20,300000}$/.test(d)) return json(req, { erreur: "Données invalides." }, 400);
+          const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM transferts").first();
+          if (n.n >= 500) return json(req, { erreur: "Trop de transferts en cours, réessaie dans quelques minutes." }, 429);
+          await env.DB.prepare("INSERT OR REPLACE INTO transferts (id, d, cree) VALUES (?, ?, ?)").bind(id, d, Date.now()).run();
+          return json(req, { ok: true });
+        }
+        const r = await env.DB.prepare("SELECT d FROM transferts WHERE id = ? AND cree >= ?").bind(id, lim).first();
+        if (!r) return json(req, { erreur: "Code inconnu ou expiré." }, 404);
+        await env.DB.prepare("DELETE FROM transferts WHERE id = ?").bind(id).run();
+        return json(req, { d: r.d });
+      }
       return json(req, { erreur: "introuvable" }, 404);
     } catch (e) { return json(req, { erreur: "serveur" }, 500); }
   }
