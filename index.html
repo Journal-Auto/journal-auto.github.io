@@ -811,7 +811,7 @@ $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checke
 setTimeout(()=>{const jour=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date()),V=LS.get('ja-sponsor-vu',{}),nv=V&&V.j===jour?V.n:0;
  fetch(CLT+'/sponsor'+(joueur?'?joueur='+joueur:''),{cache:'no-store'}).then(r=>r.json()).then(sp=>{if(!sp||!/^https:\/\//.test(sp.lien||'')||!sp.description)return;if(nv>=(sp.parjour||1))return;
   $('sp-txt').textContent=sp.description;$('sp-go').href=sp.lien;if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(sp.photo||''))$('sp-ov').style.setProperty('--ban-img','url("'+sp.photo+'")');
-  $('sp-ov').hidden=false;LS.set('ja-sponsor-vu',{j:jour,n:nv+1});if(joueur)fetch(CLT+'/sponsor?vu=1&joueur='+joueur,{cache:'no-store'}).catch(()=>{});$('sp-x').focus()}).catch(()=>{})},1200);
+  $('sp-ov').hidden=false;LS.set('ja-sponsor-vu',{j:jour,n:nv+1});if(joueur)fetch(CLT+'/sponsor?vu=1&joueur='+joueur,{cache:'no-store'}).catch(()=>{});$('sp-x').focus()}).catch(()=>{})},0);
 const spFerme=()=>{$('sp-ov').hidden=true};$('sp-x').addEventListener('click',spFerme);$('sp-go').addEventListener('click',()=>setTimeout(spFerme,300));
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidden)spFerme()});
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
