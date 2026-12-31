@@ -1,6 +1,11 @@
 {
  "_note": "Erreurs corrigées après publication, la plus récente en premier. La relecture automatique du matin ajoute ici chaque correction.",
  "corrections": [
+  {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "Koenigsegg Regera et Mazda Miata", "avant": "1 100 ch et 2 000 ch", "apres": "1 115 ch (1 100 hp) et 2 028 ch (2 000 hp)", "pourquoi": "La source américaine donne des hp, pas des ch."},
+  {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "BMW M3 électrique", "avant": "Essai « à six jours de sa révélation »", "apres": "« sa révélation est prévue le 6 janvier »", "pourquoi": "L'essai avait déjà été publié le 18 décembre."},
+  {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "Tesla Cybercab (revente)", "avant": "« revente interdite »", "apres": "« revente interdite sans l'accord de Tesla »", "pourquoi": "Le contrat permet la revente si Tesla donne son accord écrit."},
+  {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "Tesla Cybercab (prix)", "avant": "29 990 $ ou 299 $ par mois", "apres": "29 990 $, plus 299 $ d'abonnement par mois", "pourquoi": "L'abonnement s'ajoute au prix, il ne le remplace pas."},
+  {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "BYD God's Eye C", "avant": "Gratuit en Europe en 2027", "apres": "Gratuit en Chine, arrivée en Europe prévue en 2027", "pourquoi": "La source annonce la gratuité pour la Chine seulement."},
   {"corrige": "2026-12-30", "edition": "2026-12-30", "sujet": "Czinger 21C Vmax (titre)", "avant": "« son exemplaire vert »", "apres": "« son exemplaire »", "pourquoi": "La photo montre une autre 21C Vmax, de couleur orange."},
   {"corrige": "2026-12-30", "edition": "2026-12-30", "sujet": "Czinger 21C Vmax (puissance)", "avant": "1 250 ch, dont 750 ch pour le V8", "apres": "1 267 ch (1 250 hp), dont 760 ch (750 hp) pour le V8", "pourquoi": "La source américaine donne des hp, pas des ch."},
   {"corrige": "2026-12-30", "edition": "2026-12-30", "sujet": "Czinger 21C Vmax (vitesse)", "avant": "« vise le même record de vitesse que la Veyron »", "apres": "« même vitesse de pointe que la Bugatti Veyron »", "pourquoi": "La source compare les vitesses de pointe, elle ne parle pas de record visé."},
