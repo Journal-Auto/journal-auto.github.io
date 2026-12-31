@@ -362,7 +362,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
  <nav class="tabs" aria-label="Rubriques">
   <a href="#" data-v="journal">Journal</a>
-  <a href="#semaine" data-v="semaine" id="t-semaine" hidden>La semaine</a>
+  <a href="#semaine" data-v="semaine" id="t-semaine">La semaine</a>
   <a href="#agenda" data-v="agenda">Agenda</a>
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
   <a href="#favoris" data-v="favoris">Top &amp; favoris</a>
@@ -384,7 +384,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
 
  <section class="view" id="v-semaine" hidden>
   <h2>Le résumé de la semaine</h2>
-  <p class="lead">Chaque dimanche : les 5 infos à retenir de la semaine et le classement du quiz. Touche une ligne pour le détail.</p>
+  <p class="lead">Les 5 infos à retenir de la semaine (mis à jour chaque dimanche) et le classement du quiz. Touche une ligne pour le détail.</p>
   <div id="sem-box"></div><div class="clt" id="sem-clt" style="margin-top:22px"></div>
  </section>
  <section class="view" id="v-agenda" hidden>
@@ -536,7 +536,6 @@ function journal(){depuis();const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]
 const parisJour=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
 const dimanche=()=>new Date().toLocaleDateString('en-US',{timeZone:'Europe/Paris',weekday:'short'})==='Sun';
 function semaine(){
- if(!dimanche()){location.hash='';return}
  const w=D.semaines[0];
  $('sem-box').innerHTML=w?`<h3 class="sec-t">${e(w.titre)}</h3><ol class="sem-top">${(w.top||[]).slice(0,5).map(t=>`<li><details><summary><h4>${e(t.titre)}</h4></summary><p>${e(t.texte)}</p><p class="src">${t.date?court(t.date)+' · ':''}${src(t)}</p></details></li>`).join('')}</ol>`:'<p class="vide">Le résumé de la semaine arrive dans la matinée.</p>';
  classement();
@@ -755,7 +754,6 @@ function appliquer(){
  const U=user&&USERS[user];
  MES=['Lamborghini','Koenigsegg','Mansory','Bugatti'];
  $('qui').textContent=LS.get('ja-pseudo','')?'· Bonjour '+LS.get('ja-pseudo',''):'';
- $('t-semaine').hidden=!dimanche();
  document.querySelector('#marques-sec .sec-t').textContent=user==='u2'?'Tes voitures · dernières nouvelles':'Mes marques · dernières nouvelles';
  route();
 }
