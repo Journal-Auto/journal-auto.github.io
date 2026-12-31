@@ -204,11 +204,60 @@ for f in fiches:
 def _top(cle, aff, rev=True):
     L = sorted([x for x in cl if x[cle]], key=lambda x: x[cle], reverse=rev)[:5]
     return "".join(f'<li><a href="{e(x["sl"])}.html">{e(x["nom"])}</a> <span class="muted">· {e(x[aff])}</span></li>' for x in L)
-classements = f"""<h2 id="classements">🏆 Les classements</h2>
-<div class="box"><h2>Les plus puissantes</h2><ol class="l">{_top("ch", "p")}</ol></div>
-<div class="box"><h2>Les plus rares</h2><ol class="l">{_top("nb", "ex", False)}</ol></div>
-<div class="box"><h2>Les plus chères</h2><ol class="l">{_top("prix", "px")}</ol><p class="muted">Seulement les fiches dont le prix est connu. Prix en dollars convertis à titre indicatif.</p></div>"""
-corps = corps.replace('<div class="box"><ul class="l">', classements + '\n<h2>Toutes les fiches</h2>\n<div class="box"><ul class="l">', 1)
+def _z(f):
+    c = comp.get("%s|%s" % (f["marque"], f["modele"])) or {}
+    return c.get("zero100_txt") or ""
+def _carte(f, x):
+    stats = [("0 à 100", _z(f)), ("Prix", f.get("prix") or ""), ("Exemplaires", f.get("exemplaires") or ""), ("Moteur", f.get("moteur") or "")]
+    stats = "".join(f'<div><span>{e(k)}</span><b>{e(v)}</b></div>' for k, v in stats if v and v != "Non publié")
+    pt = str(f.get("puissance") or "")
+    if x["ch"]:
+        big = "{:,}".format(x["ch"]).replace(",", "\xa0") + " ch"
+        puis = f'<div class="fp">{e(big)}</div>' + (f'<div class="muted" style="font-size:13px">{e(pt)}</div>' if pt.strip() != big.replace("\xa0", " ") and len(pt) > 10 else "")
+    else:
+        puis = f'<div class="fp" style="font-size:20px">{e(pt)}</div>' if pt else ""
+    cherche = sn_py(" ".join([f["marque"], f["modele"], f.get("moteur") or ""]))
+    return (f'<article class="fc" data-m="{e(f["marque"])}" data-t="{e(cherche)}" data-ch="{x["ch"] or 0}" data-nb="{x["nb"] or 0}" data-prix="{int(x["prix"] or 0)}" data-nom="{e(x["nom"].lower())}">'
+            f'<span class="chip">{e(f["marque"])}</span><h3><a href="{e(x["sl"])}.html">{e(f["modele"])}</a></h3>'
+            f'{puis}'
+            f'<div class="fs">{stats}</div><a class="fv" href="{e(x["sl"])}.html">Voir la fiche →</a></article>')
+def sn_py(t):
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip()
+marques = sorted({f["marque"] for f in fiches}, key=str.lower)
+cartes = "".join(_carte(f, x) for f, x in sorted(zip(fiches, cl), key=lambda fx: -(fx[1]["ch"] or 0)))
+corps = f"""<h1>Fiches techniques des hypercars</h1>
+<p>{len(fiches)} hypercars et voitures d'exception suivies par le {NOM} : puissance, 0 à 100 km/h, prix et nombre d'exemplaires.</p>
+<style>
+.outils{{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}}.outils input,.outils select{{flex:1 1 170px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}}
+.marques{{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}}.marques button{{flex:none;font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}}.marques button[aria-pressed=true]{{background:var(--accent);border-color:var(--accent);color:#fff}}
+.grille{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+.fc{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;position:relative}}
+.fc .rang{{position:absolute;top:10px;right:12px;font-weight:800;color:var(--muted);font-size:14px}}
+.fc h3{{margin:0;font-size:19px;line-height:1.2}}.fc h3 a{{color:inherit;text-decoration:none}}
+.fp{{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:30px;color:var(--accent);line-height:1.1}}
+.fs{{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}}.fs span{{display:block;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.04em}}.fs b{{font-weight:600}}
+.fv{{margin-top:auto;padding-top:6px;font-weight:700}}
+</style>
+<div class="outils" id="classements"><input id="fq" type="search" placeholder="Chercher une voiture (ex. : Tourbillon)" aria-label="Chercher une voiture">
+<select id="ftri" aria-label="Trier"><option value="ch">🏆 Les plus puissantes</option><option value="nb">💎 Les plus rares</option><option value="prix">💰 Les plus chères</option><option value="nom">A → Z</option></select></div>
+<div class="marques" id="fm"><button aria-pressed="true" data-m="">Toutes</button>{"".join(f'<button aria-pressed="false" data-m="{e(m)}">{e(m)}</button>' for m in marques)}</div>
+<p class="muted" id="fn"></p>
+<div class="grille" id="fg">{cartes}</div>
+<p class="muted">Rares et chères : seulement les fiches dont le nombre d'exemplaires ou le prix est connu. Prix en dollars convertis à titre indicatif.</p>
+<script>
+(()=>{{const g=document.getElementById('fg'),C=[...g.children];let M='';
+const sn=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function maj(){{const q=sn(document.getElementById('fq').value.trim()),t=document.getElementById('ftri').value;
+ const V=C.filter(c=>(!M||c.dataset.m===M)&&(!q||c.dataset.t.includes(q))&&(t==='ch'||t==='nom'||+c.dataset[t]>0));
+ V.sort((a,b)=>t==='nom'?a.dataset.nom.localeCompare(b.dataset.nom):t==='nb'?a.dataset.nb-b.dataset.nb:b.dataset[t]-a.dataset[t]);
+ C.forEach(c=>{{c.hidden=true;c.querySelector('.rang')?.remove()}});
+ V.forEach((c,i)=>{{c.hidden=false;g.appendChild(c);if(t!=='nom'&&i<3){{const r=document.createElement('span');r.className='rang';r.textContent=['🥇','🥈','🥉'][i];c.appendChild(r)}}}});
+ document.getElementById('fn').textContent=V.length+' fiche'+(V.length>1?'s':'')}}
+document.getElementById('fq').addEventListener('input',maj);document.getElementById('ftri').addEventListener('change',maj);
+document.getElementById('fm').addEventListener('click',ev=>{{const b=ev.target.closest('button');if(!b)return;M=b.dataset.m;document.querySelectorAll('#fm button').forEach(x=>x.setAttribute('aria-pressed',x===b));maj()}});
+const h=location.hash.slice(1);if(['ch','nb','prix','nom'].includes(h))document.getElementById('ftri').value=h;maj()}})();
+</script>"""
 ecrire("hypercars/index.html", page("hypercars/index.html", "Fiches techniques des hypercars : puissance, prix, exemplaires · " + NOM,
                                     "Les fiches techniques des hypercars : Bugatti, Lamborghini, Rimac, Koenigsegg… Puissance, 0 à 100 km/h, prix et exemplaires.", corps))
 for sl, m in man_h.items():
@@ -265,10 +314,7 @@ for d in dates:
 pages["editions/"] = dates[0] if dates else ""
 
 # ---------------------------------------------------------------- une page par article (pour le partage)
-FIAB = (lire_json("fiabilite.json", {}) or {}).get("niveaux") or {}
 POURTOI = (lire_json("pourtoi.json", {}) or {}).get("textes") or {}
-FIAB_TXT = {"officiel": "✅ Officiel : annoncé par la marque ou l'organisme concerné", "plusieurs": "🟢 Confirmé par plusieurs médias",
-            "rumeur": "🟠 Rumeur : information non confirmée", "un": "🔵 Rapporté par un seul média pour l'instant"}
 nb_art = 0
 for ed in editions:
     d = ed["date"]
@@ -278,11 +324,10 @@ for ed in editions:
         sl = "%s-%s" % (d, slug(it["titre"]))
         ph = it.get("photo") if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9a-z-]{1,30}\.jpg", it.get("photo") or "") and os.path.exists(os.path.join(SITE, it.get("photo"))) else None
         cred = re.sub(r"^Photos?\s*:\s*", "", str(it.get("credit") or ""), flags=re.I)
-        niv = FIAB.get(it.get("url") or "", "un")
         desc = (it.get("quoi") or it["titre"])[:300]
         corps = f"""<span class="chip">{e(RUB.get(it.get('rubrique'), it.get('rubrique') or ''))}</span>
 <h1>{e(it['titre'])}</h1>
-<p class="muted">{date_fr(d)} · {e(FIAB_TXT.get(niv, FIAB_TXT['un']))}</p>
+<p class="muted">{date_fr(d)}</p>
 {f'<img src="../{e(ph)}" alt="{e(it["titre"])}"><p class="muted">Photo d’illustration{(" · " + e(cred)) if cred else ""}</p>' if ph else ''}
 <div class="box">
 <p><b>Ce qui se passe.</b> {e(it.get('quoi'))}</p>
