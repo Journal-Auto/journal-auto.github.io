@@ -185,7 +185,7 @@ export default {
         const total = Q.questions.length; let score = 0;
         const chiffre = Q.questions.some(q => Array.isArray(q.c));
         let gardes = {}; if (chiffre) { await env.DB.prepare(T_REP).run(); for (const x of (await env.DB.prepare("SELECT i, choix FROM reponses WHERE joueur = ? AND quiz = ?").bind(b.joueur, Q.id).all()).results) gardes[x.i] = x.choix; }
-        for (let i = 0; i < total; i++) { const sol = await solution(env, Q.id, i, Q.questions[i]); const ch = chiffre ? gardes[i] : Number(b.reponses[i]); if (sol && ch === sol.b) score++; }
+        for (let i = 0; i < total; i++) { const sol = await solution(env, Q.id, i, Q.questions[i]); const ch = chiffre && (gardes[i] !== undefined || Q.id >= "2027-01-02") ? gardes[i] : Number(b.reponses[i]); if (sol && ch === sol.b) score++; }
         const avant = await podium(env);
         const r = await env.DB.prepare("INSERT OR IGNORE INTO scores (joueur, quiz, semaine, score, total, cree) VALUES (?, ?, ?, ?, ?, ?)").bind(b.joueur, Q.id, semaine(), score, total, Date.now()).run();
         if (r.meta.changes > 0 && score > 0 && ctx) ctx.waitUntil(doublage(env, avant, b.joueur).catch(() => {}));
