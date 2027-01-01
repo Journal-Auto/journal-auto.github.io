@@ -251,6 +251,9 @@ html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) l
 .salut[hidden]{display:none}
 .b-suiv{float:right;margin:0 0 6px 8px;font:600 .85rem var(--f-body,inherit);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.b-suiv[aria-pressed=true]{background:#E10600;border-color:#E10600;color:#fff}
 .t-tout{display:inline-block;margin-top:2px;font-weight:600;font-size:.92rem}
+.lex{all:unset;cursor:help;text-decoration:underline dotted 1.5px;text-underline-offset:3px}.lex:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lex-pop{position:fixed;z-index:55;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:.95rem;line-height:1.45}.lex-pop p{margin:4px 0 0}
+.rebours{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;font-size:.95rem;line-height:1.5}.rebours .rb-t{font:italic 800 1.15rem var(--f-display);color:var(--accent)}.rebours .rb-h{color:var(--muted);font-size:.85rem}
 .chip.nouv{background:#E10600;color:#fff;margin-left:6px}
 .mes-suj,.ces-l{display:block;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #E10600;border-radius:10px;font-size:.95rem;line-height:1.5}.mes-suj a{font-weight:600}.ces-l{text-decoration:none;color:inherit}
 .une-lead{border-left:4px solid var(--accent,#E10600)}.une-lead h4{font-size:1.35em}
@@ -375,6 +378,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <button class="b-mnu" id="b-mnu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="Ouvrir le menu"><span class="brg" aria-hidden="true"><i></i><i></i><i></i></span></button>
  </header>
  <div class="mnu-fond" id="mnu-fond" hidden></div>
+ <div class="lex-pop" id="lex-pop" role="dialog" aria-label="Définition" hidden></div>
  <nav class="mnu" id="mnu" aria-label="Menu" hidden>
   <a href="#" data-v="journal">📰 Journal</a>
   <a href="#semaine" data-v="semaine">🗓️ La semaine</a>
@@ -547,18 +551,51 @@ function edition(){
  const tous=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));const lim=+RG().n||0;const coupe=lim>1&&!plusActus&&!actif()&&!$('q').value.trim()&&tous.length>lim;const its=coupe?tous.slice(0,lim):tous;
  $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2><p class="ia">🤖 Résumé chaque matin par une IA à partir des sources citées. <a href="contact.html#erreur">Signaler une erreur</a> · <a href="corrections.html">Corrections</a></p>${'speechSynthesis' in window?``:''}</div>
  ${x===D.editions[0]&&!actif()&&!$('q').value.trim()?(()=>{const N=sujNouveaux();return N.length?`<div class="mes-suj">🔔 <b>Du nouveau sur tes sujets :</b> ${N.map(t=>`<a data-vu="${e(slugS(t.sujet))}" href="sujets/${e(slugS(t.sujet))}.html">${e(t.sujet)}</a>`).join(' · ')}</div>`:''})():''}
+ ${x===D.editions[0]&&!actif()?'<div class="rebours" id="rebours" hidden></div>':''}
  ${x===D.editions[0]&&parisJour()<='2027-01-17'?`<a class="ces-l" href="ces.html">🎪 <b>CES (6-9 janv.) et Salon de Bruxelles (9-17 janv.)</b> : le programme et les annonces →</a>`:''}
  ${RT&&RT.une&&RT.une.date===x.date&&RT.une.titre&&!actif()&&!$('q').value.trim()?`<article class="item une-lead"><div class="body"><span class="chip nouveautes">À la une</span><h4>${e(RT.une.titre)}</h4><p>${e(RT.une.texte||'')}</p>${/^sujets\/[a-z0-9-]+\.html$/.test(RT.une.lien||'')?`<p class="src"><a href="${e(RT.une.lien)}">Tout le suivi du sujet →</a></p>`:''}</div></article>`:''}
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
-  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
-  <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
+  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span>${estNouveau(x.date,n)?'<span class="chip nouv">Nouveau</span>':''}<h4>${e(it.titre)}</h4>
+  ${(()=>{const u=new Set();return `<dl><dt>Ce qui se passe</dt><dd>${lexT(it.quoi,u)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${lexT(it.chiffres,u)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${lexT(it.pourquoi,u)}</dd>`:''}`})()}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="${e(artU(x.date,it))}" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
  ${(()=>{const S=suiteSansUne(x);return S.length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${S.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''})()}`;
+ rebours();
 }
 let suiviTout=false;
+// ---- Petit lexique auto : mots soulignés dans les articles, explication au toucher (lexique.json).
+let LEX=[];
+fetch('lexique.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{LEX=(j.mots||[]).map((x,i)=>{try{const g=x.m.startsWith('(?<=')?'':'(?<![\\p{L}\\d])';return{i,t:x.t,d:x.d,re:new RegExp(g+'(?:'+x.m+')(?![\\p{L}])','iu')}}catch{return null}}).filter(Boolean);if(!location.hash||location.hash==='#')edition()}).catch(()=>{});
+function lexT(t,u){const s=e(t);if(!LEX.length||u.size>=4)return s;const M=[];
+ for(const L of LEX){if(u.has(L.i)||u.size+M.length>=4)continue;const m=L.re.exec(s);if(!m)continue;const a=m.index,b=a+m[0].length;if(M.some(x=>a<x.b&&b>x.a))continue;M.push({a,b,i:L.i})}
+ if(!M.length)return s;M.sort((x,y)=>x.a-y.a);let o='',k=0;for(const x of M){u.add(x.i);o+=s.slice(k,x.a)+`<button type="button" class="lex" data-lex="${x.i}" aria-haspopup="dialog">${s.slice(x.a,x.b)}</button>`;k=x.b}return o+s.slice(k)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.lex'),pop=$('lex-pop');
+ if(!b){if(pop&&!pop.hidden&&!ev.target.closest('#lex-pop'))pop.hidden=true;return}
+ const L=LEX.find(x=>x.i===+b.dataset.lex);if(!L)return;lexY=scrollY;document.querySelectorAll('.lex[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'));b.setAttribute('aria-expanded','true');pop.innerHTML=`<b>${e(L.t)}</b><p>${e(L.d)}</p>`;pop.hidden=false;
+ const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);pop.style.width=w+'px';pop.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+ const h=pop.offsetHeight;pop.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px'});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('lex-pop')&&!$('lex-pop').hidden)$('lex-pop').hidden=true});
+let lexY=0;addEventListener('scroll',()=>{const p=$('lex-pop');if(p&&!p.hidden&&Math.abs(scrollY-lexY)>60)p.hidden=true},{passive:true});
+// ---- Pastille « Nouveau » : articles pas encore affichés lors d'une visite précédente (gardé dans l'appareil, ja-vus-art).
+let VUS=LS.get('ja-vus-art',null);const vusVisite=new Set();
+function estNouveau(d,n){const k=d+'#'+n;vusVisite.add(k);if(!VUS)return false;return !VUS[k]&&d>=new Date(Date.now()-3*864e5).toISOString().slice(0,10)}
+function noteVus(){if(!D||!D.editions)return;const V=VUS||{};const lim=new Date(Date.now()-21*864e5).toISOString().slice(0,10);
+ if(!VUS)for(const x of D.editions)(x.items||[]).forEach((_,n)=>V[x.date+'#'+n]=1);for(const k of vusVisite)V[k]=1;for(const k in V)if(k.slice(0,10)<lim)delete V[k];LS.set('ja-vus-art',V)}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')noteVus()});addEventListener('pagehide',noteVus);
+// ---- Compte à rebours de la prochaine grande révélation (agenda, dans les 10 jours).
+function prochainMoment(){const auj=parisJour(),max=new Date(Date.now()+10*864e5).toISOString().slice(0,10);
+ const L=(D.agenda||[]).filter(a=>a.date>=auj&&a.date<=max&&(a.type==='presentation'||/révélation|proclamation|première mondiale|dévoil/i.test(a.titre+' '+(a.details||'')))).sort((a,b)=>a.date.localeCompare(b.date));
+ for(const a of L){const m=/(\d{1,2}) ?h ?(\d{2})?/.exec(a.details||''),paris=/heure de Paris/i.test(a.details||'')||/Bruxelles|Paris|France/i.test((a.lieu||'')+' '+a.titre);
+  let t;if(m&&paris){const off=new Date(a.date+'T12:00:00Z').toLocaleString('en-US',{timeZone:'Europe/Paris',timeZoneName:'shortOffset'}).match(/GMT([+-]\d+)/);t=Date.parse(a.date+'T'+String(m[1]).padStart(2,'0')+':'+(m[2]||'00')+':00'+(off?(off[1].length===2?off[1][0]+'0'+off[1][1]:off[1])+':00':'+01:00'))}
+  else t=Date.parse(a.date+'T00:00:00+01:00');if(t+3*3600e3>Date.now())return{a,t,heure:!!(m&&paris)}}return null}
+let reboursT=0;
+function rebours(){const el=$('rebours');if(!el)return;const P=prochainMoment();if(!P){el.hidden=true;return}
+ const ms=P.t-Date.now(),nom=P.a.titre.replace(/^Révélation de (la |le |l')?/i,'');let txt;
+ if(ms<=0)txt='C\'est maintenant !';else{const j=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4);txt=P.heure?(j?j+' j '+h+' h '+mi+' min':h?h+' h '+mi+' min':mi+' min'):(j>1?'dans '+j+' jours':j===1?'demain':'aujourd\'hui')}
+ el.innerHTML=`⏱️ <b>${e(nom)}</b> <span class="rb-t">${P.heure&&ms>0?'dans ':''}${e(txt)}</span>${P.heure?` <span class="rb-h">(${e(new Date(P.t).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}))})</span>`:''} <a href="#agenda">Agenda →</a>`;el.hidden=false;
+ clearTimeout(reboursT);reboursT=setTimeout(rebours,30000)}
 // « Suite des épisodes » : on retire les sujets déjà à la une (bloc « À la une » ou première actu), pour ne pas répéter la même info.
 const motsCles=t=>new Set(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z][a-z0-9]{3,}/g)||[]);
 function suiteSansUne(x){const L=x.suite||[];const une=[RT&&RT.une&&RT.une.date===x.date?RT.une.titre:'',((x.items||[])[0]||{}).titre].join(' '),M=motsCles(une);
@@ -935,7 +972,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidde
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
 ntLie();ntSujets();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
-const TR_SANS=/^ja-(notif|visite|vu$|vu-src|acces|sponsor-c|pluie|mieux)/;
+const TR_SANS=/^ja-(notif|visite|vu$|vu-src|acces|sponsor-c|pluie|mieux|vus-art)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const trB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),trBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function trCles(code){const E=new TextEncoder(),id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('journal-auto-id:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');

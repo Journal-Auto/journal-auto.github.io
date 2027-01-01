@@ -1,0 +1,165 @@
+{
+ "_note": "Petit lexique auto : les mots trouvés dans les articles sont soulignés, on touche pour lire l'explication. « m » = expression régulière (sans tenir compte des majuscules), « t » = titre affiché, « d » = explication simple.",
+ "mots": [
+  {
+   "m": "WLTP",
+   "t": "WLTP",
+   "d": "La façon officielle de mesurer la consommation, le CO2 et l'autonomie d'une voiture neuve en Europe. Les résultats sont faits en laboratoire : sur la route, on fait souvent un peu moins bien."
+  },
+  {
+   "m": "hybrides? rechargeables?|PHEV",
+   "t": "Hybride rechargeable",
+   "d": "Une voiture avec un moteur essence et un moteur électrique, et une batterie qu'on branche sur une prise. Elle peut rouler quelques dizaines de kilomètres en électrique seulement."
+  },
+  {
+   "m": "micro-hybrides?|mild hybrid",
+   "t": "Micro-hybride",
+   "d": "Un petit moteur électrique aide le moteur essence ou diesel au démarrage et en accélération, mais la voiture ne roule jamais en électrique seule."
+  },
+  {
+   "m": "hybrides? non rechargeables?|full hybrid",
+   "t": "Hybride non rechargeable",
+   "d": "Une voiture essence avec un moteur électrique et une petite batterie qui se recharge toute seule en roulant et en freinant. On ne la branche jamais."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)ch\\b",
+   "t": "ch (chevaux)",
+   "d": "L'unité de puissance utilisée en France (cheval-vapeur, aussi écrit CV ou PS en Allemagne). 1 ch = 0,736 kW."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)b?hp\\b",
+   "t": "hp",
+   "d": "Le « cheval » américain et britannique, un peu plus fort que le nôtre : 100 hp = 101 ch. Le journal écrit toujours la valeur en ch."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)kWh\\b",
+   "t": "kWh",
+   "d": "La quantité d'énergie qu'une batterie peut stocker, comme les litres d'un réservoir. Plus il y a de kWh, plus l'autonomie est grande."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)kW\\b",
+   "t": "kW",
+   "d": "Une unité de puissance. Pour un moteur, kW × 1,36 = ch. Pour une borne, c'est la vitesse de recharge : plus il y a de kW, plus ça va vite."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)Nm\\b",
+   "t": "Nm (couple)",
+   "d": "Le couple, c'est la force qui pousse la voiture au démarrage et en reprise. Plus il est élevé, plus on est collé au siège."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)lb-ft\\b",
+   "t": "lb-ft",
+   "d": "L'unité de couple utilisée aux États-Unis. Pour avoir des Nm, on multiplie par 1,36 : 500 lb-ft = environ 680 Nm."
+  },
+  {
+   "m": "(?<=\\d[\\s\\u00a0\\u202f]?)mph\\b",
+   "t": "mph",
+   "d": "Miles par heure, la vitesse aux États-Unis et au Royaume-Uni. 60 mph = 97 km/h, 100 mph = 161 km/h."
+  },
+  {
+   "m": "g/km",
+   "t": "g/km de CO2",
+   "d": "Les grammes de CO2 rejetés par kilomètre parcouru. C'est ce chiffre qui fixe le malus en France."
+  },
+  {
+   "m": "malus",
+   "t": "Malus écologique",
+   "d": "Une taxe payée à l'achat d'une voiture neuve qui rejette beaucoup de CO2 ou qui est très lourde. En 2027, elle commence à 103 g/km."
+  },
+  {
+   "m": "restomods?",
+   "t": "Restomod",
+   "d": "Une voiture ancienne refaite avec des pièces modernes (moteur, freins, électronique) tout en gardant son look d'origine."
+  },
+  {
+   "m": "hypercars?",
+   "t": "Hypercar",
+   "d": "Une voiture encore plus puissante, rare et chère qu'une supercar : souvent plus de 1 000 ch, quelques centaines d'exemplaires et plusieurs millions d'euros."
+  },
+  {
+   "m": "one-off|pièce unique",
+   "t": "One-off",
+   "d": "Une voiture fabriquée en un seul exemplaire, souvent pour un seul client."
+  },
+  {
+   "m": "concept(?:-car)?s?\\b",
+   "t": "Concept-car",
+   "d": "Une voiture montrée pour donner une idée du futur. Elle n'est pas forcément vendue telle quelle."
+  },
+  {
+   "m": "restylages?|facelift",
+   "t": "Restylage",
+   "d": "Une mise à jour d'un modèle au milieu de sa carrière : nouveaux phares, nouvel écran, petits changements, mais la même base."
+  },
+  {
+   "m": "plateformes?",
+   "t": "Plateforme",
+   "d": "La base technique commune (châssis, batterie, électronique) sur laquelle un constructeur fabrique plusieurs modèles différents."
+  },
+  {
+   "m": "biturbo",
+   "t": "Biturbo",
+   "d": "Un moteur avec deux turbos, qui soufflent de l'air dans le moteur pour gagner beaucoup de puissance."
+  },
+  {
+   "m": "\\bV(?:8|10|12)\\b|\\bW16\\b",
+   "t": "V8, V12, W16",
+   "d": "La forme du moteur et son nombre de cylindres : un V8 a 8 cylindres en V, un V12 en a 12. Le W16 de Bugatti en a 16, rangés en W."
+  },
+  {
+   "m": "0 à 100 km/h",
+   "t": "0 à 100 km/h",
+   "d": "Le temps pour passer de l'arrêt à 100 km/h. Une voiture familiale met environ 10 s, une hypercar moins de 2,5 s."
+  },
+  {
+   "m": "Nürburgring|Nordschleife",
+   "t": "Nürburgring",
+   "d": "Un circuit allemand très long (près de 21 km) et difficile. Y battre un record de tour est un grand argument pour les marques."
+  },
+  {
+   "m": "homologu(?:é|ée|és|ées|ation)",
+   "t": "Homologation",
+   "d": "L'autorisation officielle de rouler sur la route ou d'être vendue, après des tests de sécurité et de pollution."
+  },
+  {
+   "m": "rappels?",
+   "t": "Rappel",
+   "d": "Quand un constructeur découvre un défaut, il demande aux propriétaires de revenir au garage. La réparation est gratuite."
+  },
+  {
+   "m": "robotaxis?",
+   "t": "Robotaxi",
+   "d": "Un taxi qui roule sans chauffeur, piloté par des caméras, des capteurs et un ordinateur."
+  },
+  {
+   "m": "conduite (?:autonome|assistée)|pilote automatique|FSD",
+   "t": "Conduite assistée ou autonome",
+   "d": "La voiture aide à conduire (garder la voie, freiner, changer de file). Aujourd'hui en Europe, le conducteur doit toujours surveiller la route."
+  },
+  {
+   "m": "\\bLOA\\b|\\bLLD\\b|leasing",
+   "t": "LOA, LLD, leasing",
+   "d": "Louer une voiture neuve contre un loyer chaque mois. En LOA, on peut l'acheter à la fin ; en LLD, on la rend."
+  },
+  {
+   "m": "\\bZFE\\b",
+   "t": "ZFE",
+   "d": "Zone à faibles émissions : certaines villes interdisent les voitures les plus polluantes selon leur vignette Crit'Air."
+  },
+  {
+   "m": "superchargeurs?|recharge rapide|bornes? rapides?",
+   "t": "Recharge rapide",
+   "d": "Des bornes très puissantes (50 kW et plus) qui rechargent une voiture électrique en 20 à 40 minutes au lieu de plusieurs heures."
+  },
+  {
+   "m": "autonomie",
+   "t": "Autonomie",
+   "d": "La distance qu'une voiture électrique peut parcourir avec une batterie pleine."
+  },
+  {
+   "m": "séries? limitées?",
+   "t": "Série limitée",
+   "d": "Un modèle fabriqué en nombre fixé à l'avance. Plus il est petit, plus la voiture est rare et prend de la valeur."
+  }
+ ]
+}
