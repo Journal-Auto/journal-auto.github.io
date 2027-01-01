@@ -373,7 +373,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <a href="#semaine" data-v="semaine">🗓️ La semaine</a>
   <a href="#agenda" data-v="agenda">📅 Agenda</a>
   <a href="#fiches" data-v="fiches">🏎️ Fiches hypercars</a>
-  <a href="#favoris" data-v="favoris">♥︎ Top &amp; favoris</a>
+  <a href="#favoris" data-v="favoris">♥︎ Favoris</a>
   <a href="#quiz" data-v="quiz">🏁 Quiz</a>
   <a href="rappels.html">⚠️ Rappels</a>
   <a href="sujets/">🔔 Sujets suivis</a>
@@ -408,7 +408,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <a href="#semaine" data-v="semaine" id="t-semaine">La semaine</a>
   <a href="#agenda" data-v="agenda">Agenda</a>
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
-  <a href="#favoris" data-v="favoris">Top &amp; favoris</a>
+  <a href="#favoris" data-v="favoris">Favoris</a>
   <a href="#quiz" data-v="quiz">Quiz</a>
  </nav>
 
@@ -444,10 +444,10 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <div class="filtres" id="fi-filtres"></div><div class="cards" id="fi-list"></div>
  </section>
  <section class="view" id="v-favoris" hidden>
-  <h2>Mon top et mes favoris</h2>
+  <h2>Mes favoris</h2>
   <p class="lead">Les actualités gardées avec le cœur ♡. Elles restent dans ce navigateur, sur cet appareil.</p>
-  <div id="top-m" style="margin-bottom:26px"></div>
-  <h3 class="sec-t">Mes favoris</h3><div class="cards" id="fav-list"></div>
+  <div id="top-m" hidden></div>
+  <div class="cards" id="fav-list"></div>
  </section>
 
  <section class="view" id="v-quiz" hidden>
@@ -545,7 +545,7 @@ function edition(){
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
-  <div class="body">${favB(x.date+'#'+n)}${etoiles(x.date+'#'+n,it.titre,x.date)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
+  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span><h4>${e(it.titre)}</h4>
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="${e(artU(x.date,it))}" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
@@ -637,7 +637,7 @@ function topMois(){const m=new Date().toISOString().slice(0,7),N=LS.get(nKey(),{
  const mois=new Date().toLocaleDateString('fr-FR',{month:'long'});
  return `<h3 class="sec-t">Mon top de ${e(mois)}</h3>`+(L.length?`<ol class="top-m">${L.map(([k,v],i)=>`<li><span class="rk">${i+1}</span><div><h4>${e(v.t)}</h4><small>${'★'.repeat(v.n)}<span class="off">${'★'.repeat(5-v.n)}</span> · ${court(v.d)}</small></div></li>`).join('')}</ol>`:'<p class="vide">Donne 4 ou 5 étoiles ★ aux nouveautés du journal : elles apparaîtront ici dans ton top du mois.</p>')}
 function favoris(){
- $('top-m').innerHTML=topMois();
+ $('top-m').innerHTML='';// Les étoiles ont été retirées (1er janvier 2027) : plus de « Mon top du mois ». Les anciennes notes restent dans l'appareil.
  const L=D.editions.flatMap(x=>(x.items||[]).map((it,n)=>({x,it,n}))).filter(o=>favs.has(o.x.date+'#'+o.n));
  $('fav-list').innerHTML=L.map(({x,it,n})=>`<div class="card">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||'')}</span><h4>${e(it.titre)}</h4><p>${e(it.quoi)}</p><p class="meta">${court(x.date)} · ${src(it)}</p></div>`).join('')||'<p class="vide">Aucun favori pour le moment. Touche le cœur ♡ d\'une actualité pour la garder ici.</p>';
 }
@@ -663,7 +663,7 @@ function quiz(){
  let html='',ouvert=true;
  J.forEach((Q,n)=>{if(!ouvert)return;const R=LS.get(qKey(Q.id),{}),fini=qzFini(Q),pts=Q.questions.filter((x,i)=>R[i]===x.bonne).length;
   const num=J.length>1&&Q.id.length>10?' · n°'+(n+1):'';
-  html+=`<div class="qz-bloc" data-qid="${e(Q.id)}"><h3 class="sec-t">${e(Q.titre)}${num&&!/n°/.test(Q.titre)?num:''}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span><span class="mieux"></span><a class="qz-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`🏁 ${Q.titre} : ${pts}/${Q.questions.length}\n${qzGrille(Q,R)}\nTu fais mieux ? https://journal-auto.github.io/#quiz`)}">Envoyer sur WhatsApp</a></div>`:''}
+  html+=`<div class="qz-bloc" data-qid="${e(Q.id)}"><h3 class="sec-t">${e(Q.titre)}${num&&!/n°/.test(Q.titre)?num:''}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span><span class="mieux"></span><a class="qz-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`🏁 ${Q.titre} : ${pts}/${Q.questions.length}\n${qzGrille(Q,R)}\nTu fais mieux ? https://journal-auto.github.io/?src=wa#quiz`)}">Envoyer sur WhatsApp</a></div>`:''}
   <div class="qz">${Q.questions.map((x,i)=>{const r=R[i];const rep=r!=null;return `<div class="qq"><h4><span class="num">${i+1}.</span>${e(x.q)}</h4><div class="rep">${x.choix.map((c,k)=>`<button data-qi="${i}" data-qc="${k}" data-qid="${e(Q.id)}" ${rep?'disabled':''} class="${rep&&k===x.bonne?'ok':rep&&k===r?'ko':''}">${e(c)}</button>`).join('')}</div>${rep?`<p class="expl">${r===x.bonne?'✓ Bonne réponse. ':'✗ Raté. '}${e(x.explication)}${/^\d{4}-\d\d-\d\d$/.test(x.date||'')?` <a href="editions/${e(x.date)}.html">Lire l'article →</a>`:''}</p>`:''}</div>`}).join('')}</div></div>`;
   if(!fini){ouvert=false;if(n<J.length-1)html+=`<p class="vide">🔒 ${J[n+1].id.length===10?'Le quiz de la semaine':'Le quiz n°'+(n+2)} s'ouvre quand tu as fini celui-ci.</p>`}});
  if(ouvert)html+='<p class="vide">C\'est tout pour aujourd\'hui. Nouveaux quiz demain matin !</p>';
@@ -810,14 +810,26 @@ function route(){
 }
 let dejaCompte='';
 // Statistiques anonymes : un compteur par jour, sans cookie, sans IP, sans identifiant.
+// Provenance : seulement une catégorie (WhatsApp, Google, autre moteur, réseau social, autre site, appli installée, direct), jamais le lien exact.
+function provenance(){const p=new URLSearchParams(location.search),u=(p.get('utm_source')||p.get('src')||'').toLowerCase();
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return'appli';
+ let h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch{}
+ if(/whatsapp|^wa$/.test(u)||/whatsapp|(^|\.)wa\.me$|l\.wl\.co/.test(h))return'whatsapp';
+ if(u==='google'||/(^|\.)google\./.test(h))return'google';
+ if(/(^|\.)(bing|duckduckgo|qwant|ecosia|yahoo|yandex|search\.brave|startpage|lilo)\./.test(h))return'recherche';
+ if(/insta|tiktok|snap|facebook|youtube|discord|reddit/.test(u)||/instagram|facebook|(^|\.)fb\.|tiktok|snapchat|(^|\.)t\.co$|twitter|(^|\.)x\.com$|youtube|reddit|linkedin|discord|telegram/.test(h))return'reseaux';
+ return h&&h!==location.hostname?'lien':'direct'}
+// Articles les plus appréciés : compteur anonyme (♥, partage), sans identifiant.
+function artCompte(t,slug){if(location.hostname!=='journal-auto.github.io'||!/^[a-z0-9-]{3,100}$/.test(slug||''))return;fetch(CLT+'/art',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t,slug}),keepalive:true}).catch(()=>{})}
+function slugFav(k){const[d,n]=String(k).split('#'),x=D.editions.find(y=>y.date===d),it=x&&(x.items||[])[+n];return it?artU(d,it).slice(9,-5):''}
 function compter(k){if(location.hostname!=='journal-auto.github.io'||k===dejaCompte)return;dejaCompte=k;
  let nouveau=false;const j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());try{if(localStorage.getItem('ja-vu')!==j){localStorage.setItem('ja-vu',j);nouveau=true}}catch{}
- fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
+ fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,source:nouveau?provenance():undefined,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){recherche();return}const L=liste();if(L[0]&&!L.some(x=>x.date===sel))sel=L[0].date;edition()});
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('button');if(!t)return;
- if(t.dataset.f!==undefined){const k=t.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);
+ if(t.dataset.f!==undefined){const k=t.dataset.f;favs.has(k)?favs.delete(k):favs.add(k);LS.set('ja-favs',[...favs]);artCompte(favs.has(k)?'fav':'unfav',slugFav(k));
   document.querySelectorAll('.fav').forEach(b=>{if(b.dataset.f===k){b.setAttribute('aria-pressed',favs.has(k));b.textContent=favs.has(k)?'♥\uFE0E':'♡'}});if(location.hash==='#favoris')favoris();return}
  if(t.dataset.d){sel=t.dataset.d;jours();edition();t.scrollIntoView({block:'nearest',inline:'nearest'});if(innerWidth<=760)$('edition').scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.go){f={rub:'',marque:''};$('q').value='';jours();sel=t.dataset.go;if(location.hash&&location.hash!=='#'){history.pushState(null,'',location.pathname);route()}journal();document.getElementById('it-'+t.dataset.go+'-'+t.dataset.n)?.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -968,7 +980,7 @@ function alerte(m){const d=document.createElement('div');d.textContent=m;d.style
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-share]');if(!b)return;
  if(b.dataset.share==='anec')partager('L\'anecdote auto du jour',($('anec-t').textContent||'')+' · Lu sur le Journal auto :');
  else if(b.dataset.share==='clt')partager('Classement du quiz auto',b.dataset.txt||'');
- else if(b.dataset.share==='art'){const url='https://journal-auto.github.io/'+b.dataset.u;if(navigator.share){navigator.share({title:b.dataset.t,text:b.dataset.t+' · Journal auto',url}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>alerte('Lien de l\'article copié !')).catch(()=>prompt('Copie ce lien :',url))}
+ else if(b.dataset.share==='art'){const url='https://journal-auto.github.io/'+b.dataset.u;if(typeof artCompte==='function')artCompte('part',b.dataset.u.slice(9,-5));if(navigator.share){navigator.share({title:b.dataset.t,text:b.dataset.t+' · Journal auto',url}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>alerte('Lien de l\'article copié !')).catch(()=>prompt('Copie ce lien :',url))}
  else{const sc=b.closest('.score');partager('Quiz auto','J\'ai fait '+(sc&&sc.querySelector('b')?sc.querySelector('b').textContent:'')+' au quiz du Journal auto. Tu fais mieux ?')}});
 const IC=SHARE_IC;const an=document.querySelector('[data-share="anec"]');if(an)an.innerHTML=IC+'Partager';
 new MutationObserver(()=>document.querySelectorAll('.btn-art:not([data-ic])').forEach(b=>{b.dataset.ic=1;b.innerHTML=IC+'Partager l\'article'})).observe(document.getElementById('edition'),{childList:true,subtree:true});

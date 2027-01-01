@@ -74,6 +74,11 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
  <div class="card"><h2>Pages les plus vues</h2><p class="sous" id="p-sous"></p><div class="hb" id="pages"></div></div>
  <div class="card"><h2>Appareils</h2><p class="sous">Répartition des visiteurs sur la période.</p><div class="hb" id="apps"></div></div>
 </div>
+<div class="grid2">
+ <div class="card"><h2>D'où viennent les visiteurs</h2><p class="sous">Par où ils sont arrivés sur le site, une fois par jour et par appareil. « Direct » : lien tapé, favori, ou appli qui cache d'où l'on vient (souvent WhatsApp et Instagram).</p><div class="hb" id="srcs"></div></div>
+ <div class="card"><h2>Pays</h2><p class="sous">Pays des visiteurs, donné par Cloudflare (aucune adresse IP n'est gardée).</p><div class="hb" id="pays"></div></div>
+</div>
+<div class="card"><h2>Articles les plus appréciés</h2><p class="sous" id="a-sous">Cœurs ♥ (ajoutés moins retirés), partages et lectures de la page de l'article.</p><div id="arts"></div></div>
 <div class="card"><h2>Quiz</h2><p class="sous">Les parties comptées sont celles des joueurs qui ont un pseudo.</p><div class="tiles" id="qtiles" style="margin-bottom:14px"></div><div id="qtable"></div></div>
 <div class="card" id="sponsor"><h2>🤝 Sponsor</h2><p class="sous">Le sponsor s'affiche dans une fenêtre à l'ouverture du site, autant de fois par jour que tu le choisis, avec la mention « Sponsorisé ».</p>
 <p class="sp-etat" id="sp-etat">…</p><button type="button" class="sp-btn" id="sp-ouvre">➕ Ajouter un sponsor</button>
@@ -93,11 +98,14 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
 const API='https://journal-auto-classement.mon-journal.workers.dev/stats';
 const $=id=>document.getElementById(id);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NOMS={journal:'Journal',semaine:'La semaine',agenda:'Agenda',fiches:'Fiches hypercars',favoris:'Top & favoris',quiz:'Quiz'};
+const NOMS={journal:'Journal',semaine:'La semaine',agenda:'Agenda',fiches:'Fiches hypercars',favoris:'Favoris',quiz:'Quiz'};
 const nf=n=>Number(n||0).toLocaleString('fr-FR');
 const jourP=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(t);
 const court=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
-let S=null,P=30;
+let S=null,P=30,TITRES={},ALI={};
+// Titres des articles (pour « Articles les plus appréciés ») : depuis le site public.
+const slugS=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'page';
+Promise.all([fetch('../data.json',{cache:'no-store'}).then(r=>r.json()),fetch('../articles/index.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,M])=>{for(const x of d.editions||[])for(const it of x.items||[]){const m=M[x.date+'|'+(it.url||it.titre)];const k=(m&&m.slug)||x.date+'-'+slugS(it.titre);TITRES[k]=it.titre;for(const a of (m&&m.alias)||[])ALI[a]=k}rendu()}).catch(()=>{});
 const AUTH=()=>localStorage.getItem('ja-acces-stats')||'';
 const H=()=>({Authorization:'Basic '+AUTH()});
 function verrou(msg){localStorage.removeItem('ja-acces-stats');$('contenu').hidden=true;$('login').hidden=false;$('l-err').textContent=msg||'';$('maj').textContent='Accès réservé'}
@@ -118,6 +126,16 @@ function rendu(){
  $('pages').innerHTML=pg.map(([n,v])=>`<div><span>${e(n)}</span><span class="t"><i style="width:${v/pm*100}%"></i></span><span class="v">${nf(v)}</span></div>`).join('');
  const ap=[['📱 Téléphone',somme(L,'app:mobile')],['📲 Tablette (iPad)',somme(L,'app:tablette')],['💻 Ordinateur',somme(L,'app:ordi')]],at=ap.reduce((t,x)=>t+x[1],0);
  $('apps').innerHTML=at?ap.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/at*100}%"></i></span><span class="v">${Math.round(v/at*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de visiteur sur cette période.</p>';
+ const SRC=[['whatsapp','💬 WhatsApp'],['google','🔎 Google'],['recherche','🔍 Autre moteur de recherche'],['reseaux','📸 Réseaux sociaux'],['lien','🔗 Autre site'],['appli','📲 Appli installée'],['direct','⌨️ Direct']];
+ const sv=SRC.map(([k,n])=>[n,somme(L,'src:'+k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),st=sv.reduce((t,x)=>t+x[1],0);
+ $('srcs').innerHTML=st?sv.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/st*100}%"></i></span><span class="v">${Math.round(v/st*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
+ const PC={};for(const r of S.jours)if(L.includes(r.jour)&&r.cle.startsWith('pays:'))PC[r.cle.slice(5)]=(PC[r.cle.slice(5)]||0)+r.n;
+ const pv=Object.entries(PC).sort((a,b)=>b[1]-a[1]),pt=pv.reduce((t,x)=>t+x[1],0),nomP=c=>{try{return new Intl.DisplayNames(['fr'],{type:'region'}).of(c)}catch{return c}},drap=c=>/^[A-Z]{2}$/.test(c)&&c!=='XX'?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'🌐';
+ $('pays').innerHTML=pt?pv.slice(0,8).map(([c,v])=>`<div><span>${drap(c)} ${e(c==='XX'?'Inconnu':nomP(c))}</span><span class="t"><i style="width:${v/pt*100}%"></i></span><span class="v">${Math.round(v/pt*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
+ const A={};for(const r of S.jours){if(!L.includes(r.jour)||!r.cle.startsWith('art:'))continue;const[,t,...sl]=r.cle.split(':'),k=ALI[sl.join(':')]||sl.join(':');A[k]=A[k]||{fav:0,unfav:0,part:0,lu:0};A[k][t]=(A[k][t]||0)+r.n}
+ const av=Object.entries(A).map(([k,v])=>({k,c:Math.max(0,v.fav-v.unfav),p:v.part,l:v.lu})).sort((a,b)=>(b.c*3+b.p*2+b.l)-(a.c*3+a.p*2+a.l)).slice(0,10);
+ $('a-sous').textContent='Sur '+P+' jours : cœurs ♥ (ajoutés moins retirés), partages et lectures de la page de l\'article.';
+ $('arts').innerHTML=av.length?`<table><thead><tr><th>Article</th><th class="n">♥</th><th class="n">Partages</th><th class="n">Lectures</th></tr></thead><tbody>${av.map(a=>`<tr><td><a href="../articles/${e(a.k)}.html" target="_blank" rel="noopener">${e(TITRES[a.k]||a.k)}</a></td><td class="n">${nf(a.c)}</td><td class="n">${nf(a.p)}</td><td class="n">${nf(a.l)}</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
  $('qtiles').innerHTML=[['Joueurs avec pseudo',nf(S.joueurs)],['Parties jouées',nf(S.parties)],['Parties cette semaine',nf(S.partiesSemaine)],['Bonnes réponses en moyenne',S.parties?Math.round(S.moyenne*100)+' %':'—']].map(([t,b])=>`<div class="tile"><small>${e(t)}</small><b>${b}</b></div>`).join('');
  $('qtable').innerHTML=S.quiz.length?`<table><thead><tr><th>Quiz</th><th class="n">Parties</th><th class="n">Bonnes réponses</th></tr></thead><tbody>${S.quiz.map(q=>`<tr><td>${court(q.quiz.slice(0,10))}${q.quiz.length>10?(q.quiz.endsWith('b')?' · n°2':' · n°1'):''}</td><td class="n">${nf(q.n)}</td><td class="n">${Math.round(q.moy*100)} %</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Aucune partie pour le moment.</p>';
 }

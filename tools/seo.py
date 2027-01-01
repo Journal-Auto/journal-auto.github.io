@@ -365,7 +365,9 @@ for ed in editions:
 <p class="muted">Source : {source(it)}</p>
 </div>
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="../editions/{d}.html">Toute l’édition du {date_fr(d)}</a>
-<p class="muted">Résumé par une IA à partir de la source citée. <a href="../contact.html#erreur">Signaler une erreur</a> · <a href="../corrections.html">Corrections</a></p>"""
+<p class="muted">Résumé par une IA à partir de la source citée. <a href="../contact.html#erreur">Signaler une erreur</a> · <a href="../corrections.html">Corrections</a></p>
+<script>/* Lecture comptée pour « Articles les plus appréciés » : un compteur anonyme, une fois par session, sans identifiant. */
+if(location.hostname==='journal-auto.github.io')try{{const k='ja-lu-{sl}';if(!sessionStorage.getItem(k)){{sessionStorage.setItem(k,1);fetch('https://journal-auto-classement.mon-journal.workers.dev/art',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{t:'lu',slug:'{sl}'}}),keepalive:true}}).catch(()=>{{}})}}}}catch(_){{}}</script>"""
         ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": it["titre"][:110], "datePublished": d, "dateModified": d,
               "inLanguage": "fr", "description": desc, "mainEntityOfPage": SITE_URL + "articles/" + sl + ".html",
               "author": {"@type": "Organization", "name": NOM, "url": SITE_URL}, "publisher": {"@type": "Organization", "name": NOM, "url": SITE_URL},

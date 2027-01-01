@@ -13,6 +13,11 @@ function parisDate(t = Date.now()) { const p = new Intl.DateTimeFormat("en-CA", 
 function semaine(t = Date.now()) { const [y, m, d] = parisDate(t).split("-").map(Number); const dt = new Date(Date.UTC(y, m - 1, d)); const j = (dt.getUTCDay() + 6) % 7; dt.setUTCDate(dt.getUTCDate() - j + 3); const a = dt.getUTCFullYear(); const s1 = new Date(Date.UTC(a, 0, 4)); const n = 1 + Math.round(((dt - s1) / 864e5 - 3 + ((s1.getUTCDay() + 6) % 7)) / 7); return `${a}-S${String(n).padStart(2, "0")}`; }
 const PAGES = ["journal", "semaine", "agenda", "fiches", "favoris", "quiz"];
 const TYPES = ["sujet", "duel", "erreur", "autre"];
+const SOURCES = ["whatsapp", "google", "recherche", "reseaux", "lien", "appli", "direct"];
+// Articles les plus appréciés : compteurs anonymes par jour (♥ ajouté ou retiré, partage, lecture de la page de l'article). Aucun identifiant.
+const ART_T = ["fav", "unfav", "part", "lu"];
+let ARTS_C = null, ARTS_T = 0;
+async function slugsArticles() { if (!ARTS_C || Date.now() - ARTS_T > 6e5) { const r = await fetch(SITE + "/articles/index.json", { cf: { cacheTtl: 300, cacheEverything: true } }); const j = await r.json(); ARTS_C = new Set(); for (const k in j) { ARTS_C.add(j[k].slug); for (const a of j[k].alias || []) ARTS_C.add(a); } ARTS_T = Date.now(); } return ARTS_C; }
 const joueurOk = j => typeof j === "string" && /^[a-f0-9]{32}$/.test(j);
 async function quizzes() { const r = await fetch(SITE + "/quiz.json", { cf: { cacheTtl: 120, cacheEverything: true } }); if (!r.ok) throw new Error("quiz"); const j = await r.json(); return Array.isArray(j.quiz) ? j.quiz : []; }
 // Quiz protégé : dans quiz.json, la bonne réponse et l'explication sont chiffrées (champ « c », RSA-OAEP, clé publique dans tools/quiz_cle.json).
@@ -196,7 +201,17 @@ export default {
         const b = await req.json().catch(() => ({})); const jour = parisDate();
         const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" || b.appareil === "tablette" ? b.appareil : "ordi";
         const cles = ["vues", "page:" + page]; if (b.nouveau === true) cles.push("visiteurs", "app:" + app);
+        // Provenance (une fois par jour et par appareil) : seulement la catégorie de source et le pays donné par Cloudflare, jamais l'adresse IP ni le lien exact.
+        if (b.nouveau === true) { cles.push("src:" + (SOURCES.includes(b.source) ? b.source : "direct")); const pays = req.cf && /^[A-Z]{2}$/.test(req.cf.country || "") ? req.cf.country : "XX"; cles.push("pays:" + pays); }
         await env.DB.batch(cles.map(c => env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour, c)));
+        return json(req, { ok: true });
+      }
+      if (req.method === "POST" && u.pathname === "/art") {
+        const b = await req.json().catch(() => ({}));
+        if (!ART_T.includes(b.t) || typeof b.slug !== "string" || !/^[a-z0-9-]{3,100}$/.test(b.slug)) return json(req, { erreur: "requête" }, 400);
+        let ok = false; try { ok = (await slugsArticles()).has(b.slug); } catch (e) {}
+        if (!ok) return json(req, { erreur: "article inconnu" }, 404);
+        await env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(parisDate(), "art:" + b.t + ":" + b.slug).run();
         return json(req, { ok: true });
       }
       if (req.method === "GET" && u.pathname === "/vapid") return json(req, { cle: (await vapid(env)).pub });
