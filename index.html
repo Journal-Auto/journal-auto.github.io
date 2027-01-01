@@ -63,6 +63,7 @@ header p{margin:0;color:var(--muted)}
 .hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;justify-content:flex-end}.hb .wa{min-height:32px;padding:0 14px}.hb .theme:hover{border-color:var(--accent)}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:0 0 24px;padding:2px 2px 6px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
+@media (min-width:768px) and (max-width:1099px){.tabs{gap:6px}nav.tabs>a{padding:6px 13px}}
 .tabs a,.filtres button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 22px;background:var(--panel);border:1.5px solid var(--line);color:var(--fg);text-decoration:none;
  font:italic 700 1rem var(--f-display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .tabs a[aria-current=page],.filtres button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -388,7 +389,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <a href="#quiz" data-v="quiz">🏁 Quiz</a>
   <a href="rappels.html">⚠️ Rappels</a>
   <a href="sujets/">🔔 Sujets suivis</a>
-  <a href="editions/">🗂️ Archives</a>
+  <a href="malus.html">🧮 Calculateur de malus</a>
   <button type="button" id="mnu-reg">⚙️ Réglages</button>
   <a class="wa mnu-wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a>
  </nav>
@@ -421,6 +422,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <a href="#fiches" data-v="fiches">Fiches hypercars</a>
   <a href="#favoris" data-v="favoris">Favoris</a>
   <a href="#quiz" data-v="quiz">Quiz</a>
+  <a href="malus.html">Calcul malus</a>
  </nav>
 
  <div class="grid view-j" id="v-journal">
