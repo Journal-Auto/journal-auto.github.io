@@ -335,6 +335,25 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
 dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px solid var(--accent);padding:6px 10px;border-radius:6px}
 .qz-plus{margin-top:22px;display:grid;gap:14px}
 #sp-ov h2{font-size:clamp(1.6rem,5.5vw,3.4rem);line-height:1.08;text-transform:none}
+
+/* Menu déroulant : téléphone seulement (moins de 768 px). Au-dessus, les onglets restent comme avant. */
+.b-mnu,.mnu,.mnu-fond{display:none}
+@media (max-width:767px){
+ body{padding-top:calc(16px + env(safe-area-inset-top))}
+ header{position:sticky;top:0;z-index:50;flex-wrap:nowrap;align-items:center;gap:10px;margin:calc(-16px - env(safe-area-inset-top)) calc(-1 * max(16px,env(safe-area-inset-right))) 16px calc(-1 * max(16px,env(safe-area-inset-left)));padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background-color:var(--bg)!important}
+ header h1{font-size:1.55rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+ header p,header .status{display:none}
+ header .logo{width:38px;height:38px;border-radius:9px}
+ .tabs{display:none}
+ .b-mnu{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto;min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:999px;background:#E10600;color:#fff;font:italic 800 1rem var(--f-display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+ .b-mnu .mnu-f{display:none}.b-mnu[aria-expanded=true] .mnu-o{display:none}.b-mnu[aria-expanded=true] .mnu-f{display:inline}
+ .mnu-fond:not([hidden]){display:block;position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55)}
+ .mnu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;top:var(--mnu-h,64px);z-index:46;max-height:calc(100dvh - var(--mnu-h,64px));overflow-y:auto;overscroll-behavior:contain;padding:12px max(16px,env(safe-area-inset-left)) calc(16px + env(safe-area-inset-bottom));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+ .mnu a,.mnu button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font:700 1rem/1.2 var(--f-body);text-align:left;cursor:pointer;min-width:0}
+ .mnu a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+ .mnu .mnu-wa{grid-column:1/-1;justify-content:center;background:#25D366;border-color:#25D366;color:#0B2E17}
+ html.mnu-ouvert{overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -344,7 +363,22 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button></span></span>
+  <button class="b-mnu" id="b-mnu" type="button" aria-expanded="false" aria-controls="mnu"><span class="mnu-o">Menu</span><span class="mnu-f" aria-hidden="true">✕</span><span class="mnu-f">Fermer</span></button>
  </header>
+ <div class="mnu-fond" id="mnu-fond" hidden></div>
+ <nav class="mnu" id="mnu" aria-label="Menu" hidden>
+  <a href="#" data-v="journal">📰 Journal</a>
+  <a href="#semaine" data-v="semaine">🗓️ La semaine</a>
+  <a href="#agenda" data-v="agenda">📅 Agenda</a>
+  <a href="#fiches" data-v="fiches">🏎️ Fiches hypercars</a>
+  <a href="#favoris" data-v="favoris">♥︎ Top &amp; favoris</a>
+  <a href="#quiz" data-v="quiz">🏁 Quiz</a>
+  <a href="rappels.html">⚠️ Rappels</a>
+  <a href="sujets/">🔔 Sujets suivis</a>
+  <a href="editions/">🗂️ Archives</a>
+  <button type="button" id="mnu-reg">⚙️ Réglages</button>
+  <a class="mnu-wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a>
+ </nav>
 <dialog id="reg" aria-labelledby="reg-t"><form method="dialog" id="reg-f"><h2 id="reg-t">⚙️ Réglages</h2><p class="msg">Tes réglages restent sur cet appareil.</p>
 <fieldset><legend>Nombre d'actus par jour</legend><div class="rg-ch"><label><input type="radio" name="n" value="1"><span>1 (en grand)</span></label><label><input type="radio" name="n" value="3"><span>3</span></label><label><input type="radio" name="n" value="5"><span>5</span></label><label><input type="radio" name="n" value="0"><span>Toutes</span></label></div></fieldset>
 <fieldset><legend>Taille du texte</legend><div class="rg-ch"><label><input type="radio" name="t" value="n"><span>Normale</span></label><label><input type="radio" name="t" value="grand"><span>Grande</span></label><label><input type="radio" name="t" value="tgrand"><span>Très grande</span></label></div></fieldset>
@@ -750,7 +784,7 @@ const VUES={journal,semaine,agenda,fiches,favoris,quiz};
 function route(){
  const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
- document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const a=document.querySelector('.tabs a[aria-current=page]'),n=a&&a.parentNode.closest('.tabs')||document.querySelector('.tabs');if(a&&n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
+ document.querySelectorAll('.tabs a,.mnu a[data-v]').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const a=document.querySelector('.tabs a[aria-current=page]'),n=a&&a.parentNode.closest('.tabs')||document.querySelector('.tabs');if(a&&n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
  VUES[k]();
  compter(k);
 }
@@ -891,6 +925,15 @@ $('tr-in').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefaul
 ['change','input'].forEach(t=>$('tr').addEventListener(t,ev=>ev.stopPropagation()));
 $('nt-test').addEventListener('click',()=>{ntMsg('Envoi…');ntTest().then(()=>ntMsg('Notif de test envoyée !')).catch(e=>ntMsg(e.message))});
 $('b-reg').addEventListener('click',()=>{ntMsg('');ntEtat()});
+// Menu téléphone : s'ouvre sous l'en-tête, se ferme avec la croix, en touchant à côté, avec Échap ou après un choix.
+(()=>{const b=$('b-mnu'),m=$('mnu'),f=$('mnu-fond');
+ const ferme=(focus)=>{if(m.hidden)return;m.hidden=f.hidden=true;b.setAttribute('aria-expanded','false');document.documentElement.classList.remove('mnu-ouvert');if(focus)b.focus()};
+ const ouvre=()=>{document.documentElement.style.setProperty('--mnu-h',Math.round(document.querySelector('header').getBoundingClientRect().bottom)+'px');m.hidden=f.hidden=false;b.setAttribute('aria-expanded','true');document.documentElement.classList.add('mnu-ouvert');(m.querySelector('[aria-current=page]')||m.querySelector('a,button')).focus()};
+ b.addEventListener('click',()=>m.hidden?ouvre():ferme(true));f.addEventListener('click',()=>ferme(true));
+ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){ev.preventDefault();ferme(true)}});
+ m.addEventListener('click',ev=>{const a=ev.target.closest('a,button');if(!a)return;if(a.id==='mnu-reg'){ferme(false);$('b-reg').click();return}ferme(false)});
+ matchMedia('(min-width:768px)').addEventListener('change',q=>{if(q.matches)ferme(false)});})();
+
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
