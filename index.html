@@ -852,8 +852,11 @@ function trophees(){const el=$('troph');if(!el)return;const S=LS.get('ja-scores'
  el.innerHTML=`<div class="serie"><span class="fl" aria-hidden="true">${serie?'🔥':'🌑'}</span><div><span class="n">${serie} jour${serie>1?'s':''}</span><div class="rec">${serie?'de quiz d\'affilée':'Fais le quiz du jour pour lancer ta série'} · record : ${rec} jour${rec>1?'s':''} · ${ids.length} quiz fini${ids.length>1?'s':''}</div></div></div>
  <div class="badges">${B.map(([i,t,d,ok])=>`<div class="badge${ok?'':' off'}" title="${e(d)}"><i>${i}</i><b>${e(t)}</b><span>${e(d)}</span></div>`).join('')}</div>`}
 const VUES={journal,semaine,agenda,fiches,favoris,quiz};
+// « La semaine » n'apparaît que le dimanche (heure de Paris), le jour où le résumé est mis à jour.
+const estDimanche=()=>new Date().toLocaleDateString('en-US',{weekday:'short',timeZone:'Europe/Paris'})==='Sun'||new URLSearchParams(location.search).has('dimanche');
 function route(){
- const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]?v:'journal';
+ const dim=estDimanche();document.querySelectorAll('a[data-v="semaine"]').forEach(a=>a.hidden=!dim);$('mnu-reg').style.gridColumn=dim?'':'1 / -1';
+ const v=(location.hash||'#').slice(1)||'journal';const k=VUES[v]&&(v!=='semaine'||dim)?v:'journal';
  for(const n in VUES){$('v-'+n).hidden=n!==k}
  document.querySelectorAll('.tabs a,.mnu a[data-v]').forEach(a=>a.dataset.v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const a=document.querySelector('.tabs a[aria-current=page]'),n=a&&a.parentNode.closest('.tabs')||document.querySelector('.tabs');if(a&&n&&n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
  VUES[k]();
