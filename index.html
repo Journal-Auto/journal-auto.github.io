@@ -772,7 +772,10 @@ function appliquer(){
   if(m&&m[2]===u){const d='ja-'+m[1]+'-invite'+m[3];if(localStorage.getItem(d)===null)localStorage.setItem(d,localStorage.getItem(n))}}}
  for(const k of ['ja-user','ja-nom','ja-pref-u2'])try{localStorage.removeItem(k)}catch{}
  user=null}
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+// Retouches durables (retouches.json) appliquées par-dessus data.json, que l'édition du matin réécrit.
+function retoucher(j,R){if(!R)return j;for(const f of j.fiches||[]){const x=(R.fiches||{})[f.marque+'|'+f.modele];if(x)for(const k in x)if(typeof x[k]==='string')f[k]=x[k]}
+ for(const r of R.suivi||[])for(const t of j.suivi||[])if(t.sujet===r.sujet){if(r.nouveau_sujet)t.sujet=r.nouveau_sujet;if(r.de)for(const x of t.entrees||[])if(typeof x.texte==='string')x.texte=x.texte.split(r.de).join(r.vers||'')}return j}
+Promise.all([fetch('data.json',{cache:'no-store'}).then(r=>r.json()),fetch('retouches.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([j,R])=>retoucher(j,R)).then(j=>{
  for(const k in D)if(Array.isArray(j[k]))D[k]=j[k];
  fetch('fiches-complement.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{D.fiches.forEach(f=>{const x=c[f.marque+'|'+f.modele];if(!x)return;
   if(typeof x.zero100==='number'){f.z100=x.zero100;f.z100t=String(x.zero100_txt||'')}const aj=['puissance','moteur','prix','exemplaires'].filter(k=>!f[k]&&x[k]);aj.forEach(k=>f[k]=String(x[k]));

@@ -134,6 +134,22 @@ def source(x):
 
 # ---------------------------------------------------------------- données
 data = lire_json("data.json", {})
+# Retouches durables (retouches.json) : l'édition du matin réécrit data.json, ces corrections sont réappliquées à chaque fois.
+def retoucher(data):
+    R = lire_json("retouches.json", {}) or {}
+    for f in data.get("fiches") or []:
+        if isinstance(f, dict):
+            f.update({k: v for k, v in ((R.get("fiches") or {}).get("%s|%s" % (f.get("marque"), f.get("modele"))) or {}).items() if isinstance(v, str)})
+    for r in R.get("suivi") or []:
+        for t in data.get("suivi") or []:
+            if isinstance(t, dict) and t.get("sujet") == r.get("sujet"):
+                if r.get("nouveau_sujet"):
+                    t["sujet"] = r["nouveau_sujet"]
+                if r.get("de"):
+                    for x in t.get("entrees") or []:
+                        if isinstance(x, dict) and isinstance(x.get("texte"), str):
+                            x["texte"] = x["texte"].replace(r["de"], r.get("vers", ""))
+retoucher(data)
 comp = lire_json("fiches-complement.json", {})
 editions = [x for x in data.get("editions") or [] if isinstance(x, dict) and date_ok(x.get("date"))]
 fiches = [x for x in data.get("fiches") or [] if isinstance(x, dict) and x.get("marque") and x.get("modele")]
@@ -364,9 +380,14 @@ ecrire("articles/index.json", json.dumps(man_a, ensure_ascii=False, indent=1, so
 print("articles :", nb_art)
 
 # ---------------------------------------------------------------- sujets suivis : une page par sujet
-STOP = set("avec dans pour plus sans entre leur leurs cette cela elle elles nouvelle nouveau nouveaux premier première premières premiers depuis avant après sous chez vers suivi".split())
+# Mots-clés d'un sujet : on garde les noms courts (BMW, M3, GT) et on écarte les mots trop généraux (électrique, record…),
+# sinon un sujet comme « BMW M3 électrique » ramassait toutes les électriques du jour.
+STOP = set(("avec dans pour plus sans entre leur leurs cette cela elle elles nouvelle nouveau nouveaux premier premiere premieres premiers depuis avant apres sous chez vers suivi "
+            "les des une aux sur par est son ses qui que ont pas mais fin ans "
+            "electrique electriques hybride hybrides voiture voitures modele modeles prix vente ventes record records france europe monde marque marques "
+            "livraison livraisons premieres lancement annonce nouvelle serie ecologique 2025 2026 2027 2028").split())
 def mots(t):
-    return {m for m in re.findall(r"[a-z0-9]{4,}", slug(t).replace("-", " ")) if m not in STOP}
+    return {m for m in re.findall(r"[a-z0-9]{2,}", slug(t).replace("-", " ")) if m not in STOP and not (len(m) == 2 and m.isalpha() and m not in {"gt", "ds", "mg"})}
 tous_items = [(ed["date"], it) for ed in editions for it in ed.get("items") or [] if isinstance(it, dict) and it.get("titre")]
 man_s = {}
 for t in data.get("suivi") or []:
@@ -388,7 +409,7 @@ for t in data.get("suivi") or []:
     chrono = "".join(
         f'<li><b>{date_fr(x["date"])}</b>{(" · <a href=\"../editions/%s.html\">l\'édition</a>" % x["date"]) if os.path.exists(os.path.join(SITE, "editions", x["date"] + ".html")) else ""}<br>{e(x["texte"])}</li>'
         for x in reversed(ent))
-    art = "".join(f'<li><a href="../editions/{d}.html">{e(it["titre"])}</a> <span class="muted">({date_fr(d)}) · Source : {source(it)}</span></li>' for d, it in reversed(lies))
+    art = "".join(f'<li><a href="../articles/{e((man_a.get("%s|%s" % (d, it.get("url") or it["titre"])) or {}).get("slug") or d + "-" + slug(it["titre"]))}.html">{e(it["titre"])}</a> <span class="muted">({date_fr(d)}) · Source : {source(it)}</span></li>' for d, it in reversed(lies))
     photo = next((it.get("photo") for d, it in reversed(lies) if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9-]{1,20}\.jpg", it["photo"]) and os.path.exists(os.path.join(SITE, it["photo"]))), None)
     titre = "%s : tout ce qu'on sait · %s" % (t["sujet"], NOM)
     desc = ("%s. Dernière info (%s) : %s" % (t["sujet"], date_fr(der["date"]), der["texte"]))[:300]

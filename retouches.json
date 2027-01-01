@@ -1,0 +1,11 @@
+{
+ "_note": "Corrections qui doivent rester même quand l'édition du matin réécrit data.json. Appliquées par le site (index.html) et par tools/seo.py. Fiches : clé = « marque|modèle ».",
+ "fiches": {
+  "Aston Martin|Valhalla": {"puissance": "1 079 ch"},
+  "Bugatti|W16 Mistral Royale (Sur Mesure, pièce unique)": {"puissance": "1 600 ch"},
+  "Mercedes-AMG (restomod HWA)|Hammer par HWA": {"puissance": "800 ch (789 hp)"}
+ },
+ "suivi": [
+  {"sujet": "HWA AMG Hammer (restomod 789 ch)", "nouveau_sujet": "HWA AMG Hammer (restomod 800 ch)", "de": "789 ch", "vers": "800 ch (789 hp)"}
+ ]
+}

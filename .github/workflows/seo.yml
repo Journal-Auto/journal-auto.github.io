@@ -5,7 +5,7 @@ name: Référencement
 on:
   push:
     branches: [main]
-    paths: [data.json, fiches-complement.json, tools/seo.py, pourtoi.json, .github/workflows/seo.yml]
+    paths: [data.json, fiches-complement.json, tools/seo.py, pourtoi.json, retouches.json, .github/workflows/seo.yml]
   workflow_dispatch:
 permissions:
   contents: write
