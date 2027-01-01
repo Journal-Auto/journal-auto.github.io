@@ -252,7 +252,7 @@ export default {
         if (req.method === "GET" && u.pathname === "/sponsor") {
           const s = await env.DB.prepare("SELECT lien, description, photo, maj, parjour FROM sponsor WHERE id = 1 AND actif = 1 AND fin > ?").bind(Date.now()).first();
           if (!s) return json(req, {});
-          const pj = Math.max(1, Math.min(10, s.parjour || 1));
+          const pj = Math.max(1, Math.min(2, s.parjour || 1));
           // Appareils appareillés (même identifiant de joueur) : le sponsor n'est montré qu'une fois par jour pour l'ensemble.
           const jr = u.searchParams.get("joueur");
           if (joueurOk(jr)) {
@@ -278,14 +278,14 @@ export default {
           if (mois + jours > 0) { const d = new Date(); d.setUTCMonth(d.getUTCMonth() + mois); d.setUTCDate(d.getUTCDate() + jours); debut = Date.now(); fin = d.getTime(); }
           if (actif && (!lien || !desc)) return json(req, { erreur: "Il faut au moins un lien et une description." }, 400);
           if (actif && !(fin > Date.now())) return json(req, { erreur: "Choisis une durée (mois ou jours)." }, 400);
-          const parjour = Math.max(1, Math.min(10, parseInt(b.parjour, 10) || 1));
+          const parjour = Math.max(1, Math.min(2, parseInt(b.parjour, 10) || 1));
           await env.DB.prepare("INSERT OR REPLACE INTO sponsor (id, lien, description, photo, actif, debut, fin, maj, parjour) VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)").bind(lien, desc, photo, actif, debut, fin, Date.now(), parjour).run();
           return json(req, { ok: true, fin });
         }
       }
       if (req.method === "GET" && u.pathname === "/stats") {
         const refus = await acces(req, env); if (refus) return json(req, { erreur: refus }, 401);
-        const depuis = parisDate(Date.now() - 59 * 864e5), sem = semaine();
+        const depuis = parisDate(Date.now() - 364 * 864e5), sem = semaine();
         const { results: jours } = await env.DB.prepare("SELECT jour, cle, n FROM stats WHERE jour >= ? ORDER BY jour").bind(depuis).all();
         const joueurs = (await env.DB.prepare("SELECT COUNT(*) AS n FROM joueurs").first()).n;
         const parties = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(AVG(score * 1.0 / total), 0) AS moy FROM scores").first();

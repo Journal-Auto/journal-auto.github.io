@@ -22,6 +22,8 @@ h1{margin:0;font:italic 800 2rem/1 var(--f-display);text-transform:uppercase;let
 header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
 header a{margin-left:auto;color:var(--fg);font:italic 700 .9rem var(--f-display);text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:7px 12px;background:var(--panel)}
 .filtre{display:flex;gap:6px;margin:0 0 18px}
+.onglets{display:flex;gap:8px;margin:0 0 16px;border-bottom:2px solid var(--line)}.onglets button{font:italic 800 1rem var(--f-display);text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:44px;color:var(--muted);cursor:pointer}.onglets button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+.app-l{margin:-6px 0 18px;color:var(--muted);font-weight:600}.app-l:empty{display:none}
 .filtre button{font:italic 700 .9rem var(--f-display);text-transform:uppercase;color:var(--fg);background:var(--panel);border:1px solid var(--line);padding:7px 14px;cursor:pointer}
 .filtre button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
@@ -66,13 +68,15 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
 <header><img src="../icon.png" alt=""><div><h1>Statistiques du site</h1><p id="maj">Chargement…</p></div><a href="../">Retour au journal</a></header>
 <div class="card" id="login" hidden><h2>🔒 Accès réservé</h2><p class="sous">Connecte-toi pour voir les statistiques et les messages.</p><form id="f-login"><input id="l-u" placeholder="Identifiant" autocomplete="username" aria-label="Identifiant"><input id="l-p" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe"><button type="submit">Se connecter</button></form><p class="sous" id="l-err" role="status"></p></div>
 <div id="contenu" hidden>
-<div class="filtre" role="group" aria-label="Période"><button data-p="7" aria-pressed="false">7 jours</button><button data-p="30" aria-pressed="true">30 jours</button><button data-p="60" aria-pressed="false">60 jours</button></div>
+<div class="onglets" role="tablist" aria-label="Sections"><button type="button" role="tab" id="o-chiffres" aria-selected="true" aria-controls="v-chiffres">📊 Chiffres</button><button type="button" role="tab" id="o-gestion" aria-selected="false" aria-controls="v-gestion">🛠️ Gestion</button></div>
+<div id="v-chiffres" role="tabpanel" aria-labelledby="o-chiffres">
+<div class="filtre" role="group" aria-label="Période"><button data-p="7" aria-pressed="false">7 jours</button><button data-p="30" aria-pressed="true">30 jours</button><button data-p="365" aria-pressed="false">12 mois</button></div>
 <div class="tiles" id="tiles"></div>
+<p class="app-l" id="apps"></p>
 <div class="card"><h2>Visiteurs par jour</h2><p class="sous">Chaque appareil ne compte qu'une fois par jour. Passe sur une barre pour voir le détail.</p><div id="chart"></div>
 <details><summary>Voir les chiffres jour par jour</summary><div id="table"></div></details></div>
 <div class="grid2">
  <div class="card"><h2>Pages les plus vues</h2><p class="sous" id="p-sous"></p><div class="hb" id="pages"></div></div>
- <div class="card"><h2>Appareils</h2><p class="sous">Répartition des visiteurs sur la période.</p><div class="hb" id="apps"></div></div>
 </div>
 <div class="grid2">
  <div class="card"><h2>D'où viennent les visiteurs</h2><p class="sous">Par où ils sont arrivés sur le site, une fois par jour et par appareil. « Direct » : lien tapé, favori, ou appli qui cache d'où l'on vient (souvent WhatsApp et Instagram).</p><div class="hb" id="srcs"></div></div>
@@ -80,18 +84,21 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:.88r
 </div>
 <div class="card"><h2>Articles les plus appréciés</h2><p class="sous" id="a-sous">Cœurs ♥ (ajoutés moins retirés), partages et lectures de la page de l'article.</p><div id="arts"></div></div>
 <div class="card"><h2>Quiz</h2><p class="sous">Les parties comptées sont celles des joueurs qui ont un pseudo.</p><div class="tiles" id="qtiles" style="margin-bottom:14px"></div><div id="qtable"></div></div>
-<div class="card" id="sponsor"><h2>🤝 Sponsor</h2><p class="sous">Le sponsor s'affiche dans une fenêtre à l'ouverture du site, autant de fois par jour que tu le choisis, avec la mention « Sponsorisé ».</p>
+</div>
+<div id="v-gestion" role="tabpanel" aria-labelledby="o-gestion" hidden>
+<div class="card" id="sponsor"><h2>🤝 Sponsor</h2><p class="sous">Le sponsor s'affiche dans une fenêtre à l'ouverture du site, 1 ou 2 fois par jour au plus, avec la mention « Publicité ».</p>
 <p class="sp-etat" id="sp-etat">…</p><button type="button" class="sp-btn" id="sp-ouvre">➕ Ajouter un sponsor</button>
 <form class="sp-f" id="sp-f" hidden>
 <label>Lien du sponsor<input type="url" id="sp-lien" placeholder="https://…" required></label>
 <label>Description<textarea id="sp-desc" maxlength="300" placeholder="Ex. : Le garage Dupont entretient ta voiture près de chez toi. -10 % avec le code JOURNAL."></textarea></label>
 <label>Photo<input type="file" id="sp-photo" accept="image/*"></label><img class="sp-prev" id="sp-prev" alt="" hidden><button type="button" class="oubli" id="sp-sansphoto" hidden style="justify-self:start">Retirer la photo</button>
 <div class="sp-dur"><label>Mois<input type="number" id="sp-mois" min="0" max="24" value="1"></label><label>Jours<input type="number" id="sp-jours" min="0" max="365" value="0"></label><span class="sous" style="margin:0 0 8px">Durée à partir de maintenant. Mets 0 et 0 pour garder la fin actuelle.</span></div>
-<label style="max-width:260px">Apparitions par jour et par personne<select id="sp-pj" style="font:inherit;font-weight:400;padding:8px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)"><option value="1">1 fois</option><option value="2">2 fois</option><option value="3">3 fois</option><option value="5">5 fois</option><option value="10">10 fois</option></select></label><label class="sp-ok"><input type="checkbox" id="sp-actif"> Mettre en ligne</label>
+<label style="max-width:260px">Apparitions par jour et par personne<select id="sp-pj" style="font:inherit;font-weight:400;padding:8px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--line)"><option value="1">1 fois</option><option value="2">2 fois</option></select></label><label class="sp-ok"><input type="checkbox" id="sp-actif"> Mettre en ligne</label>
 <button type="submit" class="sp-btn">Enregistrer</button><p class="sous" id="sp-msg" role="status"></p></form></div>
 <div class="card" id="boite"><h2>📬 Messages reçus</h2><p class="sous">Les messages envoyés depuis la page Contact.</p><div id="idees"></div></div>
 </div>
-<p class="pied"><button class="oubli" type="button" id="oubli" style="margin:0 0 10px">Se déconnecter</button><br><a href="../contact.html" style="color:inherit">Contact</a> · Aucun cookie, aucune adresse IP, aucun identifiant : le site compte seulement des visites par jour. Les chiffres se mettent à jour toutes les minutes.</p>
+</div>
+<p class="pied"><button class="oubli" type="button" id="oubli" style="margin:0 0 10px" hidden>Se déconnecter</button><br><a href="../contact.html" style="color:inherit">Contact</a> · Aucun cookie, aucune adresse IP, aucun identifiant : le site compte seulement des visites par jour. Les chiffres se mettent à jour toutes les minutes.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -108,24 +115,29 @@ const slugS=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').re
 Promise.all([fetch('../data.json',{cache:'no-store'}).then(r=>r.json()),fetch('../articles/index.json',{cache:'no-store'}).then(r=>r.json())]).then(([d,M])=>{for(const x of d.editions||[])for(const it of x.items||[]){const m=M[x.date+'|'+(it.url||it.titre)];const k=(m&&m.slug)||x.date+'-'+slugS(it.titre);TITRES[k]=it.titre;for(const a of (m&&m.alias)||[])ALI[a]=k}rendu()}).catch(()=>{});
 const AUTH=()=>localStorage.getItem('ja-acces-stats')||'';
 const H=()=>({Authorization:'Basic '+AUTH()});
-function verrou(msg){localStorage.removeItem('ja-acces-stats');$('contenu').hidden=true;$('login').hidden=false;$('l-err').textContent=msg||'';$('maj').textContent='Accès réservé'}
+function verrou(msg){localStorage.removeItem('ja-acces-stats');$('oubli').hidden=true;$('contenu').hidden=true;$('login').hidden=false;$('l-err').textContent=msg||'';$('maj').textContent='Accès réservé'}
 function jours(n){const L=[];for(let i=n-1;i>=0;i--)L.push(jourP(new Date(Date.now()-i*864e5)));return L}
 function val(j,c){const r=S.jours.find(x=>x.jour===j&&x.cle===c);return r?r.n:0}
 function somme(L,c){return L.reduce((a,j)=>a+val(j,c),0)}
+const per=()=>P===365?'12 mois':P+' jours';
+// Sur 12 mois, le graphique et le tableau regroupent les jours par mois.
+const unites=L=>P===365?[...new Set(L.map(j=>j.slice(0,7)))]:L;
+const vU=(u,c)=>u.length===7?S.jours.filter(r=>r.cle===c&&r.jour.startsWith(u)).reduce((a,r)=>a+r.n,0):val(u,c);
+const lib=u=>u.length===7?new Date(u+'-15T12:00:00').toLocaleDateString('fr-FR',{month:'short',year:'numeric'}):court(u);
 function rendu(){
  if(!S)return;const L=jours(P),auj=L[L.length-1];
  const vis=somme(L,'visiteurs'),vues=somme(L,'vues');
- $('tiles').innerHTML=[["Visiteurs aujourd'hui",val(auj,'visiteurs'),nf(val(auj,'vues'))+' pages vues'],['Visiteurs sur '+P+' jours',vis,'en moyenne '+nf(Math.round(vis/P))+' par jour'],['Pages vues sur '+P+' jours',vues,vis?(vues/vis).toLocaleString('fr-FR',{maximumFractionDigits:1})+' pages par visiteur':'—']]
+ $('tiles').innerHTML=[["Visiteurs aujourd'hui",val(auj,'visiteurs'),nf(val(auj,'vues'))+' pages vues'],['Visiteurs sur '+per(),vis,'en moyenne '+nf(Math.round(vis/P))+' par jour'],['Pages vues sur '+per(),vues,vis?(vues/vis).toLocaleString('fr-FR',{maximumFractionDigits:1})+' pages par visiteur':'—']]
   .map(([t,b,s])=>`<div class="tile"><small>${e(t)}</small><b>${nf(b)}</b><span>${e(s)}</span></div>`).join('');
- const V=L.map(j=>val(j,'visiteurs')),max=Math.max(1,...V),pas=max<=5?1:Math.pow(10,Math.floor(Math.log10(max)))*(max/Math.pow(10,Math.floor(Math.log10(max)))>5?2:1),haut=Math.ceil(max/pas)*pas;
+ const U=unites(L),V=U.map(u=>vU(u,'visiteurs')),max=Math.max(1,...V),pas=max<=5?1:Math.pow(10,Math.floor(Math.log10(max)))*(max/Math.pow(10,Math.floor(Math.log10(max)))>5?2:1),haut=Math.ceil(max/pas)*pas;
  let grille='';for(let g=pas;g<=haut;g+=pas)grille+=`<div class="grille" style="bottom:${g/haut*100}%"><span>${nf(g)}</span></div>`;
- $('chart').innerHTML=`<div class="chart">${grille}${L.map((j,i)=>`<div class="c${V[i]?'':' zero'}" tabindex="0" data-j="${j}" aria-label="${court(j)} : ${V[i]} visiteurs"><i style="height:${V[i]/haut*100}%"></i></div>`).join('')}</div><div class="axe"><span>${court(L[0])}</span><span>${court(L[Math.floor(L.length/2)])}</span><span>Aujourd'hui</span></div>`;
- $('table').innerHTML=`<table><thead><tr><th>Jour</th><th class="n">Visiteurs</th><th class="n">Pages vues</th></tr></thead><tbody>${L.slice().reverse().map(j=>`<tr><td>${court(j)}</td><td class="n">${nf(val(j,'visiteurs'))}</td><td class="n">${nf(val(j,'vues'))}</td></tr>`).join('')}</tbody></table>`;
+ $('chart').innerHTML=`<div class="chart">${grille}${U.map((j,i)=>`<div class="c${V[i]?'':' zero'}" tabindex="0" data-j="${j}" aria-label="${lib(j)} : ${V[i]} visiteurs"><i style="height:${V[i]/haut*100}%"></i></div>`).join('')}</div><div class="axe"><span>${lib(U[0])}</span><span>${lib(U[Math.floor(U.length/2)])}</span><span>${P===365?'Ce mois-ci':"Aujourd'hui"}</span></div>`;
+ $('table').innerHTML=`<table><thead><tr><th>${P===365?'Mois':'Jour'}</th><th class="n">Visiteurs</th><th class="n">Pages vues</th></tr></thead><tbody>${U.slice().reverse().map(j=>`<tr><td>${lib(j)}</td><td class="n">${nf(vU(j,'visiteurs'))}</td><td class="n">${nf(vU(j,'vues'))}</td></tr>`).join('')}</tbody></table>`;
  const pg=Object.keys(NOMS).map(k=>[NOMS[k],somme(L,'page:'+k)]).sort((a,b)=>b[1]-a[1]),pm=Math.max(1,...pg.map(x=>x[1]));
- $('p-sous').textContent='Nombre de fois où chaque onglet a été ouvert sur '+P+' jours.';
+ $('p-sous').textContent='Nombre de fois où chaque onglet a été ouvert sur '+per()+'.';
  $('pages').innerHTML=pg.map(([n,v])=>`<div><span>${e(n)}</span><span class="t"><i style="width:${v/pm*100}%"></i></span><span class="v">${nf(v)}</span></div>`).join('');
- const ap=[['📱 Téléphone',somme(L,'app:mobile')],['📲 Tablette (iPad)',somme(L,'app:tablette')],['💻 Ordinateur',somme(L,'app:ordi')]],at=ap.reduce((t,x)=>t+x[1],0);
- $('apps').innerHTML=at?ap.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/at*100}%"></i></span><span class="v">${Math.round(v/at*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de visiteur sur cette période.</p>';
+ const ap=[['📱 téléphone',somme(L,'app:mobile')],['📲 tablette',somme(L,'app:tablette')],['💻 ordinateur',somme(L,'app:ordi')]],at=ap.reduce((t,x)=>t+x[1],0);
+ $('apps').textContent=at?'Appareils : '+ap.filter(x=>x[1]).map(([n,v])=>n+' '+Math.round(v/at*100)+' %').join(' · '):'';
  const SRC=[['whatsapp','💬 WhatsApp'],['google','🔎 Google'],['recherche','🔍 Autre moteur de recherche'],['reseaux','📸 Réseaux sociaux'],['lien','🔗 Autre site'],['appli','📲 Appli installée'],['direct','⌨️ Direct']];
  const sv=SRC.map(([k,n])=>[n,somme(L,'src:'+k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),st=sv.reduce((t,x)=>t+x[1],0);
  $('srcs').innerHTML=st?sv.map(([n,v])=>`<div><span>${n}</span><span class="t"><i style="width:${v/st*100}%"></i></span><span class="v">${Math.round(v/st*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
@@ -134,15 +146,15 @@ function rendu(){
  $('pays').innerHTML=pt?pv.slice(0,8).map(([c,v])=>`<div><span>${drap(c)} ${e(c==='XX'?'Inconnu':nomP(c))}</span><span class="t"><i style="width:${v/pt*100}%"></i></span><span class="v">${Math.round(v/pt*100)} %</span></div>`).join(''):'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
  const A={};for(const r of S.jours){if(!L.includes(r.jour)||!r.cle.startsWith('art:'))continue;const[,t,...sl]=r.cle.split(':'),k=ALI[sl.join(':')]||sl.join(':');A[k]=A[k]||{fav:0,unfav:0,part:0,lu:0};A[k][t]=(A[k][t]||0)+r.n}
  const av=Object.entries(A).map(([k,v])=>({k,c:Math.max(0,v.fav-v.unfav),p:v.part,l:v.lu})).filter(a=>a.c||a.p||a.l).sort((a,b)=>(b.c*3+b.p*2+b.l)-(a.c*3+a.p*2+a.l)).slice(0,10);
- $('a-sous').textContent='Sur '+P+' jours : cœurs ♥ (ajoutés moins retirés), partages et lectures de la page de l\'article.';
+ $('a-sous').textContent='Sur '+per()+' : cœurs ♥ (ajoutés moins retirés), partages et lectures de la page de l\'article.';
  $('arts').innerHTML=av.length?`<table><thead><tr><th>Article</th><th class="n">♥</th><th class="n">Partages</th><th class="n">Lectures</th></tr></thead><tbody>${av.map(a=>`<tr><td><a href="../articles/${e(a.k)}.html" target="_blank" rel="noopener">${e(TITRES[a.k]||a.k)}</a></td><td class="n">${nf(a.c)}</td><td class="n">${nf(a.p)}</td><td class="n">${nf(a.l)}</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Pas encore de données : le comptage a commencé le 1er janvier 2027.</p>';
  $('qtiles').innerHTML=[['Joueurs avec pseudo',nf(S.joueurs)],['Parties jouées',nf(S.parties)],['Parties cette semaine',nf(S.partiesSemaine)],['Bonnes réponses en moyenne',S.parties?Math.round(S.moyenne*100)+' %':'—']].map(([t,b])=>`<div class="tile"><small>${e(t)}</small><b>${b}</b></div>`).join('');
  $('qtable').innerHTML=S.quiz.length?`<table><thead><tr><th>Quiz</th><th class="n">Parties</th><th class="n">Bonnes réponses</th></tr></thead><tbody>${S.quiz.map(q=>`<tr><td>${court(q.quiz.slice(0,10))}${q.quiz.length>10?(q.quiz.endsWith('b')?' · n°2':' · n°1'):''}</td><td class="n">${nf(q.n)}</td><td class="n">${Math.round(q.moy*100)} %</td></tr>`).join('')}</tbody></table>`:'<p class="vide">Aucune partie pour le moment.</p>';
 }
-async function charger(){if(!AUTH()){verrou();return}try{const rr=await fetch(API,{cache:'no-store',headers:H()});const j=await rr.json();if(rr.status===401){verrou(j.erreur);return}S=j;$('login').hidden=true;$('contenu').hidden=false;$('maj').textContent='Mis à jour à '+new Date(S.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});rendu()}catch{$('maj').textContent='Statistiques indisponibles pour le moment.'}}
+async function charger(){if(!AUTH()){verrou();return}try{const rr=await fetch(API,{cache:'no-store',headers:H()});const j=await rr.json();if(rr.status===401){verrou(j.erreur);return}S=j;$('login').hidden=true;$('contenu').hidden=false;$('oubli').hidden=false;$('maj').textContent='Mis à jour à '+new Date(S.maj).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});rendu()}catch{$('maj').textContent='Statistiques indisponibles pour le moment.'}}
 document.querySelector('.filtre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;P=+b.dataset.p;document.querySelectorAll('.filtre button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendu()});
 const tip=$('tip');
-function montre(c,x,y){const j=c.dataset.j;tip.innerHTML=`<b>${court(j)}</b><br>${nf(val(j,'visiteurs'))} visiteurs · ${nf(val(j,'vues'))} pages vues`;tip.style.display='block';tip.style.left=Math.min(x+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y-48)+'px'}
+function montre(c,x,y){const j=c.dataset.j;tip.innerHTML=`<b>${lib(j)}</b><br>${nf(vU(j,'visiteurs'))} visiteurs · ${nf(vU(j,'vues'))} pages vues`;tip.style.display='block';tip.style.left=Math.min(x+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(y-48)+'px'}
 $('chart').addEventListener('mousemove',ev=>{const c=ev.target.closest('.c');if(c)montre(c,ev.clientX,ev.clientY);else tip.style.display='none'});
 $('chart').addEventListener('mouseleave',()=>tip.style.display='none');
 $('chart').addEventListener('focusin',ev=>{const c=ev.target.closest('.c');if(c){const r=c.getBoundingClientRect();montre(c,r.left,r.top)}});
@@ -155,6 +167,10 @@ async function idees(){const box=$('idees');if(!AUTH())return;
 document.addEventListener('submit',ev=>{if(ev.target.id!=='f-login')return;ev.preventDefault();const u=$('l-u').value.trim(),pw=$('l-p').value;
  localStorage.setItem('ja-acces-stats',btoa(unescape(encodeURIComponent(u+':'+pw))));$('l-p').value='';$('l-err').textContent='Connexion…';charger().then(idees).then(sponsor)});
 document.addEventListener('click',ev=>{if(ev.target.id==='oubli'){verrou('Déconnecté.')}});
+// Onglets : « Chiffres » (seulement les statistiques) et « Gestion » (sponsor et messages).
+function onglet(g){$('o-chiffres').setAttribute('aria-selected',!g);$('o-gestion').setAttribute('aria-selected',g);$('v-chiffres').hidden=g;$('v-gestion').hidden=!g;try{sessionStorage.setItem('ja-stats-onglet',g?'gestion':'')}catch{}}
+$('o-chiffres').addEventListener('click',()=>onglet(false));$('o-gestion').addEventListener('click',()=>onglet(true));
+try{if(sessionStorage.getItem('ja-stats-onglet')==='gestion')onglet(true)}catch{}
 // Sponsor
 const SP=API.replace('/stats','/sponsor/admin');let spPhoto='';
 const spFin=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
@@ -163,7 +179,7 @@ async function sponsor(){if(!AUTH())return;let r;try{r=await fetch(SP,{cache:'no
  const s=r.sponsor;const enLigne=s&&s.actif&&s.fin>Date.now();
  $('sp-etat').textContent=!s?'Aucun sponsor pour le moment.':enLigne?'🟢 En ligne jusqu\'au '+spFin(s.fin)+' (encore '+Math.ceil((s.fin-Date.now())/864e5)+' jours) · '+(s.parjour||1)+' fois par jour':s.actif?'⚪ Terminé le '+spFin(s.fin):'⚪ Hors ligne';
  $('sp-ouvre').textContent=s?'✏️ Modifier le sponsor':'➕ Ajouter un sponsor';
- if(s&&$('sp-f').hidden){$('sp-lien').value=s.lien||'';$('sp-desc').value=s.description||'';spPhoto=s.photo||'';$('sp-actif').checked=!!s.actif;$('sp-pj').value=String(s.parjour||1);if(enLigne){$('sp-mois').value=0;$('sp-jours').value=0}spPrev()}}
+ if(s&&$('sp-f').hidden){$('sp-lien').value=s.lien||'';$('sp-desc').value=s.description||'';spPhoto=s.photo||'';$('sp-actif').checked=!!s.actif;$('sp-pj').value=String(Math.min(2,s.parjour||1));if(enLigne){$('sp-mois').value=0;$('sp-jours').value=0}spPrev()}}
 $('sp-ouvre').addEventListener('click',()=>{$('sp-f').hidden=!$('sp-f').hidden});
 $('sp-sansphoto').addEventListener('click',()=>{spPhoto='';$('sp-photo').value='';spPrev()});
 $('sp-photo').addEventListener('change',ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);

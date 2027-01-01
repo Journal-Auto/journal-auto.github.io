@@ -251,6 +251,7 @@ html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) l
 .salut{display:inline-block;font:italic 800 .85rem var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--s1),var(--s2));padding:4px 10px;transform:skewX(-8deg)}
 .salut[hidden]{display:none}
 .b-suiv{float:right;margin:0 0 6px 8px;font:600 .85rem var(--f-body,inherit);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.b-suiv[aria-pressed=true]{background:#E10600;border-color:#E10600;color:#fff}
+.t-tout{display:inline-block;margin-top:2px;font-weight:600;font-size:.92rem}
 .chip.nouv{background:#E10600;color:#fff;margin-left:6px}
 .mes-suj,.ces-l{display:block;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #E10600;border-radius:10px;font-size:.95rem;line-height:1.5}.mes-suj a{font-weight:600}.ces-l{text-decoration:none;color:inherit}
 .une-lead{border-left:4px solid var(--accent,#E10600)}.une-lead h4{font-size:1.35em}
@@ -549,9 +550,14 @@ function edition(){
   <dl><dt>Ce qui se passe</dt><dd>${e(it.quoi)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${e(it.chiffres)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${e(it.pourquoi)}</dd>`:''}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="${e(artU(x.date,it))}" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
- ${(x.suite||[]).length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${x.suite.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''}`;
+ ${(()=>{const S=suiteSansUne(x);return S.length&&!actif()?`<div class="suite"><h3>Suite des épisodes précédents</h3>${S.map(s=>`<p><b>${e(s.sujet)} :</b> ${e(s.texte)}</p>`).join('')}</div>`:''})()}`;
 }
 let suiviTout=false;
+// « Suite des épisodes » : on retire les sujets déjà à la une (bloc « À la une » ou première actu), pour ne pas répéter la même info.
+const motsCles=t=>new Set(String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z][a-z0-9]{3,}/g)||[]);
+function suiteSansUne(x){const L=x.suite||[];const une=[RT&&RT.une&&RT.une.date===x.date?RT.une.titre:'',((x.items||[])[0]||{}).titre].join(' '),M=motsCles(une);
+ const gen=new Set(['nouveau','nouvelle','voiture','voitures','electrique','france','europe','prix','record','annonce']);
+ return L.filter(s=>![...motsCles(s.sujet)].some(m=>!gen.has(m)&&M.has(m)))}
 // Agenda : ajouter une date à son calendrier (fichier .ics, sans compte).
 function ics(b){const d=b.dataset.cal.replace(/-/g,''),f=b.dataset.fin||b.dataset.cal,n=new Date(f+'T12:00:00Z');n.setUTCDate(n.getUTCDate()+1);const fin=n.toISOString().slice(0,10).replace(/-/g,'');
  const x=t=>String(t).replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,' ');
@@ -584,7 +590,7 @@ function suivi(){
  const S0=SUIVIS();
  const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' ')))).map((t,i)=>[t,i]).sort((a,b)=>((slugS(b[0].sujet) in S0)-(slugS(a[0].sujet) in S0))||a[1]-b[1]).map(x=>x[0]);
  $('suivi-sec').hidden=!L.length;
- const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><button type="button" class="b-suiv" data-suiv="${e(slugS(t.sujet))}" aria-pressed="${slugS(t.sujet) in S0}" title="${slugS(t.sujet) in S0?'Ne plus suivre':'Suivre ce sujet'}">${slugS(t.sujet) in S0?'🔔 Suivi':'🔕 Suivre'}</button><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span>${slugS(t.sujet) in S0&&derE(t)>S0[slugS(t.sujet)]?'<span class="chip nouv">Nouveau</span>':''}<h4><a class="t-lien" data-vu="${e(slugS(t.sujet))}" href="sujets/${slugS(t.sujet)}.html">${e(t.sujet)}</a></h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
+ const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><button type="button" class="b-suiv" data-suiv="${e(slugS(t.sujet))}" aria-pressed="${slugS(t.sujet) in S0}" title="${slugS(t.sujet) in S0?'Ne plus suivre':'Suivre ce sujet'}">${slugS(t.sujet) in S0?'🔔 Suivi':'🔕 Suivre'}</button><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span>${slugS(t.sujet) in S0&&derE(t)>S0[slugS(t.sujet)]?'<span class="chip nouv">Nouveau</span>':''}<h4><a class="t-lien" data-vu="${e(slugS(t.sujet))}" href="sujets/${slugS(t.sujet)}.html">${e(t.sujet)}</a></h4>${(()=>{const n=(t.entrees||[]).reduce((m,y)=>!m||y.date>=m.date?y:m,null);return n?`<ol><li><b>${court(n.date)}</b>${e(n.texte)}</li></ol>`:''})()}<a class="t-tout" data-vu="${e(slugS(t.sujet))}" href="sujets/${slugS(t.sujet)}.html">${(t.entrees||[]).length>1?'Tout le suivi ('+(t.entrees||[]).length+' étapes) →':'Voir le sujet →'}</a></div>`).join('');
  if(!tout)$('suivi').insertAdjacentHTML('beforeend',`<button class="plus-actus" type="button" id="b-suivi">Voir les ${L.length-4} autres sujets</button>`);
 }
 function journal(){depuis();const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
