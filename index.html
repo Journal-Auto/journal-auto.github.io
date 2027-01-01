@@ -824,7 +824,9 @@ function artCompte(t,slug){if(location.hostname!=='journal-auto.github.io'||!/^[
 function slugFav(k){const[d,n]=String(k).split('#'),x=D.editions.find(y=>y.date===d),it=x&&(x.items||[])[+n];return it?artU(d,it).slice(9,-5):''}
 function compter(k){if(location.hostname!=='journal-auto.github.io'||k===dejaCompte)return;dejaCompte=k;
  let nouveau=false;const j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());try{if(localStorage.getItem('ja-vu')!==j){localStorage.setItem('ja-vu',j);nouveau=true}}catch{}
- fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,source:nouveau?provenance():undefined,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
+ // Provenance : une fois par jour et par appareil, avec sa propre date (ja-vu-src), pour compter aussi les appareils déjà venus avant l'ajout de ce compteur.
+ let srcNouv=false;try{if(localStorage.getItem('ja-vu-src')!==j){localStorage.setItem('ja-vu-src',j);srcNouv=true}}catch{}
+ fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,source:srcNouv?provenance():undefined,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){recherche();return}const L=liste();if(L[0]&&!L.some(x=>x.date===sel))sel=L[0].date;edition()});
 document.addEventListener('click',ev=>{
@@ -921,7 +923,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidde
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
 ntLie();ntSujets();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
-const TR_SANS=/^ja-(notif|visite|vu$|acces|sponsor-c|pluie|mieux)/;
+const TR_SANS=/^ja-(notif|visite|vu$|vu-src|acces|sponsor-c|pluie|mieux)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const trB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),trBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function trCles(code){const E=new TextEncoder(),id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('journal-auto-id:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');

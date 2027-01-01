@@ -202,7 +202,7 @@ export default {
         const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" || b.appareil === "tablette" ? b.appareil : "ordi";
         const cles = ["vues", "page:" + page]; if (b.nouveau === true) cles.push("visiteurs", "app:" + app);
         // Provenance (une fois par jour et par appareil) : seulement la catégorie de source et le pays donné par Cloudflare, jamais l'adresse IP ni le lien exact.
-        if (b.nouveau === true) { cles.push("src:" + (SOURCES.includes(b.source) ? b.source : "direct")); const pays = req.cf && /^[A-Z]{2}$/.test(req.cf.country || "") ? req.cf.country : "XX"; cles.push("pays:" + pays); }
+        if (b.nouveau === true || typeof b.source === "string") { cles.push("src:" + (SOURCES.includes(b.source) ? b.source : "direct")); const pays = req.cf && /^[A-Z]{2}$/.test(req.cf.country || "") ? req.cf.country : "XX"; cles.push("pays:" + pays); }
         await env.DB.batch(cles.map(c => env.DB.prepare("INSERT INTO stats (jour, cle, n) VALUES (?, ?, 1) ON CONFLICT(jour, cle) DO UPDATE SET n = n + 1").bind(jour, c)));
         return json(req, { ok: true });
       }
