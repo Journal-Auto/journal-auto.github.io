@@ -51,3 +51,5 @@ DELETE FROM abos;  -- retire tous les abonnements
 ## Sponsor (sponsor, sponsor_vu)
 
 Table `sponsor` (une seule ligne, id = 1) : lien, description, photo (image réduite, en data URL), actif, début et fin. Réglée depuis la page de stats (`GET`/`POST /sponsor/admin`, accès éditeur). `GET /sponsor` donne le sponsor en ligne au site. Il est montré N fois par jour : par appareil, et pour les appareils appareillés (même identifiant de joueur) N fois pour l'ensemble (table `sponsor_vus` qui compte les apparitions, gardée 3 jours ; nombre d’apparitions par jour réglable de 1 à 10, colonne `parjour`).
+
+- `POST /abo-sujets` `{endpoint, sujets:[slug…]}` : sujets suivis par un abonné (colonne `abos.sujets`, JSON, 40 au plus ; liste vide = null). La notification du matin ajoute « 🔔 Du nouveau sur … » pour les sujets dont une étape est datée du jour dans data.json.

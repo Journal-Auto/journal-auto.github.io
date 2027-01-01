@@ -422,6 +422,11 @@ for t in data.get("suivi") or []:
 <p class="muted">Mis à jour le {date_fr(der['date'])} · {len(ent)} étape{'s' if len(ent) > 1 else ''}</p>
 {f'<div class="box"><h2>Prochaine étape</h2><p>{e(a_suivre[:1].upper() + a_suivre[1:])}</p></div>' if a_suivre and not clos else ''}
 {f'<img src="../{e(photo)}" alt="{e(t["sujet"])}" loading="lazy"><p class="muted">Photo d\'illustration</p>' if photo else ''}
+<p><button type="button" class="cta" id="suiv" data-s="{sl}" data-d="{der['date']}" style="border:0;cursor:pointer;font:inherit;font-weight:600">🔕 Suivre ce sujet</button></p>
+<script>(()=>{{const b=document.getElementById('suiv'),k=b.dataset.s,g=()=>{{try{{return JSON.parse(localStorage.getItem('ja-suivis'))||{{}}}}catch(_){{return {{}}}}}},m=()=>{{const on=k in g();b.textContent=on?'🔔 Tu suis ce sujet':'🔕 Suivre ce sujet';b.setAttribute('aria-pressed',on)}};
+const S=g();if(k in S&&S[k]<b.dataset.d){{S[k]=b.dataset.d;localStorage.setItem('ja-suivis',JSON.stringify(S))}}m();
+b.addEventListener('click',()=>{{const S=g();if(k in S)delete S[k];else S[k]=b.dataset.d;try{{localStorage.setItem('ja-suivis',JSON.stringify(S))}}catch(_){{}}m()}})}})()</script>
+<p class="muted">Suivre un sujet le met en tête de la page d'accueil et te signale ses nouvelles étapes. Si tu as activé les notifications, la notification du matin te le dira aussi.</p>
 <div class="box"><h2>La chronologie</h2><ul class="l">{chrono}</ul></div>
 {f'<div class="box"><h2>Les articles</h2><ul class="l">{art}</ul></div>' if art else ''}
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="./">Tous les sujets suivis</a>"""
@@ -443,7 +448,7 @@ pages["sujets/"] = max([m["maj"] for m in man_s.values()] or [""])
 # ---------------------------------------------------------------- sitemap.xml
 dern = dates[0] if dates else ""
 pages[""] = max([dern, maj_h])
-for p in ("mentions-legales.html", "confidentialite.html", "contact.html", "corrections.html", "rappels.html"):
+for p in ("mentions-legales.html", "confidentialite.html", "contact.html", "corrections.html", "rappels.html", "ces.html"):
     if os.path.exists(os.path.join(SITE, p)):
         pages[p] = ""
 ordre = sorted(pages, key=lambda p: (p != "", not p.endswith("/"), p))

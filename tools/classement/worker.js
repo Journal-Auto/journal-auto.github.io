@@ -73,12 +73,18 @@ async function messageDuJour() {
   try { const d = await (await fetch(SITE + "/data.json?t=" + Date.now())).json(); const x = (d.editions || [])[0]; if (x && x.date === jour) return { title: "Journal auto : " + x.titre, body: "L'édition du jour est en ligne.", url: SITE + "/" }; } catch (e) {}
   return null;
 }
+const slugS = t => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "page";
 async function envoiDuMatin(env) {
   const deja = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-envoi'").bind(parisDate()).first();
   if (deja) return;
   const msg = await messageDuJour(); if (!msg) return;
-  const { results } = await env.DB.prepare("SELECT endpoint, p256dh, auth FROM abos").all();
-  let ok = 0; for (const a of results) { try { const s = await envoie(env, a, msg); if (s >= 200 && s < 300) ok++; } catch (e) {} }
+  let results; try { results = (await env.DB.prepare("SELECT endpoint, p256dh, auth, sujets FROM abos").all()).results; } catch (e) { results = (await env.DB.prepare("SELECT endpoint, p256dh, auth FROM abos").all()).results; }
+  // Sujets suivis : ceux qui ont une étape datée d'aujourd'hui sont ajoutés en tête de la notification de l'abonné.
+  const neufs = new Map(); try { const d = await (await fetch(SITE + "/data.json?t=" + Date.now())).json(); for (const t of d.suivi || []) if ((t.entrees || []).some(x => x.date === parisDate())) neufs.set(slugS(t.sujet), t.sujet); } catch (e) {}
+  let ok = 0; for (const a of results) { try {
+    let m = msg; if (a.sujets && neufs.size) { let l = []; try { l = JSON.parse(a.sujets).filter(k => neufs.has(k)).map(k => neufs.get(k)); } catch (e) {}
+      if (l.length) m = { ...msg, body: ("🔔 Du nouveau sur " + l.slice(0, 3).join(", ") + (l.length > 3 ? "…" : "") + ". " + msg.body).slice(0, 220) }; }
+    const s = await envoie(env, a, m); if (s >= 200 && s < 300) ok++; } catch (e) {} }
   await compte(env, "notif-envoi", results.length); await compte(env, "notif-ok", ok);
 }
 // Quiz : prévenir les joueurs du top 3 qui viennent de se faire doubler (s'ils ont activé les notifications et l'option).
@@ -164,6 +170,14 @@ export default {
         const t = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-test'").bind(parisDate()).first(); if (t && t.n >= 300) return json(req, { erreur: "Trop d'essais aujourd'hui." }, 429);
         await compte(env, "notif-test"); const s = await envoie(env, a, { title: "🔔 Ça marche !", body: "Tu recevras l'actu du jour chaque matin vers 8 h 50.", url: SITE + "/" });
         return json(req, s >= 200 && s < 300 ? { ok: true } : { erreur: "Le service de notifications a refusé (" + s + ")." }, s >= 200 && s < 300 ? 200 : 502);
+      }
+      if (req.method === "POST" && u.pathname === "/abo-sujets") {
+        const b = await req.json().catch(() => ({})); const ep = String(b.endpoint || "");
+        if (!PUSH_HOTES.test(ep) || ep.length > 800) return json(req, { erreur: "adresse" }, 400);
+        const l = Array.isArray(b.sujets) ? [...new Set(b.sujets.filter(k => typeof k === "string" && /^[a-z0-9-]{1,80}$/.test(k)))].slice(0, 40) : null; if (!l) return json(req, { erreur: "sujets" }, 400);
+        try { await env.DB.prepare("ALTER TABLE abos ADD COLUMN sujets TEXT").run(); } catch (e) {}
+        await env.DB.prepare("UPDATE abos SET sujets = ? WHERE endpoint = ?").bind(l.length ? JSON.stringify(l) : null, ep).run();
+        return json(req, { ok: true });
       }
       if (req.method === "POST" && u.pathname === "/abo-joueur") {
         const b = await req.json().catch(() => ({})); const ep = String(b.endpoint || "");

@@ -39,6 +39,11 @@ img{max-width:100%;height:auto;border-radius:10px} ul.l{padding-left:18px} ul.l 
 <p class="muted">Mis à jour le 23 décembre 2026 · 2 étapes</p>
 
 
+<p><button type="button" class="cta" id="suiv" data-s="citadines-electriques-sous-20-000-2027" data-d="2026-12-23" style="border:0;cursor:pointer;font:inherit;font-weight:600">🔕 Suivre ce sujet</button></p>
+<script>(()=>{const b=document.getElementById('suiv'),k=b.dataset.s,g=()=>{try{return JSON.parse(localStorage.getItem('ja-suivis'))||{}}catch(_){return {}}},m=()=>{const on=k in g();b.textContent=on?'🔔 Tu suis ce sujet':'🔕 Suivre ce sujet';b.setAttribute('aria-pressed',on)};
+const S=g();if(k in S&&S[k]<b.dataset.d){S[k]=b.dataset.d;localStorage.setItem('ja-suivis',JSON.stringify(S))}m();
+b.addEventListener('click',()=>{const S=g();if(k in S)delete S[k];else S[k]=b.dataset.d;try{localStorage.setItem('ja-suivis',JSON.stringify(S))}catch(_){}m()})})()</script>
+<p class="muted">Suivre un sujet le met en tête de la page d'accueil et te signale ses nouvelles étapes. Si tu as activé les notifications, la notification du matin te le dira aussi.</p>
 <div class="box"><h2>La chronologie</h2><ul class="l"><li><b>23 décembre 2026</b> · <a href="../editions/2026-12-23.html">l'édition</a><br>La Leapmotor B03 ouvre ses commandes en France dès 21 900 € (300 à 390 km WLTP), juste au-dessus de la barre des 20 000 €.</li><li><b>13 décembre 2026</b> · <a href="../editions/2026-12-13.html">l'édition</a><br>Dacia Spring (environ 18 000 €) et Smart #2 (19 990 €) : commandes ouvertes, livraisons attendues début 2027. À suivre : dates de livraison confirmées, arrivée du Fiat Grizzly (lancement prévu en avril 2027).</li></ul></div>
 
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="./">Tous les sujets suivis</a>

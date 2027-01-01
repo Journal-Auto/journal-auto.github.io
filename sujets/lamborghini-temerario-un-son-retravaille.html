@@ -39,6 +39,11 @@ img{max-width:100%;height:auto;border-radius:10px} ul.l{padding-left:18px} ul.l 
 <p class="muted">Mis à jour le 17 décembre 2026 · 1 étape</p>
 <div class="box"><h2>Prochaine étape</h2><p>Arrivée des réglages sur le coupé.</p></div>
 <img src="../photos-actu/2026-12-17-0.jpg" alt="Lamborghini Temerario : un son retravaillé" loading="lazy"><p class="muted">Photo d'illustration</p>
+<p><button type="button" class="cta" id="suiv" data-s="lamborghini-temerario-un-son-retravaille" data-d="2026-12-17" style="border:0;cursor:pointer;font:inherit;font-weight:600">🔕 Suivre ce sujet</button></p>
+<script>(()=>{const b=document.getElementById('suiv'),k=b.dataset.s,g=()=>{try{return JSON.parse(localStorage.getItem('ja-suivis'))||{}}catch(_){return {}}},m=()=>{const on=k in g();b.textContent=on?'🔔 Tu suis ce sujet':'🔕 Suivre ce sujet';b.setAttribute('aria-pressed',on)};
+const S=g();if(k in S&&S[k]<b.dataset.d){S[k]=b.dataset.d;localStorage.setItem('ja-suivis',JSON.stringify(S))}m();
+b.addEventListener('click',()=>{const S=g();if(k in S)delete S[k];else S[k]=b.dataset.d;try{localStorage.setItem('ja-suivis',JSON.stringify(S))}catch(_){}m()})})()</script>
+<p class="muted">Suivre un sujet le met en tête de la page d'accueil et te signale ses nouvelles étapes. Si tu as activé les notifications, la notification du matin te le dira aussi.</p>
 <div class="box"><h2>La chronologie</h2><ul class="l"><li><b>17 décembre 2026</b> · <a href="../editions/2026-12-17.html">l'édition</a><br>Réglages revus sur le Spyder et échappement Akrapovič en option sur le coupé. À suivre : arrivée des réglages sur le coupé.</li></ul></div>
 <div class="box"><h2>Les articles</h2><ul class="l"><li><a href="../articles/2026-12-17-lamborghini-retravaille-la-voix-de-la-temerario.html">Lamborghini retravaille la voix de la Temerario</a> <span class="muted">(17 décembre 2026) · Source : <a href="https://www.thesupercarblog.com/lamborghini-temerario-coupe-will-get-akrapovic-exhaust-acoustic-tweaks/" target="_blank" rel="noopener">The Supercar Blog, 17 décembre 2026</a></span></li></ul></div>
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="./">Tous les sujets suivis</a>

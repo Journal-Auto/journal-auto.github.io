@@ -248,6 +248,9 @@ html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) l
 @media (max-width:760px){.deco{width:34px;height:34px;top:-18px;right:-12px}}
 .salut{display:inline-block;font:italic 800 .85rem var(--f-display);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--s1),var(--s2));padding:4px 10px;transform:skewX(-8deg)}
 .salut[hidden]{display:none}
+.b-suiv{float:right;margin:0 0 6px 8px;font:600 .85rem var(--f-body,inherit);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.b-suiv[aria-pressed=true]{background:#E10600;border-color:#E10600;color:#fff}
+.chip.nouv{background:#E10600;color:#fff;margin-left:6px}
+.mes-suj,.ces-l{display:block;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #E10600;border-radius:10px;font-size:.95rem;line-height:1.5}.mes-suj a{font-weight:600}.ces-l{text-decoration:none;color:inherit}
 .une-lead{border-left:4px solid var(--accent,#E10600)}.une-lead h4{font-size:1.35em}
 .flocons{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.flocons i{position:absolute;top:-40px;font-style:normal;animation:tombe linear forwards;opacity:.85}
 @keyframes tombe{to{transform:translateY(110vh) rotate(260deg)}}
@@ -500,6 +503,8 @@ function edition(){
  if(!lus.has(x.date)){lus.add(x.date);LS.set('ja-lus',[...lus])}
  const tous=(x.items||[]).map((it,n)=>[it,n]).filter(([it])=>okIt(it));const lim=+RG().n||0;const coupe=lim>1&&!plusActus&&!actif()&&!$('q').value.trim()&&tous.length>lim;const its=coupe?tous.slice(0,lim):tous;
  $('edition').innerHTML=`<div class="ed-h"><div class="when">${fd(x.date)}</div><h2>${e(x.titre)}</h2><p class="ia">🤖 Résumé chaque matin par une IA à partir des sources citées. <a href="contact.html#erreur">Signaler une erreur</a> · <a href="corrections.html">Corrections</a></p>${'speechSynthesis' in window?``:''}</div>
+ ${x===D.editions[0]&&!actif()&&!$('q').value.trim()?(()=>{const N=sujNouveaux();return N.length?`<div class="mes-suj">🔔 <b>Du nouveau sur tes sujets :</b> ${N.map(t=>`<a data-vu="${e(slugS(t.sujet))}" href="sujets/${e(slugS(t.sujet))}.html">${e(t.sujet)}</a>`).join(' · ')}</div>`:''})():''}
+ ${x===D.editions[0]&&parisJour()<='2027-01-17'?`<a class="ces-l" href="ces.html">🎪 <b>CES (6-9 janv.) et Salon de Bruxelles (9-17 janv.)</b> : le programme et les annonces →</a>`:''}
  ${RT&&RT.une&&RT.une.date===x.date&&RT.une.titre&&!actif()&&!$('q').value.trim()?`<article class="item une-lead"><div class="body"><span class="chip nouveautes">À la une</span><h4>${e(RT.une.titre)}</h4><p>${e(RT.une.texte||'')}</p>${/^sujets\/[a-z0-9-]+\.html$/.test(RT.une.lien||'')?`<p class="src"><a href="${e(RT.une.lien)}">Tout le suivi du sujet →</a></p>`:''}</div></article>`:''}
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
@@ -532,10 +537,18 @@ function depuis(){const box=$('depuis');if(!box)return;const prec=LS.get('ja-vis
 let ARTS={};fetch('articles/index.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{ARTS=j||{}}).catch(()=>{});
 const artU=(d,it)=>'articles/'+((ARTS[d+'|'+(it.url||it.titre)]||{}).slug||d+'-'+slugS(it.titre))+'.html';
 const slugS=t=>String(t||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80)||'page';
+// Suivre un sujet : gardé dans l'appareil (ja-suivis = {slug: date de la dernière étape vue}). Si les notifications sont activées,
+// la liste des sujets suivis est aussi envoyée au serveur pour ajouter « Du nouveau sur … » à la notification du matin.
+const SUIVIS=()=>LS.get('ja-suivis',{});
+const derE=t=>(t.entrees||[]).reduce((m,x)=>x.date>m?x.date:m,'');
+function sujNouveaux(){const S=SUIVIS();return (D.suivi||[]).filter(t=>{const k=slugS(t.sujet);return k in S&&derE(t)>S[k]})}
+function sujVu(k){const S=SUIVIS();if(!(k in S))return;const t=(D.suivi||[]).find(x=>slugS(x.sujet)===k);if(t){S[k]=derE(t);LS.set('ja-suivis',S)}}
+function sujBascule(k){const S=SUIVIS();if(k in S)delete S[k];else{const t=(D.suivi||[]).find(x=>slugS(x.sujet)===k);S[k]=t?derE(t):''}LS.set('ja-suivis',S);ntSujets();suivi();if(!location.hash||location.hash==='#')edition();return k in S}
 function suivi(){
- const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' '))));
+ const S0=SUIVIS();
+ const L=D.suivi.filter(t=>(!f.rub||t.rubrique===f.rub)&&(!f.marque||re(f.marque).test(t.sujet+' '+(t.entrees||[]).map(x=>x.texte).join(' ')))).map((t,i)=>[t,i]).sort((a,b)=>((slugS(b[0].sujet) in S0)-(slugS(a[0].sujet) in S0))||a[1]-b[1]).map(x=>x[0]);
  $('suivi-sec').hidden=!L.length;
- const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span><h4><a class="t-lien" href="sujets/${slugS(t.sujet)}.html">${e(t.sujet)}</a></h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
+ const tout=suiviTout||L.length<=5;$('suivi').innerHTML=(tout?L:L.slice(0,4)).map(t=>`<div class="topic${t.statut==='clos'?' closed':''}"><button type="button" class="b-suiv" data-suiv="${e(slugS(t.sujet))}" aria-pressed="${slugS(t.sujet) in S0}" title="${slugS(t.sujet) in S0?'Ne plus suivre':'Suivre ce sujet'}">${slugS(t.sujet) in S0?'🔔 Suivi':'🔕 Suivre'}</button><span class="chip ${e(t.rubrique)}">${t.statut==='clos'?'Terminé':'En cours'}</span>${slugS(t.sujet) in S0&&derE(t)>S0[slugS(t.sujet)]?'<span class="chip nouv">Nouveau</span>':''}<h4><a class="t-lien" data-vu="${e(slugS(t.sujet))}" href="sujets/${slugS(t.sujet)}.html">${e(t.sujet)}</a></h4><ol>${(t.entrees||[]).map(n=>`<li><b>${court(n.date)}</b>${e(n.texte)}</li>`).join('')}</ol></div>`).join('');
  if(!tout)$('suivi').insertAdjacentHTML('beforeend',`<button class="plus-actus" type="button" id="b-suivi">Voir les ${L.length-4} autres sujets</button>`);
 }
 function journal(){depuis();const L=liste();if(!L.some(x=>x.date===sel))sel=L[0]?.date??D.editions[0]?.date??null;jours();marques();filtres();edition();suivi()}
@@ -682,6 +695,7 @@ $('b-reg').addEventListener('click',()=>{remplitRG();$('reg').showModal()});
 $('reg-f').addEventListener('change',lisRG);
 $('reg-raz').addEventListener('click',()=>{LS.set('ja-reglages',RGD);LS.set('ja-1news',false);theme('auto');remplitRG();lisRG()});
 $('reg').addEventListener('click',ev=>{if(ev.target.id==='reg')$('reg').close()});
+document.addEventListener('click',ev=>{const bs=ev.target.closest&&ev.target.closest('[data-suiv]');if(bs){sujBascule(bs.dataset.suiv);return}const vu=ev.target.closest&&ev.target.closest('[data-vu]');if(vu)sujVu(vu.dataset.vu)});
 document.addEventListener('click',ev=>{if(ev.target.id==='b-plus'){plusActus=true;edition()}if(ev.target.id==='b-suivi'){suiviTout=true;suivi()}});
 
 // Grande bannière pour les grands événements (voiture de l'année, grands salons, Le Mans…), fermable avec la croix.
@@ -821,9 +835,10 @@ async function ntActive(){ntMsg('Activation…');
  const k=(await fetch(CLT+'/vapid',{cache:'no-store'}).then(x=>x.json())).cle;
  const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k)});
  const a=await post('/abo',s.toJSON());if(!a.ok)throw new Error(a.erreur||"Le serveur n'a pas enregistré l'abonnement.");
- LS.set('ja-notif2',true);$('nt-test').hidden=false;$('nt-quiz-l').hidden=false;$('nt-quiz').checked=LS.get('ja-notif-quiz',true);await ntLie();await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
+ LS.set('ja-notif2',true);$('nt-test').hidden=false;$('nt-quiz-l').hidden=false;$('nt-quiz').checked=LS.get('ja-notif-quiz',true);await ntLie();await ntSujets();await ntTest();ntMsg("C'est activé ! Une notif de test vient de partir : tu devrais la voir dans quelques secondes.")}
 // Lier l'abonnement au joueur du quiz (pour l'alerte « on t'a doublé »), seulement si l'option est cochée.
 async function ntLie(){try{if(!LS.get('ja-notif2',false))return;const s=await ntSub();if(!s)return;await post('/abo-joueur',{endpoint:s.endpoint,joueur:LS.get('ja-notif-quiz',true)&&joueur?joueur:null})}catch{}}
+async function ntSujets(){try{if(!LS.get('ja-notif2',false))return;const s=await ntSub();if(!s)return;await post('/abo-sujets',{endpoint:s.endpoint,sujets:Object.keys(SUIVIS()).slice(0,40)})}catch{}}
 async function ntCoupe(){const s=await ntSub();if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}LS.set('ja-notif2',false);$('nt-test').hidden=true;$('nt-quiz-l').hidden=true;ntMsg('Notifications coupées.')}
 $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checked?ntActive():ntCoupe()).catch(e=>{ntMsg('Ça n\'a pas marché : '+e.message);ntEtat()})});
 // Sponsor : N fois par jour (réglé dans les stats), compté aussi pour l'ensemble des appareils appareillés, à l'ouverture du site.
@@ -838,7 +853,7 @@ $('nt-on').addEventListener('change',ev=>{ev.stopPropagation();(ev.target.checke
 const spFerme=()=>{$('sp-ov').hidden=true};$('sp-x').addEventListener('click',spFerme);$('sp-go').addEventListener('click',()=>setTimeout(spFerme,300));
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidden)spFerme()});
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
-ntLie();
+ntLie();ntSujets();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
 const TR_SANS=/^ja-(notif|visite|vu$|acces|sponsor-c|pluie)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
