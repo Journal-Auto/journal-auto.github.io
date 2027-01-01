@@ -113,7 +113,7 @@ header p{margin:0;color:var(--muted)}
 .photo figcaption{font-size:.8rem;color:var(--muted);padding:6px 20px 0;background:var(--panel)}
 .chip{display:inline-block;font:italic 700 .75rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;padding:1px 8px;border:1.5px solid currentColor}
 .chip.nouveautes{color:var(--c-new)}.chip.electrique{color:var(--c-ev)}.chip.marche{color:var(--c-mkt)}
-.item h4,.card h4,.ag h4,.topic h4,.sem-top h4{font:700 1.55rem/1.15 var(--f-display);letter-spacing:.01em;margin:8px 0;text-wrap:balance}
+.item h4,.item h3.it-t,.card h4,.ag h4,.topic h4,.sem-top h4{font:700 1.55rem/1.15 var(--f-display);letter-spacing:.01em;margin:8px 0;text-wrap:balance}
 .item dl,.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
 .item dt,.card dt{text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;font-weight:700;color:var(--muted);padding-top:3px}
 .item dd,.card dd{margin:0}
@@ -242,7 +242,7 @@ html.ban-on,html.ban-on body{overflow:hidden}
 /* Décors de saison (changent tout seuls selon la date) */
 html[data-saison]:not([data-marque]){--accent:var(--s1)}
 html[data-saison=halloween]{--s1:#C2410C;--s2:#6D28D9}html[data-saison=noel]{--s1:#C1121F;--s2:#1B7F3B}
-html[data-saison=nouvelan]{--s1:#9A6B00;--s2:#1E3A8A}html[data-saison=valentin]{--s1:#C2255C;--s2:#F783AC}
+html[data-saison=nouvelan]{--s1:#805900;--s2:#1E3A8A}html[data-theme=dark][data-saison=nouvelan]{--s1:#9A6B00}@media (prefers-color-scheme:dark){html:not([data-theme=light])[data-saison=nouvelan]{--s1:#9A6B00}}html[data-saison=valentin]{--s1:#C2255C;--s2:#F783AC}
 html[data-saison=paques]{--s1:#2B8A3E;--s2:#F2C200}html[data-saison=ete]{--s1:#0B7285;--s2:#F59F00}
 html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) left bottom/100% 5px no-repeat,linear-gradient(var(--fg),var(--fg)) left calc(100% - 9px)/100% 2px no-repeat}
 .logo-w{position:relative;flex:none;display:inline-flex}.deco{position:absolute;pointer-events:none;width:44px;height:44px;top:-24px;right:-16px;transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
@@ -257,7 +257,7 @@ html[data-saison] header{background:linear-gradient(90deg,var(--s1),var(--s2)) l
 .rebours{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;font-size:.95rem;line-height:1.5}.rebours .rb-t{font:italic 800 1.15rem var(--f-display);color:var(--accent)}.rebours .rb-h{color:var(--muted);font-size:.85rem}
 .chip.nouv{background:#E10600;color:#fff;margin-left:6px}
 .mes-suj,.ces-l{display:block;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #E10600;border-radius:10px;font-size:.95rem;line-height:1.5}.mes-suj a{font-weight:600}.ces-l{text-decoration:none;color:inherit}
-.une-lead{border-left:4px solid var(--accent,#E10600)}.une-lead h4{font-size:1.35em}
+.une-lead{border-left:4px solid var(--accent,#E10600)}.une-lead h4,.une-lead h3{font-size:1.35em}
 .flocons{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.flocons i{position:absolute;top:-40px;font-style:normal;animation:tombe linear forwards;opacity:.85}
 @keyframes tombe{to{transform:translateY(110vh) rotate(260deg)}}
 .calme .flocons,.sans-saison .flocons{display:none}
@@ -292,7 +292,7 @@ html.t-grand{font-size:112.5%}html.t-tgrand{font-size:125%}
  .marque{flex:none;width:78%;scroll-snap-align:start}
  .filtres{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none}
  .filtres::-webkit-scrollbar{display:none}
- .item .body{padding:14px 16px 16px}.item h4{font-size:1.35rem}
+ .item .body{padding:14px 16px 16px}.item h4,.item h3.it-t{font-size:1.35rem}
  .item dl,.card dl{grid-template-columns:minmax(0,1fr)}.item dd{margin-bottom:6px}
  .ag{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 14px}.ag .d b{font-size:1.9rem}
 }
@@ -555,11 +555,11 @@ function edition(){
  ${x===D.editions[0]&&!actif()&&!$('q').value.trim()?(()=>{const N=sujNouveaux();return N.length?`<div class="mes-suj">🔔 <b>Du nouveau sur tes sujets :</b> ${N.map(t=>`<a data-vu="${e(slugS(t.sujet))}" href="sujets/${e(slugS(t.sujet))}.html">${e(t.sujet)}</a>`).join(' · ')}</div>`:''})():''}
  ${x===D.editions[0]&&!actif()?'<div class="rebours" id="rebours" hidden></div>':''}
  ${x===D.editions[0]&&parisJour()<='2027-01-17'?`<a class="ces-l" href="ces.html">🎪 <b>CES (6-9 janv.) et Salon de Bruxelles (9-17 janv.)</b> : le programme et les annonces →</a>`:''}
- ${RT&&RT.une&&RT.une.date===x.date&&RT.une.titre&&!actif()&&!$('q').value.trim()?`<article class="item une-lead"><div class="body"><span class="chip nouveautes">À la une</span><h4>${e(RT.une.titre)}</h4><p>${e(RT.une.texte||'')}</p>${/^sujets\/[a-z0-9-]+\.html$/.test(RT.une.lien||'')?`<p class="src"><a href="${e(RT.une.lien)}">Tout le suivi du sujet →</a></p>`:''}</div></article>`:''}
+ ${RT&&RT.une&&RT.une.date===x.date&&RT.une.titre&&!actif()&&!$('q').value.trim()?`<article class="item une-lead"><div class="body"><span class="chip nouveautes">À la une</span><h3 class="it-t">${e(RT.une.titre)}</h3><p>${e(RT.une.texte||'')}</p>${/^sujets\/[a-z0-9-]+\.html$/.test(RT.une.lien||'')?`<p class="src"><a href="${e(RT.une.lien)}">Tout le suivi du sujet →</a></p>`:''}</div></article>`:''}
  ${(x.essentiel||[]).length&&!actif()?`<div class="ess dix"><h3>L'essentiel en 10 secondes</h3><ol>${x.essentiel.slice(0,3).map(p=>`<li>${e(p)}</li>`).join('')}</ol></div>`:''}
  ${its.map(([it,n])=>`<article class="item" id="it-${e(x.date)}-${n}">
   ${it.photo&&/^photos-actu\/[0-9-]+\.jpg$/.test(it.photo)?`<figure class="photo"><img src="${e(it.photo)}" alt="${e(it.titre)}" loading="lazy" onload="if(this.naturalWidth<1100){this.parentNode.classList.add('petite');this.parentNode.style.setProperty('--pw',Math.round(this.naturalWidth/1.5)+'px')}"><figcaption>Photo d'illustration${it.credit?' · '+e(String(it.credit).replace(/^Photos?\s*:\s*/i,'')):''}</figcaption></figure>`:''}
-  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span>${estNouveau(x.date,n)?'<span class="chip nouv">Nouveau</span>':''}<h4>${e(it.titre)}</h4>
+  <div class="body">${favB(x.date+'#'+n)}<span class="chip ${e(it.rubrique)}">${e(RUB[it.rubrique]||it.rubrique)}</span>${estNouveau(x.date,n)?'<span class="chip nouv">Nouveau</span>':''}<h3 class="it-t">${e(it.titre)}</h3>
   ${(()=>{const u=new Set();return `<dl><dt>Ce qui se passe</dt><dd>${lexT(it.quoi,u)}</dd>${it.chiffres?`<dt>Chiffres clés</dt><dd>${lexT(it.chiffres,u)}</dd>`:''}${it.pourquoi?`<dt>Pourquoi ça compte</dt><dd>${lexT(it.pourquoi,u)}</dd>`:''}`})()}${PT[it.url]?`<dt class="pt">👤 Ce que ça change pour toi</dt><dd class="pt">${e(PT[it.url])}</dd>`:''}</dl>
   <p class="src">Source : ${src(it)}</p><button class="btn-share btn-art" type="button" data-share="art" data-u="${e(artU(x.date,it))}" data-t="${e(it.titre)}">Partager</button></div></article>`).join('')||'<p class="vide">Rien pour ce filtre dans cette édition.</p>'}
  ${coupe?`<button class="plus-actus" type="button" id="b-plus">Voir les ${tous.length-lim} autres actus</button>`:''}
