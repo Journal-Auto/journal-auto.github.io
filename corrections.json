@@ -1,6 +1,14 @@
 {
  "_note": "Erreurs corrigées après publication, la plus récente en premier. La relecture automatique du matin ajoute ici chaque correction.",
  "corrections": [
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Recharge en France", "avant": "850 sites touchés par des vols de câbles", "apres": "Plus de 850 sites", "pourquoi": "La source parle de plus de 850 sites."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Mercedes-AMG G 63 « Icon Bleu » (préparateur)", "avant": "Préparateur américain", "apres": "Préparateur polonais", "pourquoi": "Carlex Design est une entreprise polonaise."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Mercedes-AMG G 63 « Icon Bleu » (puissance)", "avant": "577 ch", "apres": "585 ch (577 hp)", "pourquoi": "La source donne des hp, pas des ch."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Bugatti Bolide", "avant": "1 578 ch", "apres": "1 600 ch (1 578 hp)", "pourquoi": "La source donne des hp, pas des ch."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Denza Z (puissance)", "avant": "1 582 ch", "apres": "1 604 ch (1 582 hp)", "pourquoi": "La source donne des hp, pas des ch."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "Denza Z (record)", "avant": "Record attribué à la Denza Z en général", "apres": "Record signé par la version Racing", "pourquoi": "C'est la version Racing, tournée vers la piste, qui a réalisé le chrono."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "BMW M3 électrique", "avant": "838 ch", "apres": "850 ch (838 hp)", "pourquoi": "La source donne des hp, pas des ch."},
+  {"corrige": "2027-01-01", "edition": "2027-01-01", "sujet": "L'essentiel", "avant": "Phrases sur l'absence de nouveautés chez Lamborghini, Koenigsegg et Mansory, et sur le malus 2027 et la BMW M3", "apres": "Retirées de « L'essentiel »", "pourquoi": "Chaque phrase de « L'essentiel » doit correspondre à un article du jour."},
   {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "Koenigsegg Regera et Mazda Miata", "avant": "1 100 ch et 2 000 ch", "apres": "1 115 ch (1 100 hp) et 2 028 ch (2 000 hp)", "pourquoi": "La source américaine donne des hp, pas des ch."},
   {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "BMW M3 électrique", "avant": "Essai « à six jours de sa révélation »", "apres": "« sa révélation est prévue le 6 janvier »", "pourquoi": "L'essai avait déjà été publié le 18 décembre."},
   {"corrige": "2026-12-31", "edition": "2026-12-31", "sujet": "Tesla Cybercab (revente)", "avant": "« revente interdite »", "apres": "« revente interdite sans l'accord de Tesla »", "pourquoi": "Le contrat permet la revente si Tesla donne son accord écrit."},
