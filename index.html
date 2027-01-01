@@ -358,7 +358,8 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
 <button type="button" class="theme" id="tr-env">Envoyer vers un autre appareil</button>
 <div id="tr-code" hidden><p class="msg">Sur l'autre appareil, ouvre ⚙️ Réglages et tape ce code (valable 10 minutes, une seule fois) :</p><p id="tr-c" style="font:800 1.7rem var(--f-display);letter-spacing:.12em;margin:4px 0;user-select:all"></p></div>
 <div class="rg-tr" style="display:flex;gap:8px;margin-top:10px"><input id="tr-in" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Code reçu" aria-label="Code reçu" style="flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-transform:uppercase"><button type="button" class="theme" id="tr-rec">Recevoir</button></div>
-<p class="msg" id="tr-msg" role="status"></p></fieldset>
+<p class="msg" id="tr-msg" role="status"></p><div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><button type="button" class="theme" id="cpt-sup" style="border-color:#E10600;color:#E10600">🗑️ Enlever mon compte de cet appareil</button>
+<div id="cpt-conf" hidden role="alertdialog" aria-labelledby="cpt-t" style="margin-top:10px;padding:12px;border:2px solid #E10600;border-radius:10px;background:color-mix(in srgb,#E10600 8%,transparent)"><p id="cpt-t" style="margin:0 0 6px;font-weight:700">⚠️ Tu es sûr ? C'est irréversible.</p><p class="msg" style="margin:0 0 10px">Ton pseudo, tes points, tes favoris, tes notes, tes réglages et les notifications seront effacés de cet appareil. Si tu n'as pas envoyé ton compte vers un autre appareil avant, tu ne pourras pas le récupérer.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="theme" id="cpt-oui" style="background:#E10600;border-color:#E10600;color:#fff">Oui, tout effacer</button><button type="button" class="theme" id="cpt-non">Annuler</button></div></div></div></fieldset>
 <div class="rg-bas"><button type="button" id="reg-raz">Par défaut</button><button class="ok" value="ok">Fermer</button></div></form></dialog>
  <div class="ban" id="sp-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sp-tag"><button class="x" type="button" id="sp-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><span class="k" id="sp-tag">Sponsorisé</span><h2 id="sp-txt"></h2></div><a class="go" id="sp-go" target="_blank" rel="sponsored noopener">Découvrir →</a></div>
  <div class="ban" id="ban" hidden role="dialog" aria-modal="true" aria-label="Grand événement"></div>
@@ -845,6 +846,13 @@ async function trRecoit(){const code=$('tr-in').value.toUpperCase().replace(/[^A
   const o=x&&x.o||{};let n=0;for(const [k,v] of Object.entries(o))if(/^ja-[a-z0-9-]+$/.test(k)&&!TR_SANS.test(k)&&typeof v==='string'&&v.length<200000){try{localStorage.setItem(k,v);n++}catch{}}
   trMsg('C\'est fait ! Ton compte est sur cet appareil. La page va se recharger.');setTimeout(()=>location.reload(),1500);
  }catch(e){trMsg(e.name==='OperationError'?'Code incorrect.':"Ça n'a pas marché : "+e.message)}finally{b.disabled=false}}
+// Enlever son compte de cet appareil (après confirmation) : on coupe les notifications puis on efface toutes les données du Journal auto sur l'appareil.
+$('cpt-sup').addEventListener('click',()=>{$('cpt-conf').hidden=false;$('cpt-non').focus()});
+$('cpt-non').addEventListener('click',()=>{$('cpt-conf').hidden=true;$('cpt-sup').focus()});
+$('cpt-oui').addEventListener('click',async()=>{const b=$('cpt-oui');b.disabled=true;b.textContent='Effacement…';
+ try{const s=await Promise.race([ntSub(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(s){await post('/desabo',{endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe().catch(()=>{})}}catch{}
+ try{const K=[];for(let k=0;k<localStorage.length;k++){const n=localStorage.key(k);if(n&&n.startsWith('ja-'))K.push(n)}K.forEach(n=>localStorage.removeItem(n))}catch{}
+ location.replace(location.pathname)});
 $('tr-env').addEventListener('click',trEnvoie);$('tr-rec').addEventListener('click',trRecoit);
 $('tr-in').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();trRecoit()}});
 ['change','input'].forEach(t=>$('tr').addEventListener(t,ev=>ev.stopPropagation()));
