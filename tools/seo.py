@@ -315,13 +315,21 @@ pages["editions/"] = dates[0] if dates else ""
 
 # ---------------------------------------------------------------- une page par article (pour le partage)
 POURTOI = (lire_json("pourtoi.json", {}) or {}).get("textes") or {}
+man_a = lire_json("articles/index.json", {}) or {}
 nb_art = 0
 for ed in editions:
     d = ed["date"]
     for it in ed.get("items") or []:
         if not isinstance(it, dict) or not it.get("titre"):
             continue
-        sl = "%s-%s" % (d, slug(it["titre"]))
+        # Adresse fixe : la première adresse donnée à un article ne change plus, même si son titre est corrigé.
+        # Les adresses des anciens titres deviennent des redirections (articles/index.json).
+        k = "%s|%s" % (d, it.get("url") or it["titre"])
+        cur = "%s-%s" % (d, slug(it["titre"]))
+        m = man_a.setdefault(k, {"slug": cur, "alias": []})
+        if cur != m["slug"] and cur not in m["alias"]:
+            m["alias"].append(cur)
+        sl = m["slug"]
         ph = it.get("photo") if isinstance(it.get("photo"), str) and re.fullmatch(r"photos-actu/[0-9a-z-]{1,30}\.jpg", it.get("photo") or "") and os.path.exists(os.path.join(SITE, it.get("photo"))) else None
         cred = re.sub(r"^Photos?\s*:\s*", "", str(it.get("credit") or ""), flags=re.I)
         desc = (it.get("quoi") or it["titre"])[:300]
@@ -345,6 +353,14 @@ for ed in editions:
         ecrire("articles/%s.html" % sl, page("articles/%s.html" % sl, "%s · %s" % (it["titre"], NOM), desc, corps, ld, ph or "og.jpg"))
         pages["articles/%s.html" % sl] = d
         nb_art += 1
+        for al in m["alias"]:
+            cible = "%s.html" % sl
+            ecrire("articles/%s.html" % al, f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>{e(it['titre'])} · {NOM}</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{e(SITE_URL + 'articles/' + cible)}"><meta http-equiv="refresh" content="0; url={e(cible)}"></head>
+<body><p><a href="{e(cible)}">{e(it['titre'])}</a></p><script>location.replace({json.dumps(cible)})</script></body></html>
+""")
+ecrire("articles/index.json", json.dumps(man_a, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 print("articles :", nb_art)
 
 # ---------------------------------------------------------------- sujets suivis : une page par sujet

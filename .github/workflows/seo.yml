@@ -5,7 +5,7 @@ name: Référencement
 on:
   push:
     branches: [main]
-    paths: [data.json, fiches-complement.json, tools/seo.py, pourtoi.json]
+    paths: [data.json, fiches-complement.json, tools/seo.py, pourtoi.json, .github/workflows/seo.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,13 +23,16 @@ jobs:
       - name: Enregistre (si quelque chose a changé)
         id: commit
         run: |
-          git add -A sitemap.xml feed.xml hypercars editions
+          git add -A sitemap.xml feed.xml hypercars editions articles sujets
           if git diff --cached --quiet; then echo "change=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Sitemap, RSS et pages statiques"
-          for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then ok=1; break; fi
             sleep 10
           done
+          # Échec visible (croix rouge) si les pages n'ont pas pu être publiées.
+          if [ "$ok" != 1 ]; then echo "::error::Pages non publiées"; exit 1; fi
           echo "change=1" >> "$GITHUB_OUTPUT"
       - name: Relance la publication du site
         if: steps.commit.outputs.change == '1'

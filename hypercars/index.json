@@ -14,6 +14,11 @@
   "marque": "Bentley",
   "nom": "Bentley Continental GTC Speed par Brabus (« 900 Elie Saab »)"
  },
+ "bugatti-bolide": {
+  "maj": "2027-01-01",
+  "marque": "Bugatti",
+  "nom": "Bugatti Bolide"
+ },
  "bugatti-eb110-super-sport-ex-michael-schumacher": {
   "maj": "2026-12-25",
   "marque": "Bugatti",
@@ -33,6 +38,11 @@
   "maj": "2026-12-26",
   "marque": "Bugatti",
   "nom": "Bugatti W16 Mistral Royale (Sur Mesure, pièce unique)"
+ },
+ "denza-byd-z-coupe-spider-et-racing": {
+  "maj": "2027-01-01",
+  "marque": "Denza (BYD)",
+  "nom": "Denza (BYD) Z (coupé, spider et Racing)"
  },
  "ferrari-296-speciale": {
   "maj": "2026-12-26",
@@ -83,6 +93,11 @@
   "maj": "2026-12-16",
   "marque": "Mercedes-AMG",
   "nom": "Mercedes-AMG G 63 « 800 Elie Saab » par Brabus"
+ },
+ "mercedes-amg-preparee-par-carlex-design-g-63-icon-bleu-par-carlex-design": {
+  "maj": "2027-01-01",
+  "marque": "Mercedes-AMG (préparée par Carlex Design)",
+  "nom": "Mercedes-AMG (préparée par Carlex Design) G 63 « Icon Bleu » par Carlex Design"
  },
  "mercedes-amg-restomod-hwa-hammer-par-hwa": {
   "maj": "2026-12-27",
