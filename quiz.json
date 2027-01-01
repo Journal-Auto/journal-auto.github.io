@@ -1,6 +1,138 @@
 {
  "quiz": [
   {
+   "id": "2027-01-01-b",
+   "titre": "Quiz du 1er janvier · n°2",
+   "questions": [
+    {
+     "q": "Combien coûtera par mois l'assistance à la conduite de Tesla en Europe ?",
+     "choix": [
+      "49 €",
+      "99 €",
+      "149 €",
+      "299 €"
+     ],
+     "bonne": 1,
+     "explication": "Tesla la propose en abonnement à 99 € par mois.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "De combien les ventes de voitures électriques ont-elles bondi en France en novembre 2026 ?",
+     "choix": [
+      "+106,4 %",
+      "+33,5 %",
+      "+52,9 %",
+      "+78,3 %"
+     ],
+     "bonne": 0,
+     "explication": "La France a atteint 70 773 immatriculations d'électriques, soit +106,4 %.",
+     "date": "2026-12-30"
+    },
+    {
+     "q": "En combien de temps la nouvelle Renault Mégane E-Tech recharge-t-elle de 10 à 80 % ?",
+     "choix": [
+      "15 minutes",
+      "20 minutes",
+      "38 minutes",
+      "26 minutes"
+     ],
+     "bonne": 3,
+     "explication": "Il lui faut 26 minutes, avec une puissance de recharge de 165 kW.",
+     "date": "2026-12-29"
+    },
+    {
+     "q": "Quel jour de janvier 2027 la Zeekr 001 « Batman » doit-elle être lancée en Chine ?",
+     "choix": [
+      "Le 4 janvier",
+      "Le 6 janvier",
+      "Le 8 janvier",
+      "Le 17 janvier"
+     ],
+     "bonne": 2,
+     "explication": "Son lancement en Chine est prévu le 8 janvier, avec une carrosserie noire à touches jaunes.",
+     "date": "2026-12-28"
+    },
+    {
+     "q": "Dans quel État américain le pick-up électrique Slate est-il fabriqué ?",
+     "choix": [
+      "Texas",
+      "Indiana",
+      "Michigan",
+      "Caroline du Sud"
+     ],
+     "bonne": 1,
+     "explication": "Slate a lancé la fabrication de son pick-up en Indiana le 21 décembre.",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-a",
+   "titre": "Quiz du 1er janvier · n°1",
+   "questions": [
+    {
+     "q": "Quelle puissance développe la Denza Z, lancée en Chine ?",
+     "choix": [
+      "925 ch",
+      "1 265 ch",
+      "1 582 ch",
+      "2 028 ch"
+     ],
+     "bonne": 2,
+     "explication": "La Denza Z développe 1 582 ch grâce à trois moteurs et une transmission intégrale.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "Combien de points de recharge publics la France compte-t-elle fin novembre 2026 ?",
+     "choix": [
+      "Environ 208 000",
+      "Environ 128 000",
+      "Environ 308 000",
+      "Environ 400 000"
+     ],
+     "bonne": 0,
+     "explication": "La France en compte 208 092, soit 13 % de plus en un an.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "Quel est le malus CO2 en 2027 pour une voiture à 140 g/km ?",
+     "choix": [
+      "1 504 €",
+      "2 205 €",
+      "5 715 €",
+      "3 119 €"
+     ],
+     "bonne": 3,
+     "explication": "Il est de 3 119 € à 140 g/km, contre 2 205 € en 2026.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "À quel événement parisien le G 63 « Icon Bleu » sera-t-il exposé en février ?",
+     "choix": [
+      "Rétromobile",
+      "Ultimate Supercar Garage",
+      "Mondial de l'Auto",
+      "Festival Automobile"
+     ],
+     "bonne": 1,
+     "explication": "Il sera à l'Ultimate Supercar Garage, du 3 au 7 février 2027, les mêmes jours que Rétromobile.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "Quelle vitesse de pointe est annoncée pour la Bugatti Bolide ?",
+     "choix": [
+      "Environ 320 km/h",
+      "Environ 350 km/h",
+      "Environ 380 km/h",
+      "Environ 440 km/h"
+     ],
+     "bonne": 2,
+     "explication": "La Bolide est annoncée à 236 mph, soit environ 380 km/h, avec un W16 de 1 578 ch.",
+     "date": "2027-01-01"
+    }
+   ]
+  },
+  {
    "id": "2027-01-01",
    "titre": "Le quiz de la semaine du 26 décembre au 1er janvier",
    "questions": [
