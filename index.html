@@ -348,8 +348,14 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
  header p,header .status{display:none}
  header .logo{width:38px;height:38px;border-radius:9px}
  .tabs{display:none}
- .b-mnu{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto;min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:999px;background:#E10600;color:#fff;font:italic 800 1rem var(--f-display);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
- .b-mnu .mnu-f{display:none}.b-mnu[aria-expanded=true] .mnu-o{display:none}.b-mnu[aria-expanded=true] .mnu-f{display:inline}
+ .b-mnu{display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:auto;width:48px;height:48px;padding:0;border:0;border-radius:14px;background:#E10600;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+ .b-mnu:active{transform:scale(.9)}
+ .brg{position:relative;width:22px;height:16px}.brg i{position:absolute;left:0;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .2s cubic-bezier(.4,0,.2,1),opacity .15s,top .2s cubic-bezier(.4,0,.2,1)}
+ .brg i:nth-child(1){top:0}.brg i:nth-child(2){top:6.75px}.brg i:nth-child(3){top:13.5px}
+ .b-mnu[aria-expanded=true] .brg i:nth-child(1){top:6.75px;transform:rotate(45deg)}.b-mnu[aria-expanded=true] .brg i:nth-child(2){opacity:0;transform:scaleX(.2)}.b-mnu[aria-expanded=true] .brg i:nth-child(3){top:6.75px;transform:rotate(-45deg)}
+ .mnu:not([hidden]){animation:mnuIn .18s cubic-bezier(.2,.8,.2,1)}.mnu-fond:not([hidden]){animation:fondIn .18s ease-out}
+ @keyframes mnuIn{from{opacity:0;transform:translateY(-10px)}}@keyframes fondIn{from{opacity:0}}
+ @media (prefers-reduced-motion:reduce){.brg i,.b-mnu{transition:none}.mnu:not([hidden]),.mnu-fond:not([hidden]){animation:none}}
  .mnu-fond:not([hidden]){display:block;position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55)}
  .mnu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;top:var(--mnu-h,64px);z-index:46;max-height:calc(100dvh - var(--mnu-h,64px));overflow-y:auto;overscroll-behavior:contain;padding:12px max(16px,env(safe-area-inset-left)) calc(16px + env(safe-area-inset-bottom));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.3)}
  .mnu a,.mnu button{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none;font:700 1rem/1.2 var(--f-body);text-align:left;cursor:pointer;min-width:0}
@@ -366,7 +372,7 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
   <h1>Journal auto</h1>
   <p>L'actualité automobile du jour, archivée et suivie.</p>
   <span class="status"><span id="status" role="status">Chargement…</span> <span id="qui"></span><span class="hb"><a class="wa" href="https://whatsapp.com/channel/0029VbCcEX6Eawdl7j1l4V0T" target="_blank" rel="noopener">Suis la chaîne WhatsApp</a><button class="theme" id="b-reg" type="button" aria-haspopup="dialog" title="Réglages">⚙️ Réglages</button></span></span>
-  <button class="b-mnu" id="b-mnu" type="button" aria-expanded="false" aria-controls="mnu"><span class="mnu-o">Menu</span><span class="mnu-f" aria-hidden="true">✕</span><span class="mnu-f">Fermer</span></button>
+  <button class="b-mnu" id="b-mnu" type="button" aria-expanded="false" aria-controls="mnu" aria-label="Ouvrir le menu"><span class="brg" aria-hidden="true"><i></i><i></i><i></i></span></button>
  </header>
  <div class="mnu-fond" id="mnu-fond" hidden></div>
  <nav class="mnu" id="mnu" aria-label="Menu" hidden>
@@ -967,8 +973,8 @@ $('nt-test').addEventListener('click',()=>{ntMsg('Envoi…');ntTest().then(()=>n
 $('b-reg').addEventListener('click',()=>{ntMsg('');ntEtat()});
 // Menu téléphone : s'ouvre sous l'en-tête, se ferme avec la croix, en touchant à côté, avec Échap ou après un choix.
 (()=>{const b=$('b-mnu'),m=$('mnu'),f=$('mnu-fond');
- const ferme=(focus)=>{if(m.hidden)return;m.hidden=f.hidden=true;b.setAttribute('aria-expanded','false');document.documentElement.classList.remove('mnu-ouvert');if(focus)b.focus()};
- const ouvre=()=>{document.documentElement.style.setProperty('--mnu-h',Math.round(document.querySelector('header').getBoundingClientRect().bottom)+'px');m.hidden=f.hidden=false;b.setAttribute('aria-expanded','true');document.documentElement.classList.add('mnu-ouvert');(m.querySelector('[aria-current=page]')||m.querySelector('a,button')).focus()};
+ const ferme=(focus)=>{if(m.hidden)return;m.hidden=f.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Ouvrir le menu');document.documentElement.classList.remove('mnu-ouvert');if(focus)b.focus()};
+ const ouvre=()=>{document.documentElement.style.setProperty('--mnu-h',Math.round(document.querySelector('header').getBoundingClientRect().bottom)+'px');m.hidden=f.hidden=false;b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Fermer le menu');document.documentElement.classList.add('mnu-ouvert');(m.querySelector('[aria-current=page]')||m.querySelector('a,button')).focus()};
  b.addEventListener('click',()=>m.hidden?ouvre():ferme(true));f.addEventListener('click',()=>ferme(true));
  addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){ev.preventDefault();ferme(true)}});
  m.addEventListener('click',ev=>{const a=ev.target.closest('a,button');if(!a)return;if(a.id==='mnu-reg'){ferme(false);$('b-reg').click();return}ferme(false)});
