@@ -1,6 +1,72 @@
 {
  "quiz": [
   {
+   "id": "2027-01-01",
+   "titre": "Le quiz de la semaine du 26 décembre au 1er janvier",
+   "questions": [
+    {
+     "q": "En combien de temps la Denza Z a-t-elle bouclé la Nordschleife ?",
+     "choix": [
+      "7 min 04 s",
+      "6 min 50 s",
+      "6 min 29 s",
+      "7 min 22 s"
+     ],
+     "bonne": 1,
+     "explication": "La Denza Z a tourné en 6 min 50,964 s, un record pour une électrique de série.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "En combien d'exemplaires la Bugatti Bolide est-elle produite ?",
+     "choix": [
+      "10",
+      "99",
+      "250",
+      "40"
+     ],
+     "bonne": 3,
+     "explication": "La Bolide, réservée à la piste, est limitée à 40 exemplaires, à environ 4,8 millions de dollars.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "Quel préparateur a imaginé le Mercedes-AMG G 63 rétro « Icon Bleu » ?",
+     "choix": [
+      "Carlex Design",
+      "Brabus",
+      "Mansory",
+      "HWA"
+     ],
+     "bonne": 0,
+     "explication": "Carlex Design n'en prévoit que trois exemplaires dans cette configuration, et l'exposera à Paris en février.",
+     "date": "2027-01-01"
+    },
+    {
+     "q": "Combien pèse environ le prototype de la BMW M3 électrique ?",
+     "choix": [
+      "1,6 tonne",
+      "1,9 tonne",
+      "2,5 tonnes",
+      "3,2 tonnes"
+     ],
+     "bonne": 2,
+     "explication": "Le prototype de M3 électrique pèse près de 2,5 tonnes, avec quatre moteurs.",
+     "date": "2026-12-31"
+    },
+    {
+     "q": "Quelle puissance développe la Koenigsegg Sadair's Spear à l'E85 ?",
+     "choix": [
+      "1 300 ch",
+      "1 625 ch",
+      "1 914 ch",
+      "2 100 ch"
+     ],
+     "bonne": 1,
+     "explication": "Elle atteint 1 625 ch à l'E85, contre 1 300 ch à l'essence classique.",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
    "id": "2026-12-31-b",
    "titre": "Quiz du 31 décembre · n°2",
    "questions": [
