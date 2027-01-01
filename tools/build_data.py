@@ -3,6 +3,7 @@ Usage : python3 -I build_data.py <editions.txt> <suivi.txt> <sortie data.json> [
 Les trois derniers fichiers sont facultatifs (mettre - pour en sauter un).
 On ne garde que le texte (pas de photos, pas de spots, aucun identifiant)."""
 import json, sys, datetime, os, re
+from zoneinfo import ZoneInfo
 SITE = os.path.dirname(os.path.abspath(sys.argv[3]))
 try:
     CREDITS = json.load(open(os.path.join(SITE, "photos-actu", "credits.json"), encoding="utf-8"))
@@ -94,8 +95,6 @@ for _id, d in opt(6):
                      "top": [{k: s(t.get(k)) for k in ("titre", "texte", "date", "source")} | {"url": url(t.get("url"))} for t in d.get("top") or [] if isinstance(t, dict)]})
 semaines.sort(key=lambda x: x["id"] or "", reverse=True)
 
-from zoneinfo import ZoneInfo
-import os, re
 site = os.path.dirname(os.path.abspath(sys.argv[3]))
 galerie = []
 for _id, d in opt(7):
@@ -108,6 +107,20 @@ for _id, d in opt(7):
 galerie.sort(key=lambda x: x["date"] or "", reverse=True)
 
 now = datetime.datetime.now(ZoneInfo("Europe/Paris"))
+# Garde les corrections de la relecture déjà en ligne : les éditions passées, les entrées de suivi
+# et les fiches inchangées sont reprises de l'ancien data.json, pas de la source.
+if os.path.exists(sys.argv[3]):
+    ancien = json.load(open(sys.argv[3], encoding="utf-8"))
+    jour = now.date().isoformat()
+    av = {e["date"]: e for e in ancien.get("editions", []) if (e["date"] or "") < jour}
+    eds = [av.get(e["date"], e) for e in eds]
+    av = {x["sujet"]: x["entrees"] for x in ancien.get("suivi", [])}
+    for x in suivi:
+        for i, (a, b) in enumerate(zip(av.get(x["sujet"], []), x["entrees"])):
+            if a["date"] == b["date"] and (a["date"] or "") < jour:
+                x["entrees"][i] = a
+    av = {(f["marque"], f["modele"], f["maj"]): f for f in ancien.get("fiches", [])}
+    fiches = [av.get((f["marque"], f["modele"], f["maj"]), f) for f in fiches]
 json.dump({"maj": now.strftime("%d/%m/%Y à %Hh%M"), "editions": eds, "suivi": suivi, "agenda": agenda, "fiches": fiches, "semaines": semaines, "galerie": galerie},
           open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
 print("OK", len(eds), "éditions,", len(suivi), "sujets,", len(agenda), "agenda,", len(fiches), "fiches,", len(semaines), "semaines")
