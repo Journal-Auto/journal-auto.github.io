@@ -412,10 +412,10 @@ dd.pt{background:color-mix(in srgb,var(--accent) 8%,transparent);border-left:3px
 
  <section class="view" id="v-quiz" hidden>
   <h2>Le quiz du jour</h2>
-  <p class="lead">2 quiz par jour sur les actus, 5 questions chacun. Chaque quiz se joue une seule fois, le jour même. Le n°2 s'ouvre quand tu as fini le n°1.</p>
-  <div class="troph" id="troph"></div>
-  <div class="clt" id="clt"></div>
+  <p class="lead" id="qz-regle">2 quiz par jour sur les actus, 5 questions chacun, et le vendredi un quiz de la semaine en plus. Chaque quiz se joue une seule fois, le jour même. Le suivant s'ouvre quand tu as fini le précédent.</p>
   <div id="qz-box"></div>
+  <div class="clt" id="clt" style="margin-top:22px"></div>
+  <div class="troph" id="troph" style="margin-top:22px"></div>
   <div class="qz-plus">
    <div class="anec" id="anec" hidden><span class="anec-ic" aria-hidden="true">📖</span><div><h3>L'anecdote du jour</h3><p id="anec-t"></p><button class="btn-share" type="button" data-share="anec"></button></div></div>
    <div class="hist" id="hist" hidden></div>
@@ -587,7 +587,7 @@ function favoris(){
 }
 let QUIZ=[];
 const qKey=id=>'ja-quiz-'+(user||'invite')+'-'+id;
-const qzJour=()=>{const d=parisJour();return QUIZ.filter(q=>q.id.slice(0,10)===d).sort((a,b)=>a.id.localeCompare(b.id))};
+const qzJour=()=>{const d=parisJour(),sem=q=>q.id.length===10?1:0;return QUIZ.filter(q=>q.id.slice(0,10)===d).sort((a,b)=>sem(a)-sem(b)||a.id.localeCompare(b.id))};
 const qzFini=q=>Object.keys(LS.get(qKey(q.id),{})).length===q.questions.length;
 function quiz(){
  trophees();
@@ -596,10 +596,10 @@ function quiz(){
  const mots=['Aïe, demain sera le bon jour !','Il faut relire le journal 😉','Pas mal !','Bien joué !','Très fort !','Sans faute, champion !'];
  let html='',ouvert=true;
  J.forEach((Q,n)=>{if(!ouvert)return;const R=LS.get(qKey(Q.id),{}),fini=qzFini(Q),pts=Q.questions.filter((x,i)=>R[i]===x.bonne).length;
-  const num=J.length>1?' · n°'+(n+1):'';
+  const num=J.length>1&&Q.id.length>10?' · n°'+(n+1):'';
   html+=`<div class="qz-bloc" data-qid="${e(Q.id)}"><h3 class="sec-t">${e(Q.titre)}${num&&!/n°/.test(Q.titre)?num:''}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span></div>`:''}
-  <div class="qz">${Q.questions.map((x,i)=>{const r=R[i];const rep=r!=null;return `<div class="qq"><h4><span class="num">${i+1}.</span>${e(x.q)}</h4><div class="rep">${x.choix.map((c,k)=>`<button data-qi="${i}" data-qc="${k}" data-qid="${e(Q.id)}" ${rep?'disabled':''} class="${rep&&k===x.bonne?'ok':rep&&k===r?'ko':''}">${e(c)}</button>`).join('')}</div>${rep?`<p class="expl">${r===x.bonne?'✓ Bonne réponse. ':'✗ Raté. '}${e(x.explication)}</p>`:''}</div>`}).join('')}</div></div>`;
-  if(!fini){ouvert=false;if(n<J.length-1)html+=`<p class="vide">🔒 Le quiz n°${n+2} s'ouvre quand tu as fini celui-ci.</p>`}});
+  <div class="qz">${Q.questions.map((x,i)=>{const r=R[i];const rep=r!=null;return `<div class="qq"><h4><span class="num">${i+1}.</span>${e(x.q)}</h4><div class="rep">${x.choix.map((c,k)=>`<button data-qi="${i}" data-qc="${k}" data-qid="${e(Q.id)}" ${rep?'disabled':''} class="${rep&&k===x.bonne?'ok':rep&&k===r?'ko':''}">${e(c)}</button>`).join('')}</div>${rep?`<p class="expl">${r===x.bonne?'✓ Bonne réponse. ':'✗ Raté. '}${e(x.explication)}${/^\d{4}-\d\d-\d\d$/.test(x.date||'')?` <a href="editions/${e(x.date)}.html">Lire l'article →</a>`:''}</p>`:''}</div>`}).join('')}</div></div>`;
+  if(!fini){ouvert=false;if(n<J.length-1)html+=`<p class="vide">🔒 ${J[n+1].id.length===10?'Le quiz de la semaine':'Le quiz n°'+(n+2)} s'ouvre quand tu as fini celui-ci.</p>`}});
  if(ouvert)html+='<p class="vide">C\'est tout pour aujourd\'hui. Nouveaux quiz demain matin !</p>';
  $('qz-box').innerHTML=html;
 }

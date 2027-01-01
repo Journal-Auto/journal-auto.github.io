@@ -75,11 +75,11 @@
      "choix": [
       "925 ch",
       "1 265 ch",
-      "1 582 ch",
+      "1 604 ch",
       "2 028 ch"
      ],
      "bonne": 2,
-     "explication": "La Denza Z développe 1 582 ch grâce à trois moteurs et une transmission intégrale.",
+     "explication": "La Denza Z développe 1 604 ch (1 582 hp) grâce à trois moteurs et une transmission intégrale.",
      "date": "2027-01-01"
     },
     {
@@ -127,7 +127,7 @@
       "Environ 440 km/h"
      ],
      "bonne": 2,
-     "explication": "La Bolide est annoncée à 236 mph, soit environ 380 km/h, avec un W16 de 1 578 ch.",
+     "explication": "La Bolide est annoncée à 236 mph, soit environ 380 km/h, avec un W16 de 1 600 ch (1 578 hp).",
      "date": "2027-01-01"
     }
    ]
@@ -173,16 +173,16 @@
      "date": "2027-01-01"
     },
     {
-     "q": "Combien pèse environ le prototype de la BMW M3 électrique ?",
+     "q": "Laquelle est la plus puissante ?",
      "choix": [
-      "1,6 tonne",
-      "1,9 tonne",
-      "2,5 tonnes",
-      "3,2 tonnes"
+      "Bugatti Bolide",
+      "Denza Z",
+      "Koenigsegg Sadair's Spear (à l'E85)",
+      "Mercedes-AMG G 63 « Icon Bleu »"
      ],
      "bonne": 2,
-     "explication": "Le prototype de M3 électrique pèse près de 2,5 tonnes, avec quatre moteurs.",
-     "date": "2026-12-31"
+     "explication": "La Sadair's Spear atteint 1 625 ch à l'E85, devant la Denza Z (1 604 ch), la Bolide (1 600 ch) et le G 63 (585 ch).",
+     "date": "2026-12-29"
     },
     {
      "q": "Quelle puissance développe la Koenigsegg Sadair's Spear à l'E85 ?",
