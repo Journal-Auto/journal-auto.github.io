@@ -71,12 +71,12 @@ function poidsM(k){const T=[[1500,1700,10],[1700,1800,15],[1800,1900,20],[1900,2
 function calc(){const c0=Math.round(+document.getElementById('co2').value||0),k0=Math.round(+document.getElementById('kg').value||0),mot=document.getElementById('mot').value,enf=+document.getElementById('enf').value;
  const notes=[];let c=c0,k=k0;
  if(mot==='ev'){document.getElementById('tot').textContent='0 €';document.getElementById('det').innerHTML='<span>Électrique ou hydrogène</span><span>pas de malus</span>';document.getElementById('note').textContent='Les voitures 100 % électriques et à hydrogène ne paient ni le malus CO2 ni le malus au poids.';return}
- if(enf>=3){c=Math.max(0,c-20*enf);k=Math.max(0,k-200*enf);notes.push('Famille de '+enf+' enfants : '+(20*enf)+' g/km et '+(200*enf)+' kg de moins.')}
+ if(enf>=3){c=Math.max(0,c-20*enf);k=Math.max(0,k-200*enf);notes.push('Famille de '+enf+' enfants : '+(20*enf)+' g/km et '+(200*enf)+' kg de moins (20 g/km et 200 kg par enfant, règle officielle). Valable pour une seule voiture de 5 places ou plus par foyer tous les 2 ans. On paie le malus à l\'achat, puis on demande le remboursement aux impôts.')}
  if(mot==='phev'&&k){const a=Math.min(200,Math.round(k0*0.15));k=Math.max(0,k-a);notes.push('Hybride rechargeable : '+a+' kg de moins pour le malus au poids.')}
  if(mot==='hev'&&k&&c0<125){k=Math.max(0,k-100);notes.push('Hybride sous 125 g/km : 100 kg de moins pour le malus au poids.')}
  const mc=co2M(c),mp=k?poidsM(k):0,t=Math.min(90000,mc+mp);
  document.getElementById('tot').textContent=euros(t);
- document.getElementById('det').innerHTML='<span>Malus CO2 ('+c+' g/km)</span><span>'+euros(mc)+'</span><span>Malus au poids'+(k?' ('+k+' kg)':'')+'</span><span>'+(k0?euros(mp):'tape la masse')+'</span>'+(mc+mp>90000?'<span>Plafond</span><span>90 000 €</span>':'');
+ document.getElementById('det').innerHTML='<span>Malus CO2 ('+(c!==c0?c0+' − '+(c0-c)+' = ':'')+c+' g/km'+(c<103?', sous le seuil de 103':'')+')</span><span>'+euros(mc)+'</span><span>Malus au poids'+(k?' ('+(k!==k0?k0+' − '+(k0-k)+' = ':'')+k+' kg'+(k<=1500?', sous le seuil de 1 500':'')+')':'')+'</span><span>'+(k0?euros(mp):'tape la masse')+'</span>'+(mc+mp>90000?'<span>Plafond</span><span>90 000 €</span>':'');
  document.getElementById('note').textContent=notes.join(' ');}
 for(const id of ['co2','kg','mot','enf'])document.getElementById(id).addEventListener('input',calc);
 document.getElementById('rep').innerHTML=[103,110,120,125,130,140,150,160,170,180,190].map(c=>'<tr><td>'+c+' g/km</td><td>'+euros(co2M(c))+'</td></tr>').join('');
