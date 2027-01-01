@@ -12,9 +12,10 @@
       "149 €",
       "299 €"
      ],
-     "bonne": 1,
-     "explication": "Tesla la propose en abonnement à 99 € par mois.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "PVCVetjk+fMhW4wI29xyvGklb3nB8/Or/ReFw6LI+801RESGwvt2A7cLQ3If5D+1NAVj0ev47AvJV4DcCCQhf4q2fm52uaRaVJ8PSa0/HP/5bwJLGkwWsDMS4+aFbe9w6l46fHbM8jAfHIVXQXhVSWD0hc1kN1bk9LyvJBtVXQHjflHZ98975mCyZ5fpgvWq6UJRDd+0iFIdSU8fRUiI19QtK06FzUWYYLUM/nXMB3jn6wUEVMdR3mt/C8e0mdEOX3oA2UH9IJ9I1FU95VNk44cQWBValHdRV7QLRLcwfIyQTY0+/jPfuhkWgErganVDEF75r43zSTHIBj32aindeQ=="
+     ]
     },
     {
      "q": "De combien les ventes de voitures électriques ont-elles bondi en France en novembre 2026 ?",
@@ -24,9 +25,10 @@
       "+52,9 %",
       "+78,3 %"
      ],
-     "bonne": 0,
-     "explication": "La France a atteint 70 773 immatriculations d'électriques, soit +106,4 %.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "i/gdVWEsbNlguD6Er51IA7B7vBrHxNyA5JxzZ73ABf3MXUjqlTOqMIR1OmRjlQtX5QoXfg5SA1AuaEhnJRRP1IT8jeRKZa8dpo7O4UrmjeXHF83HvFLfVMRsGZ6dFsYcAMQeKhNGc8qj67AthJOMGbkbIpZnEGhMUBY4gP1WXcsTal8Pc9ElJiwNQDX1qTCdcaP9RiSydr1YklO8lnDX6h4Aa7K35NE6k1UzdGnFrdeP8/NThURLxiWgFn1MbYvSwdv/KvV8zZqu9dQ95iWYshwrB0ZC7c9iAhrRQHPRy2DKHUJ4162bvluwxsa9LuZUmJ0VWJKeTtnIqiKd1/H86g=="
+     ]
     },
     {
      "q": "En combien de temps la nouvelle Renault Mégane E-Tech recharge-t-elle de 10 à 80 % ?",
@@ -36,9 +38,10 @@
       "38 minutes",
       "26 minutes"
      ],
-     "bonne": 3,
-     "explication": "Il lui faut 26 minutes, avec une puissance de recharge de 165 kW.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "ksZ5Qb4KsdQyS4xLuSp5/8sIrsJ3GPuU6h4KxkGJf7NP/eUTveUqbNC6gF0+5gkRpb/HBxfUqWJjdhEUrPIcqP2AMZaFWb9jzR+7EgZEwiJ6AoVsYvpYwcmmtJZ/JfVaroJEwL5kLE7BU4DocULbuELAsWhA6uT2WMehtp+DzUcllrFDHm1axwFqo2z7uXfiEbhLKToiSZsmMWyHtnlcHMWmzYAnW2Vekd7bYnBD8oeMw0ZA/ytD6bS6twuwTOO3HT0iUHF4IK6TMTI5LwuEp2nA8hS0PQD3EARxUKHnY2tQDs8GIqVe8VEU2ZF5rDycp3DNI4xmbLw3RGVkahUHnA=="
+     ]
     },
     {
      "q": "Quel jour de janvier 2027 la Zeekr 001 « Batman » doit-elle être lancée en Chine ?",
@@ -48,9 +51,10 @@
       "Le 8 janvier",
       "Le 17 janvier"
      ],
-     "bonne": 2,
-     "explication": "Son lancement en Chine est prévu le 8 janvier, avec une carrosserie noire à touches jaunes.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "o0maLLuGeOGICcToPsHzLQkHxRhhHDjCGV4x+OJCvQLV49TEjiGekjXzu9kB4Yz1YeyRA+FzeQr5kYAUWKbN8s0AG3oOeTF5q5yfTlkOT47KTscSt0/f4yqsyY4cj4nSJmcS/P9BLMRJY2K9LapjXVxadkObgJLLRISS4i6rKJnkbsY/E8fFIH5SpfBjNQkkJROzgUAeNUzip/8v1C0flvhWSjZA7njsJJ6a2CsZLvCK+mEl75YWlATg1Sfezx2lYB4jOJdpQdQrYZi8UT2Nc/NYo0ksRI2ZJINRZMnM0AEzdHS+RUcwG6Vs1YFGrEfH3rLaJiBcN2E9s9BpcJ5ioA=="
+     ]
     },
     {
      "q": "Dans quel État américain le pick-up électrique Slate est-il fabriqué ?",
@@ -60,9 +64,10 @@
       "Michigan",
       "Caroline du Sud"
      ],
-     "bonne": 1,
-     "explication": "Slate a lancé la fabrication de son pick-up en Indiana le 21 décembre.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "Ip7RYkxoPP5P9z4g4YkdJqjQXhDhGrq1kIJ9LKbYvQNNnSwjMHh7KR7KEnyu/NxDspMJIxY3wC21y5VogDZP3PbOQBRxMMCKTfNBmBJyifKF/G0FngvxYNw30pO5Ov4UIhSy/ZaL8pz7OkEHSn2434bCCr8AV+aKS7erMirFQ8qWs4obqa48tHiPSJYyWKKzQL3dfa/xy8eIKb6ulCA14XWtlpeD/NawTeTJuN0+4pQ+kS/MCBioDbrpLTmTbfcgl4uUl+GH0J31H/7nDKhIuflpZCIlQmQTsHGUZk4OYM5sstMJ6vnELRv8ZkAfhqucekbxPXdlEQkS0yOaQH2KCA=="
+     ]
     }
    ]
   },
@@ -78,9 +83,10 @@
       "1 604 ch",
       "2 028 ch"
      ],
-     "bonne": 2,
-     "explication": "La Denza Z développe 1 604 ch (1 582 hp) grâce à trois moteurs et une transmission intégrale.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "sU8XSJRmfLgozrtenF6+yxnJGaoHkeJSNvjAxRsBuyj1Am1I7WwouJAfJqi4cRC7tz44+GGOCH9+8+RYY1hak5yl/8arGB0WXxH/XUDpkWiPjfh/+9nIJWvuKKlT6yR1zRpH3D/z4bB5WWNovoevknwgD7t2BImrggPYOgl5fo4I/27KMuihvk4DiQsxgJ/FghGj9MEixNwdM5s+Lk5mUGoTAUBFx1qsLqisC9RZgjW0iQ859epHPLVQ4SaqeqzNmV08Nh2rdee5RCvnNihkA+NEKyHTF3+0mLCRzJ6hXv6bdrqZCI2lHLlb3KfpA5JKKjs49dP72x23P1rCBgLpLw=="
+     ]
     },
     {
      "q": "Combien de points de recharge publics la France compte-t-elle fin novembre 2026 ?",
@@ -90,9 +96,10 @@
       "Environ 308 000",
       "Environ 400 000"
      ],
-     "bonne": 0,
-     "explication": "La France en compte 208 092, soit 13 % de plus en un an.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "l/AhQ3i10m3F7/MIyd2zr8GnGY2l+hzZUkRDbtxKYhxM3HHYrh9twnGyq6CUIuJzgpq4OFbZmuYp7P946Co4obPQPOQiNdhpqQTRqR4rHvfsNXfWHzI3PL5RIiWCf0VPFveJlJIpqgzvOCyFMO7isLX2UsWrs5A7tOAUpP2Fw5RAGE4E4D8Wy5PbgawV+wCeacjwVwvcwXtVhZNgLXLTYoIbqFfqyxiB29ryYzbHq2NJETcTYZIZNxiUC6bIjNyrth+dpgGDUTJLLutO+iVe8VLcxM9gvD8HXDprfngQSgWT8nHcCRSsz+eHBometdTrubUHLo98a8n2TU2GcryQDQ=="
+     ]
     },
     {
      "q": "Quel est le malus CO2 en 2027 pour une voiture à 140 g/km ?",
@@ -102,9 +109,10 @@
       "5 715 €",
       "3 119 €"
      ],
-     "bonne": 3,
-     "explication": "Il est de 3 119 € à 140 g/km, contre 2 205 € en 2026.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "XCLrDX4yhOE1kP/TUpRpItMTbrNTKO6t9r1sc5g5+v6WfoJTFjAdrP5s31KqiogIyfUm8LkhXnQBdPqR30kvvqOEdZTDLp7yz0A/NYpjGrzKfseDi0UOu6jqUQ41fHfNnFbrD0iMYNWacTcRiPXKtSLFGxD5B+AbS6Y9vF5lgRjTkOQOBs8Ezjn535xgYgct8Fmar9C6iqA1KhDCjLPB8EgqDdSFsXZ6O443+ikP0P/Xp1EBCmzCpAk9AAeNhnqKrE1FBhYMFPGeFWwY+Ozr/yQ+gmHX8JvfOTRiu1gc8pUrSHcF66zdzwh0P3XvUSR/h/en9n32oCE7DfDlyvxlIA=="
+     ]
     },
     {
      "q": "À quel événement parisien le G 63 « Icon Bleu » sera-t-il exposé en février ?",
@@ -114,9 +122,10 @@
       "Mondial de l'Auto",
       "Festival Automobile"
      ],
-     "bonne": 1,
-     "explication": "Il sera à l'Ultimate Supercar Garage, du 3 au 7 février 2027, les mêmes jours que Rétromobile.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "HWnTGfBnLsKoNMJF0o3E8ars4A1AjacHhOh9OR70h2SP9LFhSFPhIXmjwfyUBIn+pu20Laf0nFTp+wGyoRGd0qbxssbtnA3rikm/S/sglXX7DEf2V1xJMX1DsYnstX1RehZcRUsNn/1iSRzEsxKZJqokYXw2etecvW88oYwL58CZPU7Oyrd57i6ZwnW/sC+p+4nI31VEd2d/G3dHM1c+PMCj4SumswCeRMNuuGKaLjwOu6n4G4CXHNjt6gbBxU46bL6ewg5dDjUGdiIQu9hE8Bix7Vw6YJ38mwpbA1qUFK+HralyR2cboORPCjc9xA2JDWN28Q2OwPlnzrKkfmVTkg=="
+     ]
     },
     {
      "q": "Quelle vitesse de pointe est annoncée pour la Bugatti Bolide ?",
@@ -126,9 +135,10 @@
       "Environ 380 km/h",
       "Environ 440 km/h"
      ],
-     "bonne": 2,
-     "explication": "La Bolide est annoncée à 236 mph, soit environ 380 km/h, avec un W16 de 1 600 ch (1 578 hp).",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "E3RB/G1fMZmivdVHnfrNGzOQBFZXS4XWkFFUDFnsQJ6kXBQUqjuqsL5gIbFJZebz+lms6HLcwe430MEoc9vj3qUbKSkkKes2G+izgNPRWLHlqcP/Qs9P/mdqGlLYzO1l4SM62y8uEUOv6akr/Hw/8STtuPpMS65H1191Uj1x57vUu1Dg4BdaB6KalqnuStA2YEW5EJnNm+0sGLu74xO1nMxnftpy17QtYOq1htA6veNkpHPVov8WwbcQZUPKClpm1bUOtg3aB7tbK/Jp+A3106RNXL8HiAOODCrCwUyBBEeaWDsS1JW5bEXak15/d1LzS9oS7buAKaHDQuLav56w/w=="
+     ]
     }
    ]
   },
@@ -144,9 +154,10 @@
       "6 min 29 s",
       "7 min 22 s"
      ],
-     "bonne": 1,
-     "explication": "La Denza Z a tourné en 6 min 50,964 s, un record pour une électrique de série.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "XO5okmaXM5+i/kHCvXSZHnqli3pvJgWbSOlfrjx/5bqFd8fBhLUTvC+wtV1lcPefgrskjGKTDL1RYtcG3pcoI/4Wy8kdWmPeie3CYKI+9X/ZhrcpvBmkNNlw5Kz9Hnmz75PQH9eVNFvQQ6Vss3E9GMom7eLcRamZrGdiXQESeVtVZSL5ZIhgq4s9iB5XVaJbWCcgK9r7qAv3EWI8UqFWKdiieyNx9prJLq1+JjdtA/LG2mFZnCBzjgJT36kbBdkUy+4QO8m1shwWJPTiFkoXC5Ndh5+IEyph2DHGK8R2Ki8eR/k1WjJMYQowkUIpj4ooiYetTzUDmu0lx8SmwSsgig=="
+     ]
     },
     {
      "q": "En combien d'exemplaires la Bugatti Bolide est-elle produite ?",
@@ -156,9 +167,10 @@
       "250",
       "40"
      ],
-     "bonne": 3,
-     "explication": "La Bolide, réservée à la piste, est limitée à 40 exemplaires, à environ 4,8 millions de dollars.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "nD5atzyWbyf3WH0KAIi5qn3ZzUtlEGzJCgPHCPNOYUH3UhOcf8VPskJE0KLlCW7+9VUSrzl1Om+vbti1NNdLfw33Hh3nxcL/foKbVi7PGeKayUx7INDDyAoQN0hz3U5uXqDvrNNTKrqlAuIF6mOlnF1DQEQMxDl1jM7mbL8t5zbycPZhQqnfRBqRyXELIFtsEW+o//FDH0xs8WeIqmG9G6IOJJCduiQGgPgdvHvUFFmiKxTugUvo6F4q3RXRF0Rniol/bQAJb4RjnvJ54kmrDoCn6UTsm3D9fOLAwJ5iLMWI1gY5aCnb6raYz/fV3EBQZFMujy4pBfzW0Gzx1qwB1w=="
+     ]
     },
     {
      "q": "Quel préparateur a imaginé le Mercedes-AMG G 63 rétro « Icon Bleu » ?",
@@ -168,9 +180,10 @@
       "Mansory",
       "HWA"
      ],
-     "bonne": 0,
-     "explication": "Carlex Design n'en prévoit que trois exemplaires dans cette configuration, et l'exposera à Paris en février.",
-     "date": "2027-01-01"
+     "date": "2027-01-01",
+     "c": [
+      "Tsm3GO1M387dvdLW01G+HPbcXTU2Bs51eFU/LCiFIOeFfbHERJ+ue/bUIL+S1bAISppLyiI8P4+8t5nfq1jmBTZgLxXsvtesxZmzmZn7hqr0ufO/QNl1xfBFO+4YizySzm0fwkoSX79eIAr9XbaD0IKiN2I8FsM8odrhmCZQMBb9I75LmOfenA0xsF50NBpTyC8BJ4WLzxd1zhzGv/PjADJyrE0eev2vafj8u/Ot1USCWIYMJOY6p96WE5Tch+f6gVPq30bJl9Gkjy46pE043zWcvsV1A7CSRFDKAP5uqUWqgc56McZ5FNhenBHMU8I7fejKFSa9ICccOVj+o7EYcA=="
+     ]
     },
     {
      "q": "Laquelle est la plus puissante ?",
@@ -180,9 +193,10 @@
       "Koenigsegg Sadair's Spear (à l'E85)",
       "Mercedes-AMG G 63 « Icon Bleu »"
      ],
-     "bonne": 2,
-     "explication": "La Sadair's Spear atteint 1 625 ch à l'E85, devant la Denza Z (1 604 ch), la Bolide (1 600 ch) et le G 63 (585 ch).",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "bmsh8RTNAEP7N1wfNhnDhaMozgmQtmak5cd6ASQ79w2jegkiAaIg5isfpiON/KYlhOP9al2/OQONhtfBL5RgtkSRVYzoyyU6YgMR/eUUUxX1gW9qDb1Zs4zCEeFQ5BvF6Eezjsi+9qMuMUcSJfRRDear237m6fvnYyujCGi0H6S4Ma1g/oC/czejK4pb881Coc23EPrSU1LWuoqlCry/LWDqmpB4AWuUz7wW/5Li5CEW9clx8VEPas+G+rpTMt3LmS4i9tRVOyZN5y/oEFOD7CckjeiF4J9RxK1mwycfwN7LQk8SpNNQ4+j641Q6YvIdq8nYYQErsn8CCfWCRpma0w=="
+     ]
     },
     {
      "q": "Quelle puissance développe la Koenigsegg Sadair's Spear à l'E85 ?",
@@ -192,9 +206,10 @@
       "1 914 ch",
       "2 100 ch"
      ],
-     "bonne": 1,
-     "explication": "Elle atteint 1 625 ch à l'E85, contre 1 300 ch à l'essence classique.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "Ndl2ePi0DxYp9BdA3GTb2bc2PehNp0F2piZGUPPsDZQWk1hoHNr7LlRXbfyC+EhHK812//vceKEnLPIlQFHl6VWhrdof5SHYHEmFePqI6AMIBW4pAWAQfaAwki1YFIhYPyfD2x6T2UTimuxX3bjdYit9BJMl9Q+B4dYLwsjGfr7rclT/3yWPTSS70LX+VjgK361u9h00bURTQcQ0WY1wWRVfgWf6zos4y8a2mPz+/FG1DMlwcRUBBcrIm+UgMN7T74SthMJrBteSC3LW6+cgIoAnROEey4DCQ3YnHPmL3SJttR2gVJrDcy9N/IN8Ei07biyK9jZAfvuX5oqz5DbmAg=="
+     ]
     }
    ]
   },
@@ -210,9 +225,10 @@
       "407 km/h",
       "452 km/h"
      ],
-     "bonne": 2,
-     "explication": "Czinger annonce 407 km/h en pointe et 1 250 ch pour la 21C Vmax.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "QCQR5wB6n+xiSZ3/nz4SsS1UzJArXEzkA18Zto+bPsOKbno1hvl1dJYDaOF9HdiVojicM1RhB3+ErFnsO5YPz8voIZY+2UaQ4D22tKCOhnGKNa+O8KFxmj6BdfsGJ2ypeiYi/wTTWL+TpoZTYf0aJ7mLKl688bkagdc35Q2WLKbpk27NiiYlLsqS5qZoA1xJEQf5U5XzQ92yRlwZU9DtL4V+HXZY+4kNUT18krpntcDl4CHnvQJYvHW/zpauwYJImZpzqBw/cN2/1fOjUXTBFEd+9rmukQnilJYilbWPqeQ1yAXPmPSIN+pGJRdOnqHZI3CCZHg9DVlrVxHM0PtMxA=="
+     ]
     },
     {
      "q": "Quelle est la capacité de la nouvelle batterie de la Renault Mégane E-Tech ?",
@@ -222,9 +238,10 @@
       "75 kWh",
       "87 kWh"
      ],
-     "bonne": 0,
-     "explication": "La batterie passe de 60 à 67 kWh, pour une autonomie allant jusqu'à 500 km WLTP.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "r3nH30KwD+j+MRD7uduXRatTkcIE/jtgbWzU29PliTt/vaLASpsZJXsNJlP+DqvELsSZLScS6Vis6TOQj2gncz4iFk6FHqercbfgEQLq4Z91090LXXsmjno9ss4d2VEiJfrMNj5aGnXQU3JHMMtErmTuIYkDlEXysXXD+qA4rtsPHxnwuwdDKXlb56pBYPXXS3ODGKdxEHcrr88X/E+QvqpqAHyqVShqMGELDRuWMWFpz5gJ6sxyDy5+imZBz9stxmGHcBHIB6JYPeIIXiJYkK9pUad7sWLv2rFioZEoIRa4eVSh8q2XcgvKjQrbAJCuxLWB0jdc3Fzhb9FbaOiRNA=="
+     ]
     },
     {
      "q": "Que doivent accepter les bornes rapides des grands axes dès le 1er janvier 2027 ?",
@@ -234,9 +251,10 @@
       "Les tickets de péage",
       "La carte bancaire"
      ],
-     "bonne": 3,
-     "explication": "Le paiement par carte bancaire devient obligatoire sur ces bornes de 50 kW et plus.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "ED2Z4hgdrg6LLMpp1zgfku3cbXsH0Ok7W1QROrimrhAA39ZRrxTZvLzUFNXL8OJmnBBAJC4XCQA84XN9hhVhlONop6a1SLJnLLYHhe5eiO25LOKikl3TQPUtr1iEgI4FOihnvUsp/rR9gWm8IpdJ3yhv1R63d83C2q3upcRRxEXx5W4iFFdkA8hPe4NZZ6EeUgfINUNaX02bBoYuyPbadhqADLPTEseDHvoBUz0sme6t9XvzwYNFJk6Y0FvjNTd4OhE/QEiOSECJnopVynxFxj/Di9lqaEaP3xmpCQ4f8zR7CloyxRLd191fxaBnkLsskG4+yuHkbFdtWnFqkPJZaQ=="
+     ]
     },
     {
      "q": "Quel milliardaire soutient Slate, le fabricant de pick-up électriques ?",
@@ -246,9 +264,10 @@
       "Elon Musk",
       "Mark Zuckerberg"
      ],
-     "bonne": 1,
-     "explication": "Slate, soutenue par Jeff Bezos, a lancé la production de son pick-up le 21 décembre en Indiana.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "aa0/jq1Au1rvVm4aIH7byfB8BdpkC+dIoUult1nZrOhEiJFLPIySJbHhPPAjMP1Yxk+c0ThT/V30RzK8uf8Prhr3QYSnY1hETBxmrbT9QewXDOpWYCNhKSPOovwMi1/p/e0TcwGxdceMw5hYFoEsakNhijY66WZ7I4OThDNFDlYqRZvlQwjOPo9ubK3lMmBYKX+mzFgkrbVd1wf0OFmo8SmeoiuN80c87kNi0DRsyIPPbwYvbTCaKYgE76pY17RfAdhJnr47zot5posJCoR+qzgYaKhhimZ0PS8UCc3bk4ml9w384QbDK1fcK7dLuT0UXV8hGCGtU4rSy3Q3WftsRw=="
+     ]
     },
     {
      "q": "Qui est le PDG de Lamborghini ?",
@@ -258,9 +277,10 @@
       "Stephan Winkelmann",
       "Ken Okuyama"
      ],
-     "bonne": 2,
-     "explication": "Stephan Winkelmann ne sait pas si 2026 fera mieux que le record de livraisons de 2025.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "H52ISqEdHNhX4xoNyPyBDpDK74s9n/8BByq8kPF27tCmW005UjffY0Je3GwLx7nV28PDY8TXbVeJqI8db+w22ffWie/EuG2OOdpD8CYrEm86q8O7s5yxbwoKN7hznw9q4fMDhHHGC6CV5jDIeIHvCjcwls3yY+53U1y1mXUWmjxGZ2d++JGNKr+kjZ/vqPOwU9j3FyPi0RuvcR8WSXO6ukQAFv8buKGLpCGaLB7MulEzBHX/xeq6axcDVviDMU7eLEFVzvrHMD0HakwW9Xa+YoBr0mAZhJsCj3uiMTOXhc22G5oDOHQBcjvGlS1GP20WoGaZ10xe61uE5Ss38jq7yg=="
+     ]
     }
    ]
   },
@@ -276,9 +296,10 @@
       "Volkswagen Golf",
       "Mazda MX-5"
      ],
-     "bonne": 3,
-     "explication": "Steve Hamilton a choisi une Mazda MX-5 de première génération, avec au moins 1 100 ch visés.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "A9OQNPRduay9PeYXv6yKOUs80oJSbAZBNwJtJl93zgy0/vM6UMmSIBewVPthIVFM3EY3PI7BInnr7km9+K+ccmsA3nOI12JJFbbTjWGdvzJU7msXog2TeXYhrBremlVi89iH123PeiPvIhb0F0GqXSxmCDk9dmChtbdcvFYif9AMCdbmSQQOwPUu/40NbY5G3Ntrmui5kI54YRuMah4j4IH8tUbdLNx08ALqwXAuQDBi8J18y0mylQmjTrOkB/uGEhiymJH0DD40s65kRCb/vQjUbqXNXE96nNEvbEF6UXyG+ne7Z3G3OSfS+rP1J+j2xKbCHpeynHPoPAHSfDjnVw=="
+     ]
     },
     {
      "q": "Quelle pénalité minimale Tesla prévoit-il en cas de revente non autorisée de la Cybercab ?",
@@ -288,9 +309,10 @@
       "100 000 $",
       "250 000 $"
      ],
-     "bonne": 1,
-     "explication": "La pénalité est de 50 000 $, ou la valeur de revente si elle est plus élevée.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "gr43eYwhKPPnuEbMoSNngWq5TpQujHhaTFQXd7rJjOP1SdztLTkD+YeGMPC3hoi+CeROH3QiJ8T1sS3Ug7J3gY3GvRUuUjjleRoy0zqtMDtTcr4ezr7UKiyjpqxTqv4riqenhKcHrx2Aj5ztXduQ5OQXWOd2jpFOHZ57rkh5bewG4nSZTjhhfzDXM2n5//jtp20hULBPSpiMh4jgfklQMnzC9n8SyGJh2votVNzDsWpYkRRMwTXA+UcKwVdsVDTW3Qk18couUkIrUkOchnE17pSsyk4URuW9XX8cWK6wttb+UIPYCtwBj504k0x2bObJ2hABjO97+ZbMEvwmdnhg1A=="
+     ]
     },
     {
      "q": "Combien de moteurs compte le prototype de la BMW M3 électrique ?",
@@ -300,9 +322,10 @@
       "Deux",
       "Trois"
      ],
-     "bonne": 0,
-     "explication": "Le prototype a quatre moteurs et pèse près de 2,5 tonnes.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "Zba/HMSUGnTDgGa5vZPB5FQXfexocoRzOTt4BGtjQFtHk+5uTC82eex4HvFJu4XpFr/+5yxY8JzCazWhKiyfxjVMhROUu0NAlkcLv8Ppe3mh7fTJxJHkhaOdQM+1pDNWGTf0MRrYcOTRBBypuSIza9qR8GcHwB0J0WU8ZL/RcQPWyEPMc76/Vx+khRk2twB4s+WmQzMOS6j75qMYn6WoC0kgGtLIY2bQaQSRNL08uD7uXrABw5jILcvIV9Rr3zPh/QrvyCqlATKj6RrgmrCBHoTSS5xYiJvCwtuV6MOMjl5Xbr3+6E92RzCZ+BDPSpKOKWqnvCW/vYuQyzqXYPMLTg=="
+     ]
     },
     {
      "q": "Sur l'architecture de quel modèle Audi bâtit-il son futur tout-terrain ?",
@@ -312,9 +335,10 @@
       "Scout Traveler",
       "Ford Bronco"
      ],
-     "bonne": 2,
-     "explication": "Ce rival du Classe G reprend l'architecture du Scout Traveler et doit arriver vers 2030, en Amérique du Nord uniquement.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "JFM7+cXCQ2RfHb9/nSRiUcnmbUT3LKmtimXO9ix8T8uESGXBDHxMmhkuuOkv0J3v1Hg9Rcyxksb+ZQnbtFXtBqj/8bZdCeVeYrdsYbHKDpSJriSmr+OsbQjWMD0DutozO7UvC32PMjIeYwEbtyakoj1iLrsXQcB4SnosxJPe43YWGbxu4LBdujVzYwn8QBa/VVa2lSD/D5GqtpdWhnVzGO6jFW2pjQ1dYJdJLUgMRGNYVBNNnSIEeyWboYe9fLJkGhFHhsYlaStStEXK1cmBZN2Ibas2rQF/KQOnnZ4aQJ3a1Bqk5cV1PRqZeBouG0btXQpw/E1A1Rhh3MutM2hGSw=="
+     ]
     },
     {
      "q": "Combien de radars compte le système God's Eye C de BYD ?",
@@ -324,9 +348,10 @@
       "8",
       "12"
      ],
-     "bonne": 1,
-     "explication": "Le God's Eye C utilise 5 radars et 12 caméras, sans LiDAR.",
-     "date": "2026-12-31"
+     "date": "2026-12-31",
+     "c": [
+      "AHw8t6GpPpgGgPQIIQ6ZzA0y6rznn0RAhzvG1/IbQhsz5bD8hNSDg9G0E4VouCuj9GSXpMjEanQIHfRiFoXudho9SU/LIXn1SS879ejB62rbqSQo4dLj+7/kGd45o4A/owb9Q11xg0fHGDEIThYoRg0D2KDN2huJpx4yaFgFQaOE3e1SiDapFK/QS7UIy640nnANpYDMaJkkqjlO9OSVmjGsEoCXTTd0t/xWxEfl0Kr11MWs5nd2lnHGhr+OeKTpUlGos/ls1+2nhyIzpE4SVvuOmTKxfS5Qd9lGzmHpg5/s1oi2s6BYKYbinbQpz8NRQ199WRTr4S86o5mm4D3Wrw=="
+     ]
     }
    ]
   },
@@ -342,9 +367,10 @@
       "Aston Martin Valkyrie",
       "Pagani Huayra R"
      ],
-     "bonne": 2,
-     "explication": "La Valkyrie avait tourné en 1 min 09,6 s, soit 0,8 s de plus que la Sadair's Spear.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "hjAoquE7j6ZKDdyfTCwboNn3RDe1Q7qYXPid2JlbsQ5sZ3AC+ayP6dHjSgXVqZO0c3MwZei/P20ACdsFztc2A0vo8sKY0HAj7lRUfYkhxz80ISemtCdQj4UdY8o0PURM+b5hHcgsnRapgFQK2Jgwb4F6By1PvAruuCMlFdyUCt16GkcABZu4WE/TocrWhEDrIfOPOVPWm+dMyudZYa/bBNdEKJTLReKgTmbYxiYYE8JmcSmV0RnvYknt28Nb6l0pAzhHNjOrAF1Cl75RtEfpG4W2Dd+m7xwl+Sj8DpjobmpD7zbGSbTZL1KO/KzHFEByH381B9OLNzJ/tUwbXSHDqQ=="
+     ]
     },
     {
      "q": "À partir de combien de g/km de CO2 le malus s'applique-t-il en 2027 ?",
@@ -354,9 +380,10 @@
       "113 g/km",
       "118 g/km"
      ],
-     "bonne": 0,
-     "explication": "Le seuil descend à 103 g/km au 1er janvier 2027, contre 108 g/km en 2026.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "ioE14CTnM2gC50Ow5MhWTd2c1NFOl+eGeHxrgKgMgS4Pz8TG3Y6r2cvqKIvQbM2X5SFonLIFCR7y8qAl2dC4NozJ31vBYue9VI6HN4OcJh92XZuxwJ2EjCKllx1o8sVdiQ6KJpzJW29DFWzQ/6lGeF181eRB/K+6gGO28sxfgb7sVv/LdiVB+TJCTYBjWrQqVg9seZbxxWmyx6TnKJQDW1yl3fjXEqH/Eei0kLDfD6jMbEuYGGGZIbjLg8Ofz5NxrcQdMEFnYDY9NzXcruazgHBY41Ig7wsUF3vDHxOOzoL1TBYWfpdWRDbL82f6smZmH/E/kzD1VYT6uAnIJd2AYA=="
+     ]
     },
     {
      "q": "Quel anniversaire la Fiat 500 fête-t-elle au salon de Bruxelles 2027 ?",
@@ -366,9 +393,10 @@
       "80 ans",
       "70 ans"
      ],
-     "bonne": 3,
-     "explication": "Fiat y ouvre les célébrations des 70 ans de la 500, à côté de ses deux SUV Grizzly.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "aUw3RlenFoT2bjPxWe3uA06oGtTM6j/8si1W4Z2wg83VnGsTIcdxnwx04ODzjU/R1La0EyPkvE8DcGeNIL7+l3XzG4AjF2MYjK2S+U5/5gZk5DLLom7Kb/pBN4sc/yo8rmTSe3RiX8B9UWa27lU33M7rLQnfHU4DopPHpV79uCk2gdnX6leg4fh/ahGV92fOKNqxLFDBtt+hL3yxxPdaFnH6UObeKcSigKBFrH1ebRGwGENo4b6ES4F5VgbMj6ypPY1xiB5pTOSyZPP7esnokzk0bN1vj+GSXmPjBxsWMRqOVQVgcB91tg9KMSUVtiWbte1bt2LIMa7wR072KnPz2w=="
+     ]
     },
     {
      "q": "Quel modèle Jaguar Land Rover accuse-t-il BYD d'avoir copié avec le Ti7 ?",
@@ -378,9 +406,10 @@
       "Le Discovery",
       "Le Jaguar F-Pace"
      ],
-     "bonne": 1,
-     "explication": "JLR estime que le Ti7 copie le Defender, mais le tribunal de Rotterdam a rejeté sa plainte.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "q29fCitPwDsMxg3aHmppKKHiryX7MpNaEJwekBSdpSXgssxRxbTjpCRmrTNzlJmb3j/B91grvS1oh44z6q6NjaPQ+hAgO9HjS74TEQZ2eixcO5HEgriE2e1aUJLB4Z88BIJOwwREsvzisgAOk7DiBWJvD2NqTosqDcS9sxqEjzEjTI+G/PQDKg5IL4COKsICVI6ItqjGyuf0vvs4IOEi7Oce6zjaNJC9mT7FbjMKHDvjV+RDarWpihmQ/mEJdAejKpHk0q16zBWEcqfXQkJr1tuYYACqbKAt2X56zWweGon4sv81zFuYDXvxbCaFdYhONbN9ReovzH2dP+zENbKlLQ=="
+     ]
     },
     {
      "q": "Quel patron du design quitte Stellantis après 16 ans, dont 13 chez DS ?",
@@ -390,9 +419,10 @@
       "Pierre Leclercq",
       "Laurens van den Acker"
      ],
-     "bonne": 0,
-     "explication": "Thierry Métroz s'en va, et Sandeep Bhambra dirige désormais le design de Citroën et DS.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "K4YnMJ1N5U3rUIUhmEws1HV6WKOu9dhvgR0jxj/C7VVhHNfuIRDZfBzItl8F0lfSdYEFTAQXvZ12Fem5TVV6yzZk6alYUnVIl22Tuh3pyXFlmaYwoWUgTeckBW4OyjyuQ8jJbj4b4Tcvp4GS+Vcr/oq4lENWhdHy5oyaqEnSwG/9jU7dA32mItjaXdAhTy+CPDkL3A2IfhGmutK9MvCgNZCdVGDnMEt8nDLYYWaUAGIGHHXge+pKLIHJLSEg8nsv+ikH0IThPhexpoHY45OfJB+6PlrrLFjU/P4qJAIFdHpWXkRseycOgqBSqkNKsMy+i8/BSnUok7emJh0E+JtN/Q=="
+     ]
     }
    ]
   },
@@ -408,9 +438,10 @@
       "Gordon Ramsay",
       "Ralph Lauren"
      ],
-     "bonne": 1,
-     "explication": "Jay Leno a pris livraison d'une 21C Vmax en carbone apparent vert.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "Si++ImflPOm3kseXWyMy4O4pnDBDHhimTVLOVBVQhN72M1jZTjE9OdPexW1xEVb5RBRp1KE6PmkoxHdr7Fr87w6QaoAD2PCXgN189qYhs95jzPBF3g2bplK8zgUi88acg9cnlGBucjtkNub2SJIPKgZ1VXly57yLatjoe9ajXSsUWOVqGU6w7g2MTBWfrxHVEd3GTaBAbBeRLrvj+A1FRLA7ZtbwWLyUsH3s33C26DxQZQj5zNMIdeAvga6LHNYvKcABKNQ8s41TrWPdgIvxCtCuEeeVps522Fb2G1s+kyMT61cnxknjxxdBZkIHkApY3a7ReQeoFYp+58SzDHW4tQ=="
+     ]
     },
     {
      "q": "Comment s'appellera la future rivale de la Renault Twingo chez Volkswagen ?",
@@ -420,9 +451,10 @@
       "ID. Fox",
       "ID.Up"
      ],
-     "bonne": 3,
-     "explication": "L'ID.Up, jusqu'ici appelée ID. EVERY1, est attendue en 2027 à moins de 20 000 €.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "KevZiL7wRXsT5nplgeezT40bWQYAZMoDKqR8tFmtsYDg6SibdBNMD4q0qBnzXL2S1okwMYcYMBdxsOuBAY6EcoASXlyqZ57B18o3FdJECu0Sl5NqSJY5d1NS0OKhCsyQJDW/Ws2pMj+OSNm4aFGHvIu2pWpEIxT+xgPqa4JI9eScyW5ATLRCBjIgJ5NPVHz3KyHtdKh4YMIflGEknBvMNrt+1RZVNspuQUBWMB+wf9gic1HeNz6mbLpj/v8g4seDrE4j6hlvzX5YD5br51+Gc4tMUxz0wnMdTvMFphRoJ3RdrofQgVrjO993TAo0np0MZBfo+JMBHA5z1vUEioPh6w=="
+     ]
     },
     {
      "q": "Où la supercar Kode28 de Ken Okuyama sera-t-elle dévoilée en août 2027 ?",
@@ -432,9 +464,10 @@
       "À la Villa d'Este",
       "À Tokyo"
      ],
-     "bonne": 0,
-     "explication": "La Kode28 sera présentée à Pebble Beach le 15 août 2027.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "hPPNnYbeVa01sU5Z3T5QYvMDAFGL1SE2oT1zk2dNLyjh1zzmqzTGq5YInSyoQ2feghAH45zRGEpJCv7Q629RUtk8uVRuToSOS3bxP8c+MhJ6hhsCDXqe1poJ2uNg4cFVm2OFDvO0VJtIE72/6YZ4BFMpBygUkJ9BP+e/6gXVBipnKxxYLiLP9dvdiHmqdsYNP8n+Y+uroHyLyOnjYqOCAeo7Sq8CBsY/hBlm3MZMzTOCHLYNALwE2j8dnU8KbrueLfW9FdjedpbEtMi4HH0mZjSW6PudjV9xl99wGIZCrwzk7er8aOy+qUKDB1ok3WLhUzNCln8s+4APsqaUPUuokA=="
+     ]
     },
     {
      "q": "Quelle part du marché européen l'électrique a-t-elle atteinte en novembre 2026 ?",
@@ -444,9 +477,10 @@
       "33,5 %",
       "41,2 %"
      ],
-     "bonne": 2,
-     "explication": "Avec 388 133 voitures, l'électrique a pris 33,5 % du marché en novembre.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "KMOLKwov6+EJo6mwogltEY6dE5Wxrt8LBLftZvNSxTpEHx2GNHY/SmeYQbpC9xL6VHgCJl3R9g0/mNnilc1Gcd8MD0JyI2Z0BWDIHhluSjX33oqts95DLLm4qpYe8DCZpFWWHA1Zdp3ajov0g/6TaPCwG9G8IxBGyoBy5OuPIZgqhccU8fI7mTC1aFUTa/skUS2rHaLAyDAroLVqHZsVZR6k7MEgTsnsc2MoYEkJlpbbczTHCu6kNGfZQBuEuTH6Txhn17GD27mwBP9JNwuDd/59eA43iVQuthrF4lnyTKePlRfM5GwSS5CAbVi2SwAF7z0CFwqlpO7uGm2+6+JjtQ=="
+     ]
     },
     {
      "q": "Quel équipementier français présentera une voiture « agentique » au CES de Las Vegas ?",
@@ -456,9 +490,10 @@
       "Michelin",
       "Plastic Omnium"
      ],
-     "bonne": 1,
-     "explication": "Valeo y montrera aussi un lidar de troisième génération et de la recharge sans fil.",
-     "date": "2026-12-30"
+     "date": "2026-12-30",
+     "c": [
+      "ewz9OPfQtLjGNzlQr3XdPr0M8kPTo5SRKbOW8qAsYOB1Lgc159t9nkbIh0eFQDmZt8c54wmp63Qcbf1Yy1Kiubk9fZV9KLIvc4b2leJvu5iBTij6TxOHnfK+8iqk21/ZNetcFNrVHzJsALI1EuNGg7ap9538kdCjMyPWfbBhQfTIZwtTnA2KtFhs/tqzefKMvQb3KICgCbKc3pMi771LVT5vQGEn/tbI8jJfOToG3DE3mrJDiQiS9hz+PzZxA/eba64Nr/1P6si4SC9ugapqYq2sb+9kyh5HBWlTjyea6kmiKRPCnCQYJ2hck9Fky74n4E/N7mRvaO0yXuF1PrlnBQ=="
+     ]
     }
    ]
   },
@@ -474,9 +509,10 @@
       "Elie Saab",
       "Virgil Abloh"
      ],
-     "bonne": 2,
-     "explication": "Cette Bentley vert profond complète le trio Brabus x Elie Saab, après un G 63 et un Cullinan.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "k/WUBgpXq9iTdENhoJiNzx8xg0cA+vAS5kqk7OctBGbKY36IsPHMHwwHeJUNoakcVVJk+Nq2Lk2tnKTs0TZslOKh5eUg/1m+X/nqyLQFrP5WovLbrvfD92l7EE7pQcDfQya6Z9z0l27c/BiQbh7fIZkqNOagzzdTiortBqEOSVwYtk/QbYHDs1PoTW7NCxLig2Ry7VCWb8qymH1rJlh5quKXFxRhycchgKqvH0Ye4EE0ILggpvobwdkUIx9yBUOln6tDT+ZPK4gJbXZLAs2xnFq5abVWKvmfi4aWHPCw1/t0uLOZCyqNhTLPdBAW2PHS0D0Gun9Xjfk3fOIfItAhWQ=="
+     ]
     },
     {
      "q": "Quel pays autorise la conduite assistée de Tesla depuis le 22 décembre ?",
@@ -486,9 +522,10 @@
       "L'Espagne",
       "La Belgique"
      ],
-     "bonne": 0,
-     "explication": "L'Allemagne l'autorise, à 99 € par mois, sur les Tesla équipées du matériel HW4.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "Hfzr36ELuAK1BTQfd88y9tDqFAUMIN3yk7z2XvAT/PTLdc/5TLfzl2MgpE/C3X9C276bMXmvMDxUg+NrdKBrTzcdZ3LctzwvaCzmIDXLt/nE1PxgZ1FQ1dS1ktlX3uXexGD6LKHd7gn/2Iu8Fb181/AnUHi5hZpg8MYP/GxwLu70KzPFPhTXjCCeC8eM59//VX5Bqp13/Y45x7vuK2pM2etIoyg4iBYWt0f1Hv8ct4z3JVUGZqAJ1cAJZ2L6QJhlpYk8jUfzds1lhCt7StzyNW0O66kf9X1NgQiimXuvmXz+wTrLnu/m3xB1zLQ5kyA+fYAGsEznSltPNkrHN/rUyQ=="
+     ]
     },
     {
      "q": "Quelle puissance développe l'Aston Martin Valhalla ?",
@@ -498,9 +535,10 @@
       "1 160 ch",
       "1 065 ch"
      ],
-     "bonne": 3,
-     "explication": "Son V8 biturbo et ses trois moteurs électriques donnent 1 065 ch.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "AFlowhu8i/ZLR+dQyFanJ4tJQ0KPEDAHa+U/Xls3YWVvve8aQIGxRdtZnosEhWBaNtcD9AFI0JXGwAN5ZayzpHrLOf2BhCR1oovcQhjN7wLSzajizuxoxt/Fh5GA4+Lnu0pYL/QJ7V6RVt4jz/asaZI5HN85hAx6aReU+QP3gxlxQHcuuflRIma/umemDOWLyWBBuc4iZuRH4pdyHeGRLRyY/iLWmdUwOj9ZiGGGpqenszOvyuhOiC9gwFLCjHfGleEwQz6FiO8LbPsOaukIRZ64WSw4cNyMPRH0Msc01wVXhQqvescLFSvn0RASTLXQfnC36BEIqZ2zgKVPPM4kXg=="
+     ]
     },
     {
      "q": "Combien de voitures électriques ont été immatriculées dans l'UE sur onze mois en 2026 ?",
@@ -510,9 +548,10 @@
       "3,40 millions",
       "4,15 millions"
      ],
-     "bonne": 1,
-     "explication": "L'UE en compte 2,52 millions, contre 1,66 million un an plus tôt.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "L7Qp3VgOrev0wk+0bYl39DFWOVPpKzqJnOQSEdksKyXMVm2d3KhCOEb8dMe9YNesPoGLyV6irHR9qYXgTBHrNwI/7bwiwEv1RfanhOW7jjimhhvB/vbXik/iVqQYNeLSlOZS2CdzDPGTBCbjusAGOzOT2XMPLUqPLUD/TqSA7NO/y0+SZtxlb8CMSBoUkTT+Of3sL2wAY7VYwpqRaajIPzJt2dtx38cc2nKsM7NO4fxKbeXUNpN9sQYVf+CrX2wJzBUYCZ+ic9Ey5zaOccV0xw2vQhxKrdx66aTFJ1Cla5eDFQNaWYvth9iYPqcH2uDSDFLKfgZ02iIuRXifCe7qNg=="
+     ]
     },
     {
      "q": "À partir de quel prix la Volkswagen ID. Tiguan est-elle proposée ?",
@@ -522,9 +561,10 @@
       "42 695 €",
       "49 900 €"
      ],
-     "bonne": 2,
-     "explication": "Elle démarre à 42 695 €, avec des batteries de 58 ou 77 kWh.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "Xp7Xp/JHBOvnRuojySNMtGA+jY0t3qV9byuduDVvOYPD/Jr9rrUB9mVs8rMHOyasf5DxVf6lQzs9kYtyL5ae5RbeiasYi30RGjvnMXxQWl+sdWld14mYGFVGVAHXOocq9PTApae9sSs05WOZr7EORYEeXOu5RP0AL1/CgGQTBKN5Ys4E30gCP1eC2YuKTETnIF5X8FIa00ScgZQrbc9qOdzm36LAP54YLF4z3Kq4AsAov9baWRk1XpY6oO67PrJzXbuB4HwYlnpdYwJVmRO5y03KQDNecLqhvUmU/wkQH6DSBbH5Mu+HIsUlZzOWxaSRfr5mWOaRl7AAfnMhhq798w=="
+     ]
     }
    ]
   },
@@ -540,9 +580,10 @@
       "1 min 09,6 s",
       "1 min 12,4 s"
      ],
-     "bonne": 1,
-     "explication": "Avec 1 min 08,8 s, elle bat de 0,8 s l'Aston Martin Valkyrie.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "gM3+pBu87hQm31ORQmIvJoPioFESKTqlmmYiGfrbPb5ZuRLcYtRij0AhWeWaUia4Kv+pqbLhOt/DywQS8WJvzL3ZkAsnXAQRc2GyUxQ+zlc3gJHo+HTjUYXZmHjaxwgLxHchT4GBEgSWy/r3EUWe57GQ4ozOg7HYhRYxPsC0OYvwtvtKDWpvhB5kzDpgFIizllDUzzfFIRX0Q41zoStnLlbV6mCqjPVB4X1dNQFW4GJP4tDWRo5R0ELhJVqd3+IgQoqC+gIzZB+OnWQcDQlsv+Iq7LyVN8FqKcsW03TShYZ1HJcpwWgAx0muwMZiOAS3fDKQUF1KXPxnK8xNM6Hngw=="
+     ]
     },
     {
      "q": "Dans quel pays Ferrari a-t-il déposé le dessin d'une mystérieuse hypercar ?",
@@ -552,9 +593,10 @@
       "En Inde",
       "Au Vietnam"
      ],
-     "bonne": 3,
-     "explication": "Le dessin a été déposé au Vietnam, et un brevet américain l'accompagne ; Ferrari n'a rien confirmé.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "EBErstkFzG1joQfB9iNom6K4WPPDRjPO8TIdjhtVxcrQVoiS6/9mqC6bpg1Ho6/HTz5fRkSpXNip0L/Xgvmtu52PVSVs046J5wFqZT9Ux6Rtvv4Vu9jjbd0+B+c1l0N64D9bTYkTSfhnytiD/G5vAflI++F7/tix+AoOZg9MxgWtl6/KsyJ1xI/GY5qbg3OEW7o306IWvLDeI+LTQj3jMoij5s7t4Y3sPAKyBtVdOdYpIFf50GOKugiWylvTMolUb3qSeCxOWOxliVbJ3OsCi6AwM2vmiCuQUF+Ck1Y6pflvcX9yG0QJ6Cca+xuWgYtX4PPwOkIF2RUZh+tI7zdfiQ=="
+     ]
     },
     {
      "q": "Quelle chimie de batterie adopte la Renault Mégane E-Tech restylée ?",
@@ -564,9 +606,10 @@
       "Sodium-ion",
       "NCA"
      ],
-     "bonne": 0,
-     "explication": "Elle passe au LFP, moins cher que le NMC, avec une batterie de 67 kWh.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "YS1ZpL7k6/OqRdu4NhRvCVxh5DZgNVCzQEZbrRm2z/cYx43ghax3UEaYPySKCaumKB8tvLPWLrfyccKGzn/zI9ODh8AxFqDpJYhB2p1CQxi+dz0MMbwEJVy/O7ouyxszcYlK2aJX8SdCDwcf0/6EiTgIIOKFpUA9pOHW99Y/KTAws6N5qiH/Xv2lCz/rloCueWGQGCB5ch1YAck4YDRFQWrCgWDv4RE4Zn35txL8LN0Dz0zUB3gcI4VV6X7vKIBeM+N7Ofru5X5XMLpk1d4nRUXgHQXZW7UfOUfKcrpfQY82d2FWo5TJcQRaDkECYj2i2qSZkIpXh4jg5qCvshS2/g=="
+     ]
     },
     {
      "q": "Dans quelle usine française Stellantis arrêtera-t-il l'assemblage après 2028 ?",
@@ -576,9 +619,10 @@
       "Poissy",
       "Rennes"
      ],
-     "bonne": 2,
-     "explication": "L'assemblage doit s'arrêter à Poissy après 2028, dans un plan de réduction des capacités en Europe.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "qnyUY5fhNZaZMX1KlORTyD1HVqKbITHLj/6/rGXUKqajU1knJzeyq8zqYds0d+1qBpAn1wkZ0SdVKaSBLAzL3G3SqbQkDkI8ck7NGszLvT7onD463t4zYUjQJwUqxLEjJjFTKY2WQtCcVRxEk2ZoZZqwbpWf2HO81CAxURauFqJhrK+FekHnbI1pCBvVK43PEapcNFfAU3UQgWXwDnJyLqbUb34yXhneEZAmQ7YKJnnQiCRYRMSHTr7WT4dQ8BQ5IPZ0Oe3vQ2XDtXmPllNx7SnC2uOs9rKPHRAY26rPVjVvv+dcarue8U4g6kMsBe3JXoj1rS1nFk9uKGSW0FxEwA=="
+     ]
     },
     {
      "q": "Sur quel circuit la BMW M3 électrique a-t-elle bouclé un tour en 2:04,66 ?",
@@ -588,9 +632,10 @@
       "Monza",
       "Magny-Cours"
      ],
-     "bonne": 1,
-     "explication": "C'est au circuit Paul Ricard, avec des pneus Pirelli en option, contre 2:05,30 pour la M4 GT4 EVO.",
-     "date": "2026-12-29"
+     "date": "2026-12-29",
+     "c": [
+      "Q8LzSC/LQnPqLjH5/KUAd9TkuITB0sx4TNNj6S3tSv9TRxhwkHPvXo7M9ktC/YvfVTulyfSOLfijO1GCRq7RdnFk5zuSXaD1vLLB5P0/CSEfJj4ZmmRJHJBkcutCygn07laCvymSht8nvnpCKX2FTiYV9WoxM/KhA4HG0F0+AIIlu9FI++KGBZ0uPXsTZt2fbKNRcQas4wv3xbQ6E38K7Xmp5BH4noymf6hiUdkY1AMNF1VSVXFmMavKPCE84bG3buC8Dnhu23/S65iHxBeO25guv35lJeE8T+/tOfBJ5WkT8BMdIaMM0Itc9IPr0icWfv56SRdnMwkjhY8DIa3kLw=="
+     ]
     }
    ]
   },
@@ -606,9 +651,10 @@
       "2028",
       "2031"
      ],
-     "bonne": 1,
-     "explication": "La production doit commencer en 2029, avec un V8 biturbo de 789 ch.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "IvxGeWgX1hYKr0+ZUMyZK19e4XvkLm+PQdMfX29g2tH7qXpwZ7xeRw9D1r9jNQzXcc7fjRsL4Hj2F05u17dKdNk+bi8R8oOcg7oXYfsCG8yYAqbybuXjIeVRORd2PgdWyCSLm7ME24F+FrIVH3muW+MMPXzJ2XwPK5sm7u2ATs7vElmPAWQ1hJ9JfNv+iHsrvCOYyzi+llX0Ox+iuAqrhH+YG6a9j7kGCUr7MNNV/fDny0MRgr3s8UfGBBpFMqIBzCQIv7jYeyzuDEn9A/Sch7VpsY8md2MF8l2/5fdl2d2wWYS9KwsZ6Cczed8IqyyaPI7kVwtCGKGoJdUNuNLQ2w=="
+     ]
     },
     {
      "q": "Quelle puissance développe la Ferrari 296 Speciale ?",
@@ -618,9 +664,10 @@
       "1 050 ch",
       "800 ch"
      ],
-     "bonne": 0,
-     "explication": "Son V6 biturbo hybride atteint 880 ch, dont jusqu'à 180 ch électriques.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "ZsQSERLjKlWfT48USeT0SqAsiq2t8KomdHz/xsj5PoWPECiHrLM+Se/CzYdkHt7PS4KSt4B1JsgcLnN7zbdUKUzj/yUcczXamb0CILpOTAGGa1eClUF9K131gfFyDZe/XV5pfw51WI4dOXKZuU+t237T0l4g9e3vZLtj5yTtiCNnNN+TOjRwKkdcvrSQJcyoVSDuSMjOftr+DCOaSQalTAJb/ZCWjd/cYyOLaKi0+RUCNBTa9OqQhD0WvopyNNKNKWoF/8qi/RQb9pSMw1QsQtuoyRdXqjl/bxqNjkCippRGyPl3sBs8o2m9N3t36+1loMPzHIFddfTkMhVPUEg2+g=="
+     ]
     },
     {
      "q": "En quelle année Michael Schumacher a-t-il commandé sa Bugatti EB110 Super Sport ?",
@@ -630,9 +677,10 @@
       "2003",
       "1994"
      ],
-     "bonne": 3,
-     "explication": "Il l'a commandée neuve en 1994 et l'a gardée jusqu'en 2003.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "HjptFFGBUsYVvC5k92IaUVLxnYBYksdT1uUUldPeTFRdUxUOTbBcRICloV7z/W6sEWvpk5VneeL2Jk9LaTCz2L++xKFWnRNFv830mmbFwtktac7oN9HVOZdSl58gzv8qCyZC5hbJqCJUEavPrrrdeQ44SMWgokTr2ezv3HlGn6KUEB+AVyB+2rI4nhjEVqHWEjZWMngFpTlKcLjE7yVnugQq8vZDuLkwSxmfnpOL8Tx1oG/sjMd1KdsuTYVKZ2noAdD0Pb9T5OUegglC3zn3t3wsajmD12oECYZCuL/wRmcjMMTtIIQ9KMGWIjafbDDKhCPffRrdFjhpWDcz3Rf0ng=="
+     ]
     },
     {
      "q": "Combien de modèles Toyota veut-il équiper de sa conduite assistée par IA d'ici 2031 ?",
@@ -642,9 +690,10 @@
       "15",
       "25"
      ],
-     "bonne": 2,
-     "explication": "Toyota vise 15 modèles d'ici 2031, avec un conducteur qui doit toujours surveiller la route.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "JQ0gLqci47emcgZWfOxmEBB8e2ej23uy50FCFRRK4wvY4U2j4wZDiwQvHGYcO6vXnZUzdZ38f28gBMuBVe9qibqsXMPcRuwjxid4tlg367D3cq8DTg5IQtCJi59UUwQ/zRBhyCAAewMIszWyxsloChw6Oswd1bzQs9ghrDVFrzBt1twyZexKFOUicVuffhfHJNAOABVutl0T1yAF1uNpCLxKiXPN/OaVyYr4qexiwJovjhYgFR/US0hUkY/GZNbQry+EJ0rER0qwdCNzHEmTRuY4iy3Tq18xffLPso425or6n/Ddg6MAaRQA1gQPsVfnf0+wPqezSOCSPggiF3H7Pw=="
+     ]
     },
     {
      "q": "Combien de Lamborghini Temerario sont rappelées aux États-Unis ?",
@@ -654,9 +703,10 @@
       "130",
       "310"
      ],
-     "bonne": 1,
-     "explication": "Le rappel vise 47 exemplaires, pour des raccords du circuit de carburant mal remontés.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "jveTLv3X6PFcfX0arOPOTF4frlXsTLJD7eAG05AiYuigL6v/jaLF0Ww4xN9ELopJR3jFzkFlhqolYwDwz5RcVeMeNWW9ooYcE2hNcu54W1OX4k3y8C7WEsLTm8xCvf7sqNCcgMH13PYisiLoWR0wSZbRXh3XCUdWajEbbJzKZSAL6LtTuwwEUcAXxta3r79opTfGFFyq/XtodRXQ5E7xWAUdk1g+aT4FZCRSYboIGtl4nYeZLV82LBzT34F17Pi0dRicJwgRdz/JdSWkxc00qbQJUQITuJtnPHRmFs7aFm9La2wiZYrGpKiLZ+qML8wxl/uHa/tDThOHoaYXIEVX+A=="
+     ]
     }
    ]
   },
@@ -672,9 +722,10 @@
       "888 ch",
       "650 ch"
      ],
-     "bonne": 2,
-     "explication": "Le V8 biturbo et le moteur électrique donnent ensemble 888 ch et 1 100 Nm.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "eLNtQjhKr+PFdkPu+8+ryj18bI9IuZ+JidYgkV7mqyHaWjSKwDMQa2GvRf8nm2X7ow8q9uBox/XMsT9qETa5SYep/b0Usbi20knRTNHDjmLKK9dHX2M9bl3rdAt0u/M7cCziGTdveAPshpB2VTT4C2yW7HFui4y6NNAURsIP1e6ZUhfL8jErzg6+CYuAlCLpYHjU9CtyozwGUt5ICT8nPLw8sOKwDyWM4ZNIzU/YO0b4gJl6pG8zTyW09oQuHAX6rbhCiJoGFrcTg3ZqyJw1vdWSu4zO0zjkwQ+xyF3rjJG0wvi+zCVgpq/xXZF1bWHqjS3sxj2rWGGWicqw36xf4g=="
+     ]
     },
     {
      "q": "Quel super-héros inspire une édition spéciale de la Zeekr 001 ?",
@@ -684,9 +735,10 @@
       "Spider-Man",
       "Iron Man"
      ],
-     "bonne": 0,
-     "explication": "L'édition Batman, noire à touches jaunes, doit être lancée en Chine le 8 janvier.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "dK7j2dHnJbD6RjNjK6Bs/nUNSqsd0pWIcjBI05sQtogIwMQEV+7lxr3wTfymtgGwMSuelkRtoWc+3IgVNDjcNQCcKEVQJJXoEsoUP3BBWZm8MXSL0MCi+3LYPsC6j+ley0B8N7HW15D7gp6b2HkQqdeIiqoLw0DF2dz/feR5nmILVOW8Zl/zJkP3RT0fnxnsb4fb4lCJ8bzFq1H1489CS3Aiz8Ds5MdCYndhC11HPSpPFVuJnOpEltFfIY5m4i76td5OvHUdezRmmlCyKBawvg0ou14j2P64rd1HkYor6sccn36/TIIlfYtLO6XpRkyB63NqD2Rv2eTtBFdF+BvvzQ=="
+     ]
     },
     {
      "q": "Combien d'Alpine A390 sont rappelées en France et ne doivent plus rouler ?",
@@ -696,9 +748,10 @@
       "985",
       "1 783"
      ],
-     "bonne": 3,
-     "explication": "1 783 voitures sont concernées, à cause d'un défaut possible de l'onduleur des moteurs arrière.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "oQavJ8P7CnLxwlO0FHhDqNZNK0HgImuYb2zSKIBn/bOQ89ls2Ethe3FVZiijCqu/RxgC+2nEEFPfzEGoyC1HiJrae+xz35uLexfDcBsBeedRSvqinHrRJkMAaQMN6MM1Vg57e3n2JumicuqaPC3DYGg/n6vAl1HkjyPlvp3Myd6KrWYOhzYHwwNpIbR8PXrZw6q7WT/VmkRUmZcBk6CKCTm3EhWI8Zl0ua7ZDjfPRl0K8NGFos47NQewHUxF3hG8ff/YQ4nZZs9k/X6uiiPpf9T7DeeO1Eoz9bRdL1i0JLZjFHZq91uDvJPbs9SjtOfkxzgPe+bIPzGgA9wycPVAPw=="
+     ]
     },
     {
      "q": "À combien passe le plafond du malus CO2 au 1er janvier 2027 ?",
@@ -708,9 +761,10 @@
       "100 000 €",
       "120 000 €"
      ],
-     "bonne": 1,
-     "explication": "Le plafond est relevé de 80 000 à 90 000 €.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "hh4wbgLAZv/Qkrk96fDA6szaVUFikhMOhh2zL5LDvqtpP6gHtz+mXpg+qxxAAhuEsdHvgqCjrhUl4zA7F8KpmgI97u1NcxMnuSzxW0TQq0zGtvT/VEUzypuBLy+l6tJWZPEXf6sADJWmAhHxVvupRZQJmnGOjds5wM/2tG6TwVOgKdF5fJ03SYbs9oM0oaI6Zm6H7ZggabCsDXvlcskQwYXqAHiRcAu0SeZ2dODN9LRRBgsCIjEcK+0memsu2fRCRmcWUynFVvs1bSPbSIaW7voqCIZddKNjSCl+7A0kjb7K5uDxZGcuebCgRZLjGwBJoPAOfaNvHI8auKKSeztxHw=="
+     ]
     },
     {
      "q": "À quel prix la borne Tesla Wall Connector est-elle vendue en France ?",
@@ -720,9 +774,10 @@
       "570 €",
       "1 150 €"
      ],
-     "bonne": 2,
-     "explication": "Elle est vendue 570 €, mais elle est actuellement épuisée.",
-     "date": "2026-12-28"
+     "date": "2026-12-28",
+     "c": [
+      "autyeN+UXrdwne06t/5lqO/duaFsSaeL6Dlwh2VmLiy2AIlB2jH8jxd2FEr3B2/UYro+LILS18RDuOdgIdOWNIUopHwpK8ARjOYLqNKK/9hL2MB+oYY62Wme5MMZkZQmQpkEqb5M75PsnxtPZf+TEzG/XpwI1nBIiaNV4lPVsOt9bhO2lLMfdow4xLulTHpEc+cg4bkLksdqm1/SofSape5krrRrFiTL73ZMwNBVE1bjxSNk2k6tM9Iq2g9uNr/EumzV6sZwiayR+lDr2BuScDIllzQTBKbp1Lvh/ociCzt3uOUS+mQFxyhPAyj9qwpVq3W1bxQ1+TV23WgxOs+sdA=="
+     ]
     }
    ]
   },
@@ -738,9 +793,10 @@
       "1 800 ch",
       "1 577 ch"
      ],
-     "bonne": 3,
-     "explication": "Son W16 de 8,0 l à quatre turbos développe 1 577 ch, sans changement mécanique.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "L+KTSl/aMQqazVMB/mLGeickMZzxZAvTGPiF8k90KU0dFulhkzfRpGgFdiL+jDR8MEJg6tjv47HH5Ap5qS7LJ1niwZWAx6YguoSm3q5HBlAWdFNfXkmznhVc201IwtTeozZHqOCjrAc1W16K0T04nfi1HKLLUc9VnmDx+EvoEiCwQZkhmhNu8lyQCeLq0ExA5Quw7p5VkJmqYR+cLP4AuJWvyumP6iTKA1jbatahPoJkyWc9RibfUmWXPhgQqOuB4+8GFkvbJ4ATRPIt31eQOKVsrqy4QAZPk3COcygbDWM3qVGWFTzHrFWERylhxng1yExx5+cyN+j7XrtH/WSRBA=="
+     ]
     },
     {
      "q": "Combien d'années Christophe Piochon a-t-il passées chez Bugatti ?",
@@ -750,9 +806,10 @@
       "15 ans",
       "31 ans"
      ],
-     "bonne": 1,
-     "explication": "Il y a passé 24 ans avant de prendre la tête de Bentley Mulliner en février 2027.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "Npgn3yBOeuRdSTJFmVbA7xWyILtfaiRpKMrNn5jih/B4dT4gWmvA3e4RCdzE5whkUHwrQQVEhFzva2Zg7E/p8NAtz++8qJv3CZsiLVP/j6IXTURX4pafyl96NqyTLmQPia0b83tEp5MuLsfped9oVZgeBipeV7Cv4Ow6rb9iC1mps0kOAECnk7cQEfrqeVfUQ3g/Sge4XVGegX9y+WRRQdcQWMvFhp/aqrG3sbtBgYW+5tytGHdYgZg25nzMYg8swiPKwxykinv69+sIzFRXFQG6v6UbP+yyuenpr+XldcS9FFQqSNVSbwwYFWbXwoLZwbKHQn8k1EvIoOces/MQdw=="
+     ]
     },
     {
      "q": "Sur quel modèle Lexus Toyota teste-t-il son assistance à la conduite par IA ?",
@@ -762,9 +819,10 @@
       "Lexus NX",
       "Lexus ES"
      ],
-     "bonne": 2,
-     "explication": "Le prototype est un Lexus NX équipé de sept caméras.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "AXQ8Tai2Tit8KjbgDSOGiz9kHrWnaucQdrzTu06aJCnuCjNqmyRxIwUtU/RDcoe2jRlBEnxpJERjmEyhsgeZvnCT94DLv/uuHK/ev/CukeTHAdIPrjSVHxSJ0cHfu65E+qmlPpxdwtQAOFp+TkAKi/KDKbK8Y7wDcbCqn3/KP2shQY0Bw2ev7jzn9GAoJxnkXXk6nvzWRpL107SzxyraxwLIbbk0bFuBOa5DWwOZmFbxS5diW29/k3grHr+0aUVxcvFPMNIBrET1v+gRucia9Sn8EqJmn1hqWolL9a7RuIPPNbtQKyNwksbv+TPwCdo08dWacs92yCIffUGXE1EjcQ=="
+     ]
     },
     {
      "q": "Quelle autonomie WLTP offre la Leapmotor B03 en finition Look ?",
@@ -774,9 +832,10 @@
       "350 km",
       "420 km"
      ],
-     "bonne": 0,
-     "explication": "La finition Look annonce 300 km avec sa batterie de 39,8 kWh, contre 390 km pour la Design.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "Bmb7ppq+ymZWE0wx7v7jbMrOjvypQzBp0XMb7jnSI8KNdlNFq7QuZD1jnhDkk8fBTl2OD2+foEEkrtTQW0qKmE6WZ4p32ugNCZliBtMtz6Ojzc+h4f4MlM8V09zT+qwPhFrmgmgft0P5XaUoQ8Z33a+qGlZc1g8DeZRZ77acHCCbMhOctGUCRVo2qpAAmjgJXMp9R9HPmuoN1xPcAGd1TAduk5qXVjBYR5wKuZd1IpdZL8FgvZQ21LDoXk8VQYE6donoXUzHZWP8Xt+SLE6pbiB/PJ6AsljAdFcv0XZvdZ5TaacKFYLf59x9ye/igdMkmixXeMhntkMkHIUPVcW+oQ=="
+     ]
     },
     {
      "q": "Quelle Porsche la Denza Z Racing a-t-elle battue au Nürburgring ?",
@@ -786,9 +845,10 @@
       "Taycan Turbo GT",
       "918 Spyder"
      ],
-     "bonne": 2,
-     "explication": "La Denza Z Racing a fait 4,6 s de mieux que la Porsche Taycan Turbo GT.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "q6wrBStEhhBCGdmRdmJBF4Mx3/xy5IwwCnpXzhX0hGxr/ypqN+0y6DKRduKkNsQ3qtKYbiOLDbNo7MwVyXj6MnnvMt/rhz42qiY5qFpxLNX44NaOsLjLpHkpBRKHe8dCg31P/kGUk9W05BDmFxyVyKNMperJ7zi/glJirODuCusv/jtdZSp9lNdUKQMYEK3HEbljNcktW94I6Oxw9RF8QL599xpuGocWXdWC2s7HvTEeWuD18N5UNII2dKcYuZARY3ARlhadxprO/KdZ4GLo81eWXHDcbsUXq+4lytcyKjSbA6nNG5X96wR1IsEdYeK4ODcjb/dZkSck7inU832sfw=="
+     ]
     }
    ]
   },
@@ -804,9 +864,10 @@
       "Violette",
       "Jaune"
      ],
-     "bonne": 2,
-     "explication": "Elle est violette, une finition baptisée Viola Thirty, et c'est la cinquième Jesko de Singapour.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "hVOdsGDqrwP6j4gvh5z1UjZki5FC8S9M6HfQ56H9QyfVDKKBHL0wrRBIlSJjjNxeBqtp3uMGb4qu0wCfO2S/skklwjHD2xfjZ2sXm4cV2dEg9NaViilX5sKGKYzQed5Dvd0S1n7Xbbik74ltgmVcVffPO4WQ4z9j1FjSkm+sKunVYMsTHroaOzUWlpDpVNcofgxk0KHBL+SDqvZOTOVRC8yAOb77pa0fIhwzydlTslbDFgw04GLYwbuVob2kEhihGrVh8JT8bq2lkcX0AngFeDYo+cIa3Yb3Vmsq5HY1ZwhT2ZMSjcTLbV+Sewj+gnAjynjAchpmQ6p6jmGUafDs6g=="
+     ]
     },
     {
      "q": "Quel préparateur fait renaître l'AMG Hammer ?",
@@ -816,9 +877,10 @@
       "Mansory",
       "Novitec"
      ],
-     "bonne": 0,
-     "explication": "HWA prépare une Hammer moderne de 789 ch, avec une production à partir de 2029.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "NOoulNmC1Nw1Gr4nA86DeMoWTNavAToZ8UyOn9zoZvTbgzdjVDZiE8gVR87pPEErZb0sK77SHlEafwsXywUT0gx/d614vguxmr2fh2KXk8kyotXRl1KCXsRJIxLQ0gz5QPcdA/2dcS7DcSeNQGjnuGNzAgjbZ89xoPPXdPRr06GuXqC/+Q16N3kNTVHeXyJ8eE23zFCdpIksrszics9fD5INz6QRfYIe/yjFXpvWI7S8lgdsWPqLAFPkxXM5AOwkjepQWbjmOrrf7W6u/PuJGqShpqMfxZ9GRcm8x6CX8GfmP22Pod+k5r9tI5w+ZHVmm61DuNn7dW2xev61LJWBxg=="
+     ]
     },
     {
      "q": "Dans quelle ville le premier Tesla Cybercab a-t-il été livré à un particulier ?",
@@ -828,9 +890,10 @@
       "Miami",
       "Austin"
      ],
-     "bonne": 3,
-     "explication": "La livraison a eu lieu à Austin le 23 décembre, et la voiture est venue seule depuis l'usine.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "qCPmUcMWXxyQOAskesaXhqUj3DyobyYEaR+SYA+yUXOYYh3UuZ3y0WUZwYomSQVxGdJHK48gMN+VcKPDnbXDERsdilkgQ7Ekyc6eMv4BE/RpJS5gokP1X8sTtPZeUP2PJjHnsts89xNSMQd1LCSlGUQWgGmRhV47AaDZhWugbJ0oO9kcWCWQ2bwSi31ekwLJ/GwBvZjPCkBSN2H7bxnoYp0cTj2pYQaB1N7VXAwfYbX6v6ZwRimrq/+rvwTvYDFm88H5csPl+dmnySmCIRbOguTMZxPClNSp0NuCsf+ZgXROvHxgt4yKKzdMgxYtOuioasgEuFF30xdIMAKCnfbYvg=="
+     ]
     },
     {
      "q": "À quel prix, hors taxes et frais, le pick-up électrique Slate est-il vendu ?",
@@ -840,9 +903,10 @@
       "29 950 dollars",
       "34 950 dollars"
      ],
-     "bonne": 1,
-     "explication": "Il coûte 24 950 dollars hors taxes et frais, avec une batterie de 65 kWh et 181 ch.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "HX8dEl9Pu1qrqs2v8GA3Zkei+ukNvuSj+GdrWGLGLikgdmR/xA8HfJwtJPr1nELrMklapaeCLOCeAmkamhzJrG5jZenJX0YWu4VCYG8a66WKKGZQsJ83B/r+bc/wGoSBqSk2iok/+viLoMFb16uFDGl4NwATh6wduPW3GCZGo7oRUFkPRLDFIBLC3ec5r/fLnZncLzJ8Pt8bzMynuTVS8sS7bx19H2MhYjyPSDQcQi8MJvQgsPg/qsOZm4KaMXGVtqCzfEiydmurQNPk96KU8ieN4yjIHjxFm6Z8wk0SWNfxgRVCWij1o44wNlVfQ2cUjBW9X7IUiBiOUFUyQIdsSQ=="
+     ]
     },
     {
      "q": "Dans quel pays les Fiat Grizzly seront-ils fabriqués ?",
@@ -852,9 +916,10 @@
       "En Pologne",
       "En Turquie"
      ],
-     "bonne": 0,
-     "explication": "Les deux SUV Grizzly seront fabriqués au Maroc, pour un lancement en avril 2027.",
-     "date": "2026-12-27"
+     "date": "2026-12-27",
+     "c": [
+      "M6g6VFZW+VK8gMxMQHy2MBYCMaeMl+tL437px05HvhGG5AgIQUEqB6Or/BzQsA7n5ragPUSJecQcG54t72qZDcYnodIEpi9e/KhyA8TeYB5OIXu9Bz5gtk5oJLS7wmpIHU9hbeUaaxsad9voXG55DlXl+lxsb5MXiPWELIhTIR8pKKwIS+pfBLwhWwSPlbcT+GzFwi6vOsqzsDtzDyclmtXycBMqrwV5JuWDCzoo3tRjY8WXzaDFRPtu9rnn9TlPssteBjJODtntRxiqnWFd78ByZvvG8aITdDoEh0g60qblCEE4iZgd+7DYSJjZNzz6p7y5D39NNXCPM69mEvF8cg=="
+     ]
     }
    ]
   },
@@ -870,9 +935,10 @@
       "20 février 2027",
       "6 mars 2027"
      ],
-     "bonne": 1,
-     "explication": "RM Sotheby's la met en vente le 3 février 2027, pour une estimation de 5,8 à 6,7 millions de livres.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "sVRAV2cOCmzABarXIKDV2qbD8n5b+MgqWUwIzAJ41Nrrte14eh/7OvCFgDJbjLMZK6Nkuj+IoAK5s+TNybro8ZFhvihxX3orWp5Iv+U9WuLX2JooJV1815/MRqYEqv31Tw17YGu8pe+v7LNjR5Ut2A2iyjxFKiCa/OM1T9vPHFkTpmGCGnFdouYPeS0HdWtMjzhmdyVkVysD5cJdlPIJ2p05XrufOV2fi1hm4yXFoBl5fKA8fk9addhpC4VmaCbGBuaijZJQY/SRNjnLSCiZZTdzr46Lg5KF0J6vAEfrDiWsNhQQiy5W4cMHQqyHcseS76EpAdJ44irHnEv6kGAGAQ=="
+     ]
     },
     {
      "q": "Combien de microphones environ ont servi à tester la Bugatti Tourbillon en soufflerie ?",
@@ -882,9 +948,10 @@
       "300",
       "600"
      ],
-     "bonne": 3,
-     "explication": "Près de 600 microphones ont servi à traquer les bruits parasites.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "jR+IrDw7aY98lGWFndMVQGfgn4VJpU4LShacHusy+3aSdrB8/A3zJJSj2nGpEUzcDM3og/vwb8hKubG2CO3XJeqqDk3SqME4thwJX+25bg04bBl9rbpfQe+WdeEz5ZLwIOmFTRT6+dYj9YgZ823rC5C4rQtu2r7MGbonYlJPCgqhps1RvjC2EnzSFqAR6qz3XafPvuhWQvdBJjLlKB+C6gc+bUyzY6ntnyBUEEm36XNgnOgFX3qmn5HCrFaoXd3C44PnCZIuvQEUZHlDIfHK42JUax4iZrzpifYR425ik9hFk3BG2KqOM/UMwNItt2wuttAlk+zFZLHc7FnypE24mw=="
+     ]
     },
     {
      "q": "Quel modèle la Volkswagen ID. Tiguan remplace-t-elle ?",
@@ -894,9 +961,10 @@
       "L'ID.5",
       "L'ID.7"
      ],
-     "bonne": 0,
-     "explication": "Elle remplace l'ID.4, à partir de 42 695 € en Allemagne.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "bfu7/Krs2Xp7fWmbXosIKuOEH/iGao2rTeeM2LB5//dVGAhc5Cr3+wdG/GjBXCRAwMpgikVs5xs47O9HHzFrTn1xz52O+gji1hwBaeboqqeQyyllA7HYUHSuOBA5PT893XEYG4ltujiryLGDKYPh/+sF4yJKSCf2i+TRM4fnvedYNEQWHDl5Va+gRz0n8yg8oZUwAAMKM/rqIBQpsklG2v22g/FwzPcAAZo5bnjY9EaRacVjeO2Wtv+wD/r1i1tgiBgpM07sV7xq25ZIdMZ8chwCerPWL5V2lSi3800Xr1fI/zEOZslcpa2CJ51AuuPVUrdIQvWUJrOilDDZWzIFVg=="
+     ]
     },
     {
      "q": "Dans quelle ville l'Alpine A390 est-elle fabriquée ?",
@@ -906,9 +974,10 @@
       "Dieppe",
       "Sochaux"
      ],
-     "bonne": 2,
-     "explication": "L'A390, élue voiture préférée des Français, est fabriquée à Dieppe.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "JVCL+KKE3vuHTtgah7/aS1Q7wSL2yrFWiczkF5SQX4+fXgX7Y17ZWGlxEVvKLnKkUopeGEM0UuILfNco0uy3E+JXvkGYwbzMgWCJeD6/HFXu+LDUi8NxE07LKE/Wf7T7mSfxCciYGJQwYV7x0EuIkybHnoFBisipYrtZFegekBmrfjAiXRdLy5YKDYduj51CJfv+OV2Nci9c+7cDF26dHaqWE1ymaBzmBFOsWJx9giv/m6igxwSVOKU0ATYIiFPz0CGEgnf/AB7ZbiKU3HvzY2vAMYuXzC6tOSlpcVsTHX/f0D3D0jmcpVXTNN/j2tBYacKTd3/iqLXmQ8TSruw9HQ=="
+     ]
     },
     {
      "q": "En plus de Gand, quelle usine Volvo cède-t-il à Geely ?",
@@ -918,9 +987,10 @@
       "Charleston",
       "Shanghai"
      ],
-     "bonne": 1,
-     "explication": "Volvo cède aussi son usine chinoise de Chengdu, où il continuera à faire fabriquer ses voitures.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "eS0PWWeVBnOECYvmFVBjC04xOhBJluskEcttkmMFShZ+zxRsWGYuX8Y5rRBZpABAU9S63Givp3l2LU/6IfALC7WWj6/v1UiI97nujCqEkl8fBGOpx6WzD0GW1bxU7zPJ/I1Zxp9nfkTw/IPy9971oePprCbBuM64SFHJzx/Znk8TOJ7mk/ubLdqsktqvaLyEYE2YZEePLFC0wlSTp8ONG5h0KR5cJgBio18HkwkWoRSrKgaN4BUjxQH73b01fxZpt+jzP/Ho+HLKet5fwJVUWaBu0lnGr4OF5BvsRuYnEq276czHCnMrLVjmZNOQ7SavBthAra8UfIcbbfy8IAlc2Q=="
+     ]
     }
    ]
   },
@@ -936,9 +1006,10 @@
       "9,6 s",
       "10,4 s"
      ],
-     "bonne": 2,
-     "explication": "Elle a mis 9,6 s, à environ 229 km/h : le meilleur temps jamais vu pour une Aston Martin sur une piste d'accélération.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "CvBjv4AgovjYOf1CdJOYqG3VeoZzgUdqOv7cl8Q50qp/03kt445OlBPuEqeIV9ACVFbAtuYf/THw5hix43s7GuttxL64CnhRvJiQppPxFhWtFD9Mg2oVWJ2uTjp4q7eDcD7/c0ojRG7C7LsregY5opWHBv+QbLHhzFUJX/Ee9YEatRmCLy1d+c8hOQg74O/+CVdgW8VKsRe0E3+88tsuOPgR/yoM4NKzhBya5L7hXDFXTeoHGiGWAD2GsNyEOcPQd+7Y4XiCjcoQwoMCKwd+9XZ0QzcMGGWGl4LZ7/FyoqfIXK2isyRymnEFEpoLFfebSI7CbaO1IzNH5DUQDdjZqg=="
+     ]
     },
     {
      "q": "À quelle Bugatti des années 1930 la W16 Mistral Royale rend-elle hommage ?",
@@ -948,9 +1019,10 @@
       "Type 35",
       "Type 55"
      ],
-     "bonne": 0,
-     "explication": "Elle s'inspire de la Type 41 Royale Binder Coupé de Ville, avec une carrosserie argentée et des touches bleu royal.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "OuI3oLp73fgf3ajFGbqdVg9VD0BYqqYeV2K3ZI9PNbiQMTqlhh57MWOYtY9CCcblZdIYZ+aR9MP4Hi+X0iMPkUNvq2q2VD7OWZtmHucb5iOIZGNedNNy4rSpgvnMvVNN9lLha1nClIMKgfLq7TCvByBFhpBVah+w5Wp6L/CSvg8HrkJZEkLjTu6CPEVRz50oPk6ZlDJ6YbC7W8DRoqTrme4An3n6uAqJc4qjpxJQGze0Ih0U8gjhs2MaQA2BFLSh9vkiyDktNRX2o4JjFfP6nS07PEWIGljJi54VZDHrxjIAIMQI7wnm1znZspRHydWs/cDNVwVGa0w/iYy+FXLW0g=="
+     ]
     },
     {
      "q": "Combien de voitures Lamborghini a-t-il livrées en 2025 ?",
@@ -960,9 +1032,10 @@
       "10 112",
       "10 747"
      ],
-     "bonne": 3,
-     "explication": "Lamborghini a livré 10 747 voitures en 2025, contre 10 687 en 2024.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "b3t0fgEqEndcyVSSmzyeftNmnWBzbHiLRv9F6rz2NKXk952MD1/m8x6uJmd9WyvnaIDgxe3VVPG4B0xg77CaocIHkcegkAW/8QQ6VAngxDXUi7m1ynRuEt13YO6ydhbJpBOXLMR9G1TszmjWokhzoO+vPSbwfjnbME3WFUgYhJuqWcob8hiXOpVLdAUGUTH1Y8KU3Ontt9bJwRBYrUMnZsqDanrAqxFqu9PvBGqFvfpfhYwO81kV8u3gsElNvWXiFqPWpn6mI29+uYqqkbvrXjQZP4PVsL5nQNFIwMynMh9FlmwCgGj+txtO/Hm299dPeFaTv7KVqVUzOpvAqBG/Yg=="
+     ]
     },
     {
      "q": "Quel tribunal néerlandais a rejeté la plainte de JLR contre BYD ?",
@@ -972,9 +1045,10 @@
       "Utrecht",
       "Eindhoven"
      ],
-     "bonne": 1,
-     "explication": "C'est le tribunal de Rotterdam ; l'interdiction provisoire du Ti7 dans l'UE, décidée à La Haye, reste en vigueur.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "lKtcUL7B0ljUSLZyLGm+inAveA/VHH7izigocygChiYKh/jFfQO1QuKkiRrGVt+8G+39EYUGAleKurYKOvspgH+wJVv3bg32giBUai+IRw/cvt1nd2w5DS34xQW4aWTknYM/eh2OqUewwDlOboFfuSVB4NKe+Of0MzXpQBrdOScVfGIwIifA0BnVCLR1TKsOfXCWvupKfFy2OSZqEW9t3IY0xum40waojupCpZpfRfW0NvEJC04iQHBLDUxlCf/slEgP2zxSBLmNZrmjOSt9qR76Hfllmj7RUOVq8deCLwgHAeRCEvMZn4UEJfZECX9btR/mD0Z6YuQCsRf9UqZOPg=="
+     ]
     },
     {
      "q": "Quel numéro porte la Ferrari 296 Speciale de Gordon Ramsay ?",
@@ -984,9 +1058,10 @@
       "25",
       "80"
      ],
-     "bonne": 2,
-     "explication": "Le numéro 25 figure sur le capot et les flancs de sa 296 Speciale, personnalisée via le programme Atelier.",
-     "date": "2026-12-26"
+     "date": "2026-12-26",
+     "c": [
+      "mA5Qt57PEjdBluBzph/XlGPGQol9WYzQSQgmKHabCi/Shosr9zv48GAgU9gOAVAzRz0GBIBt1o4mJteISl+8eNNd7Nn2f7mosOHAyN8bUOAJfQ/7ZiI2qVhCCT0TKDHaVLs6mKUfKGobd4UGlxbObsWzn0vC2TRQt8Aqbs8giNWNwMUy/tc8A3uAPMLL1bHbXbWziBf/th6hdPVbeqtzxENt/c721Cn7FRytQbkTn1NnjKfXk5IyrCxuLN64O3sajxXH0A2hdKkbdq9y1VwnSf0PNEqSXWWbmGqhb2Q35A9ytvfO0WC4NPBP39m/ZVVSiHm0rzRPxLrAjHbz+rGIEw=="
+     ]
     }
    ]
   },
@@ -1002,9 +1077,10 @@
       "99",
       "150"
      ],
-     "bonne": 1,
-     "explication": "Elle est limitée à 42 exemplaires, à partir d'environ 1,5 million d'euros avant taxes.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "aovThhOyiscPTYKf4sARvA3NLsKfyzYyxWetC4m1uQ4NMXEJLZVbz3ZFBc6CZwVppphNwsrzdBS8qbKq9E3+orsd83Jsl2NYyLW/lBV6i9+JhTwnqtvH8eH6mvi82rAz54XlaOk4W9W//gzpomNfNmV4SKhPgv4/NTZIg7zB7qWSftIoX+brMXEHAMeAToGrHFrZnDhmK7bIlnci55W6WVXguaD5gMnOX+B2h2Z4DO18Ymuvn+unhs7WodkPMM3FJ8F8DU81lyctwpwZIfFC62mxjIbJa2HrLCkeF2l9qSVqU9XtYCQdqG/ydipQpX1oz/Ws4FChJR4aIKK9+pzvVw=="
+     ]
     },
     {
      "q": "À quel salon de janvier 2027 Stellantis a-t-il renoncé ?",
@@ -1014,9 +1090,10 @@
       "Le salon de Detroit",
       "Le salon de Genève"
      ],
-     "bonne": 0,
-     "explication": "Stellantis n'ira pas au CES de Las Vegas, mais sera bien à Bruxelles et à Detroit.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "hn9J+xWWZ+BJAzyYqEWGfta8NAyzYTfTcFroinGYM71rLncPFv3MF4lCvQEr0RB5xWaa8qc9Op7Bw9T4JptTI7U69klL7X5l82ERbScT6jOwOwnI4bFk6/ok0TXrxVw5i7FDfdSYmOVl06lnILCAqpGhA9kdSEqOkHaQK2G4IHZCOxXq/jLf1+fyzjY2lDx71YbeGUDvuhCBHUPxbr2eWEJ0FTjDQSGtayypq3jiJMyi1onSf08/Ot4xpzNo1ancm5wYzMTNHpVHD7/PKpwnhuiu8TH4JGGpuxx1ubyP2D1cZBf0s0yVbBgWpVKFwxrZHKqXNM92WKIHtLkJKqw0zA=="
+     ]
     },
     {
      "q": "À quelle voiture l'Alpine A390 succède-t-elle comme voiture préférée des Français ?",
@@ -1026,9 +1103,10 @@
       "Dacia Duster",
       "Renault 5 Turbo 3E"
      ],
-     "bonne": 3,
-     "explication": "Elle succède à la Renault 5 Turbo 3E, après avoir déjà fini deuxième en 2025.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "MJIIB5WTaV6S0L0cFpxpSw18BFkad2xGNFuaMn8JzuYy8CsXXxbJdF+mhbt6OS2VCpgB7PDlm3kQzfr0G0x3GJkYbYGTmPibVkElBuWbc0qFf1WAVpWIrd9athU2cESkK+bVvK9E+3UFhL6i15YqzlbdjLsVZ87Tp4Wf78FI+eEdM/TgMzwM4dWxPxGz6VORZLpWpX4UMldDI6+PYClnNhqVmpuEVcga2oiCcmwRh+zxWEi6SUQrHj1lbluN4W/cjucMCnJTKg8hy4b4P5yNrQbRfgHBsuy+ecdrtYbPKV2fb93uhH99yncLGvtlVDw8+JRslfTuo7+vql+dZ3/7cw=="
+     ]
     },
     {
      "q": "Dans quelle ville part la Koenigsegg Sadair's Spear « Ragnarok » ?",
@@ -1038,9 +1116,10 @@
       "New York",
       "Los Angeles"
      ],
-     "bonne": 2,
-     "explication": "Elle est destinée à un client de New York ; c'est la deuxième du modèle aux États-Unis.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "j6Ths3d/prDwocvKtaaYsMxKpdhVkQuUM0WnyR/vOVM0hG8h6u3ZRFovpMaVEIJ1Eh6q6Iv9GfyMVX1R2ZTToUZL1Dfb3e2cNUfvQeffm1r+nQPJl43tHxkIdvGes5Z4C0nKL/Nuo5aIaZ4c3q1hnc6EKpqs4Pmz+bDM/jARumQC+UfLYfLDV+UzeOBtRbmJRrKvSObWqR313q9i2pXqnvkgMdUoHaL3kquhD6jpX+HnUK8sr30iMk6upQTX2SicisF9GJ4qRpsE4umzlnHPo8iuiqoXEmvIszpGm1VROsOH7YzhvV/NE6t1s7Z20/vTl6Bd1cZWK662NEDH/LVh2A=="
+     ]
     },
     {
      "q": "Quelle puissance la Hyundai Ioniq 6 N développe-t-elle hors mode boost ?",
@@ -1050,9 +1129,10 @@
       "700 ch",
       "770 ch"
      ],
-     "bonne": 1,
-     "explication": "Elle développe 609 ch, et 650 ch en mode boost pendant 10 secondes.",
-     "date": "2026-12-20"
+     "date": "2026-12-20",
+     "c": [
+      "dzAqQzXhXZ/WXLeIi+7LaMse7Z/3MsRVgoOsgAbYvR7pViA+mK1pkjYVcScSR1j2CGlJO2DB6rsj7nj/Z3IaYy+SJAcXgpi3rVhIT9Y23b3nHIZq48VOQGuiLaSMG/9KPhMTQ434nTgLD70rfNsLnQ99BzOZ0Ft6edE4zOZAniH4eUJOpT/4dK8JjPSUjtNcE5hk2wrHv6RIealGKzK5DpWy3hBJSU+Leq8MTkiQuNt092oHAe3E0mT7YnU0w3y9l+7hYmkEJq4/lJBlgeDZWHTmnuJsffru2DVtzhxPO9hXuB0VC/rs4KraPOEbTVaxB3g9JAUmtS4/xB4s9dCD5Q=="
+     ]
     }
    ]
   },
@@ -1068,9 +1148,10 @@
       "Trois",
       "Quatre"
      ],
-     "bonne": 3,
-     "explication": "Son V12 de 3,5 litres a quatre turbos et développe 594 bhp.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "aeO45TyTUEHvFKvR3P3Eu32AIe44iFfor/VnuweJR9WARPLj77aIgHEzr8bfKe5MclAdKUjvefesX79aXSIix08reHnMYLV2GUtBSeiAocsQifUR6u9nMhWr+L/3eywHTjcatq6Cd3Wn1IOadzgOyZ7zdMkK/SviWp3dnqh4Ei6NxLqhHdHuq0C5AYSx0SCZ2a1Pm3HSDGInbibuXu/O+6bm1PZnPTiPbgriYu+KBMiUuzgYj+J6qkdZnmB9edxuXjp80TQpAjAHWoH8baUphDoBaEPiuhXRM3Ig9s75gz3K+cIsmS3Xdl4Z5VwCMYLtfotYNAsWr9vzWGp5O6G//Q=="
+     ]
     },
     {
      "q": "Quelle division de Bentley l'ex-président de Bugatti Christophe Piochon va-t-il diriger ?",
@@ -1080,9 +1161,10 @@
       "Ad Personam",
       "Tailor Made"
      ],
-     "bonne": 0,
-     "explication": "Il prendra la tête de Mulliner, la division sur mesure de Bentley, à partir de février 2027.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "JG/mj/n5o84c2K77N23j2he+9ZTwePU5l2uhK7CmlIdyJvyftp3wrRblUqPAr7gB00brMAL1kRnpYvGfGbTh4I6DuuvAKC9JtljvDNxp8SgZkq1HtPFugdBIdD4Llg/37XBEmZtFnFHBBi8oIS5KUQ1p1ldvxMjgucAez+8t9Vsmhdck2oMhcxFP22Mlm9FMI+PcewL3KJRN1DnGPSrS0YBZNAK99024UT2WY3LDSJBpNdQtg+PcUsRNJCSNNNjPCZ3aTSiqhO/MYrdmJGW/R/8gNYqHjGne/+scb9kF1sbXTcWIGj0QmsoSbT58DgpP/gmSYG7/8Hz3nmgruECutQ=="
+     ]
     },
     {
      "q": "Sous quelle marque le BYD Titanium 9 est-il vendu en Chine ?",
@@ -1092,9 +1174,10 @@
       "Fangchengbao",
       "Leapmotor"
      ],
-     "bonne": 2,
-     "explication": "Ce SUV hybride rechargeable six places est vendu sous la marque Fangchengbao.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "fYqQcZFlJgwls29sOxzkJC581+zMKhOW5FAiKTiAoK+ROxShFmCoeijtALUmIcMUPzo038ViMAZC/ikuJxGUJSiM3SLnGyf9d91IyCRe6ShRovtd24OWtsW01/ksP+zQQvm0VGhnA3PuE5cyotwREQyadHr74dvO2oStxJdR83ayKy9H+gWLKLwIuvvCZm1S3M9xGkMlDZhPBGhx3jDo7893UDbvi2LNXda5nhtfKEgpEl3jyddROyxgE2XbwPDuEPh9SwWvRvtYgD1yDyuEoWDzNGm0yQPGUaxzwrQIbRgnTg/vSzftA+DiJko909aFlncuzXNWExES6JU1BnBNYg=="
+     ]
     },
     {
      "q": "Quelle Citroën est produite à l'usine de Rennes, à l'arrêt tout février 2027 ?",
@@ -1104,9 +1187,10 @@
       "C4",
       "Berlingo"
      ],
-     "bonne": 1,
-     "explication": "C'est la C5 Aircross : sa production est suspendue du 1er au 28 février 2027.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "BNZcm0xQ4sEUivOiwshXXaeVFmRVQ2qPfMeFORw/qK7KOzyshHuY6b6inf9pO0zl5Y8lSeNo6RkFVxgyEPjtI0FcGdw1TLThnETnCuNMmedIPnUNbUv9/7wGv3K9cOjHx9hmaGLXXOnY/jQ5Zkz0TA0oVUOYNIZ4KgmNJ6IytjGlqBJUPplPtqyW9uXLqz1P3l6ji4mUpa/Y+0JKkk1hpcko73xvF7JKAqvd7QrbO8I1m/+auCo8sLxfFkHDsu3FAyrKYRE08FFu/cnHAaOOwYc36bSla5lTTH3pOfrJHx9qUvWWaI6Sqcb/Lsq9rx2+JmnenhO7P76EvgztD7NjrQ=="
+     ]
     },
     {
      "q": "De combien le marché automobile de l'UE a-t-il progressé sur onze mois en 2026 ?",
@@ -1116,9 +1200,10 @@
       "5,6 %",
       "9,8 %"
      ],
-     "bonne": 2,
-     "explication": "Il gagne 5,6 %, avec 10,41 millions d'immatriculations, grâce à l'électrique.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "hBHoYN+CgOYy1k86tkBzSJDD/ZOfQsiK7VYcw3oGyhYxumT1y+72LREIxpHW2A7AWccueZ8OIudTVA7NvzGzuFZUCmuWcBESg1BlnoBrbRUG/OP90m3evbw7wPAj0k/i8BaYKHJsiXzwovmbcHiKfcYn+Wy1fmye6uw7v10W+ktr8v3CHop8b0RfmZAeAwXQzoLMGIOXV1JvkRTOWdpiLXWPO2c0jZItt6DVKAnpIhWMfthJetvaf5ybkgc5M2r9vWmhoUYtCmMbqOXjhC3aIBVnspPOVkQ0Yhq9HBc5w6VZuNVC1DNg+grpTC90FRj9vcykU1Z6wubCs2G8DPOx6Q=="
+     ]
     }
    ]
   },
@@ -1134,9 +1219,10 @@
       "Michael Schumacher",
       "Mika Häkkinen"
      ],
-     "bonne": 2,
-     "explication": "Michael Schumacher l'a commandée en 1994 et l'a gardée jusqu'en 2003 ; la vente est prévue le 3 février 2027.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "DA/vqcMVmfyGzoy4uTbuTVa2II5s4cHMTx0a2eVeGSsOhAEnXQ5rku0QtPaXJDnC7KjNZSNBq7Xeo29pj8wMfagyLsYnHfBuh2UtnoDZefEan5pTE8ohs84dYMRx9bYvRqNSm3jiq3oCCJdshFixkgoQ/W347iqE56+7oCScF/raote5Motnex6eASCMnotP8JEE5fiFQ2VjTtF5d2EEx9yFQAgjX3SKEa/12y5Y372Gz5NzriaGJnn4UimnQgBV2fa1xbu5ue3poLsXUEAYmeJkl4IpXq4SNdyEefSTIwk+8TgCJkx4yoF/Sjx30p/dI2kj9n7XZpQStABtwIQ5Gg=="
+     ]
     },
     {
      "q": "Combien de Bugatti uniques le programme Solitaire compte-t-il à ce jour ?",
@@ -1146,9 +1232,10 @@
       "Huit",
       "Douze"
      ],
-     "bonne": 0,
-     "explication": "Il y en a trois : Brouillard, F.K.P. Hommage et Destrier.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "b/Jyx9+Yoxerlj7XK68HM9grpak+y+KyFUAkkl1cLa81kmyNC4CxzWe0NFBqrmLr0fqY+LmBkjXsk3Ju5qHLDIuncWOxWs6iFp+NHxPip5JIixdJ7B1OPDlsJSnS6cPtjYyJWB1VusPJ9DGsHJICrHoE4WXr3KDFK+Ou5abKxkn0OAchRT4yEABMEqRzErmDuqYUHo164xDbtJkbQdDPTfYSJO4oWnXwCNxWySxyjVXOkkAe9GON694zavOKz37vWsSp2y0XhGf/eEGEC2jlAMX0+ya9v/V6mbDMvT79YhZoRqYpIgF8OKmIa21Vgw11MKTp2JrAdtVwkyGHOHKM3A=="
+     ]
     },
     {
      "q": "En combien de temps le volant de la BYD Titanium 9 se range-t-il dans le tableau de bord ?",
@@ -1158,9 +1245,10 @@
       "20 secondes",
       "10 secondes"
      ],
-     "bonne": 3,
-     "explication": "Il pivote de 180° en 10 secondes, et seulement quand la voiture est à l'arrêt.",
-     "date": "2026-12-25"
+     "date": "2026-12-25",
+     "c": [
+      "sCQnk/ae2hG25lqkeA7lcO6WNqyMbHugPdD9mlW2yAy3j4FDIYkWSwP4f5SK0RxmioSLdULk54+KbeWmuTHkGwnFaXVNzCDRR2DnI1eZdzmugFlQCByKc690IUWzWKfGyLevavj05gqhRl+etUi3ew7XmpHh6ljxF8ssjTS3D/Cx7dzk6h+nFfl42z7aYebVN1iWfI7sgNDXhtM8YWY4jsL79w2AxerN3LjDncqnss86pt+MGm/w2/CRony6N+a7Xy4/KjCMOAV1LoQSjfCaHt4K9lIQIfRfWdQPmCWx+cDYFgPZsfSNF5DRiMf0S0t4LO2uNujAKAnoehwLgLDpsA=="
+     ]
     },
     {
      "q": "Quelle Ferrari le spécialiste DK Engineering convertit-il à la boîte manuelle ?",
@@ -1170,9 +1258,10 @@
       "LaFerrari",
       "F430"
      ],
-     "bonne": 1,
-     "explication": "C'est une Enzo : sa boîte robotisée laisse la place à une boîte manuelle à grille.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "fMMptKlipePB1IUB43CDp4yQ95A2M07n+sJwLulgdh+HiVqrEPfthOt8MbdNZQwqG+hN1+4a5Skq9L8rbHfTpPg1FNk2PQNAvmd5T02pLr6TIIHwgRSVmso00dZVgfshTQOQi1UwpI+F+qhW0fQMopqwyBQcyDlZcQrsPpLVhuWqdMmEr205vrl76TcR5wSSVVCrtFp4OPigjGcoRX+NoyHOpV1N6itK8cPH/r+/emVzhRbU9Lb4PGxCaLmjO9slSqzL52XVcaYiZ7WoLq6srzLq/iIJN5YbYnA4ksg791cXdoOmZ5LXT0BChZkqH5gykVBc0RJzgJkTEesUQkf5lQ=="
+     ]
     },
     {
      "q": "Combien d'exemplaires de la Koenigsegg Sadair's Spear sont prévus ?",
@@ -1182,9 +1271,10 @@
       "30",
       "125"
      ],
-     "bonne": 2,
-     "explication": "La série compte 30 exemplaires, tous déjà vendus.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "AYR3QR6+MO0JoC/OitE7D8nLVmv3szbI0QW8kO6WLem9hKMK4ZlIxFFKK5XC+rSNIHBQTsLG0m5X/uqYFRmuBV2lQAP1ZIAB+b1ayHadglxns6NL2EmiU6UUQU16GQcZ/oy5DENv6y4Im57joWFnRh7htgVn5IfZWDZ25XTh+6k3sd2DrZvedvN6TWV5mMTwwdwANs4CfctylfptGjP5OLT3JvA80OiN+W/PFdgxVUnbUsRbMQoF1myQtYlb9eDfN9xbsQTVakNmGjehzS5mYzD6X77KJnZV5oxEK5cl2Xv2FTYFqg76qVrnt6K7VeCzDBbmUNclXFxtVm2Xw3Moqw=="
+     ]
     }
    ]
   },
@@ -1200,9 +1290,10 @@
       "24 900 €",
       "27 900 €"
      ],
-     "bonne": 1,
-     "explication": "La B03 démarre à 21 900 €, avec deux finitions : Look et Design.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "jcV5WjVf/j+G+2ZTWHu4+5KemsfzlCC4/9vjIV8Thg/84I6Uam0P6N8GfPtH7mJWlgHYzOpIifWUqTcWj2Xu7ahPllFVRzOPqerlG07fDBa8XGaH/CL1QXMFBf0mSECi6xB8D4bTUqh/VcdlTVW/v4elvpbmsiQktRSdoMSKX48ET2hFunQ13BFO9u6d5qEWQJuyCbEbwkKmwWtmp26bjQBmdRpl1O8I47Z4f+cdaJSyPN3tbxRg1Vg42VF75z8UtxCh/gKz//qobtnXRvgwLubOqtkBW83eFS7QGNdWHYoirZEFvN9RvuwHKPbFrXXay7dMg3Empli58y1ZmV02Ww=="
+     ]
     },
     {
      "q": "Quelle voiture arrive en tête du classement technique des électriques de l'ADAC ?",
@@ -1212,9 +1303,10 @@
       "VW ID.3 Neo",
       "Renault Twingo E-Tech"
      ],
-     "bonne": 0,
-     "explication": "La Mercedes GLC 400 EQ obtient la note de 1,8, devant la BMW iX3 40 et la VW ID.3 Neo.",
-     "date": "2026-12-23"
+     "date": "2026-12-23",
+     "c": [
+      "naKBBHIvmPM4n0GftLicVNFylCt8x7S6Ok0pPrxDvhy37gs7wHCM6WYgRHtQ7tSSl6+a9f5OzL7NX105Y8Ggk68UAO/MEuumkvEqGXdk+a6syrqqnmTCkbxo0p5+ji0hWcqErESrUmCI1hxN8MnWOOVb+c6wjwboR/QRWfWrno69KOht+AowYZK1q7Udfbs3vXg7o52YXpJhj78HzUGu9zT3iJgz3DUDs1NstztVGB4xVo/7GuFoRpN7KY231ieFjWcIQrLS0Yy0HY2a90i5yB04KR1Rhi40q7Frd9zUrYiGHTFQxhEu49Eg2dcCClT64309in/psb3wf8ylx6hq+w=="
+     ]
     },
     {
      "q": "Quel cap de ventes MG a-t-il dépassé en Europe ?",
@@ -1224,9 +1316,10 @@
       "300 000",
       "400 000"
      ],
-     "bonne": 3,
-     "explication": "MG a dépassé les 400 000 ventes, en hausse de 29 % sur un an.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "tMzlYWE1n0JVtlYZqOPmf2+lN3VnfhxA2HPcudd2QPVfyLUpIiHMfQs2qivtr065is6CTrvqyCgac4O5l5gZ7TYqJ2UpL7fyqP33pCIG3C3DsWrvkiBfSnYkl6qP+YZh9uVcogAABSVzUFfpII/FYMhJaYB/Rwnqk1AXk9DvmkrFdGy/Wi4GPYikkeNIiY7ag4+I2O9tSF9oXHmBxx3m/jU5EqSF8wHV7lQifExfm/N+zjjFiYr6HCizWslYT0Ry5cvbbVHt2uop6e+ZiEjhngZEsHms92Pm6oEgUtdgSUkEhq8NDCbmI0IhRQH7PtOjyCDvgdyy5JPUDjjXUnD2Pw=="
+     ]
     },
     {
      "q": "En combien de temps la Denza Z Racing a-t-elle bouclé la Nordschleife du Nürburgring ?",
@@ -1236,9 +1329,10 @@
       "6 min 50,9 s",
       "7 min 02,4 s"
      ],
-     "bonne": 2,
-     "explication": "Elle a signé 6 min 50,964 s, soit 4,6 s de mieux que la Porsche Taycan Turbo GT.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "Tx91BbeLLOXfpnShncIijJALxDQQjj3ZA5ukfx6kuBN6nfUo9k9I6JvTrAo37AJXIvB/qGSaQFZXM5lkPqNhB+HT8sJS3vh+1P/7CZa1zHlG3UxwSl5T1JBvbCLHA+Jcyq31Hd2MiDYkhWN/Qcd8D0b3CPyORPolI4vCkcyGQwAIGrQXU/d88UdEAhrZcEidgLgH3bVB5YFHbRrxTnoeuqbFTrLGfRi3m6DPScphgewEllcBxRnTzTk1y0GBxhHxXqRTiwhROcpa10LuV0s4GSHBSJf0pUlYLcT7FKkfxrbtD9VrPo6PhwzBQNQS4fPQwVN9CXx/mnkErbnyeIwn/w=="
+     ]
     },
     {
      "q": "Quelle puissance développe le Mercedes-AMG GLC 53 électrique ?",
@@ -1248,9 +1342,10 @@
       "751 ch",
       "884 ch"
      ],
-     "bonne": 1,
-     "explication": "Le GLC 53 électrique développe 680 ch et passe de 0 à 100 km/h en 3,3 s.",
-     "date": "2026-12-18"
+     "date": "2026-12-18",
+     "c": [
+      "oEKHEqvFTVqwWZfWHPmmAAz+qCQ1x9s/7nq/2XXlhzKtXcMAABcOzscXcSivRndl26L0mcOCbr22+luC1U8KGqTjLlJoxdL9ugHkPwWZ9aEmzRQWCvDCsiYdQAf5yQ1qRrnheQkBm2jJ4uUC+P/uB/4YGSsy6lRG012FQ3u+HsTwRf0awwZDXMPbGhDLp/mj5dMRF4ZHXMOupEjyuvyZmj9SEHtWiGENNiBjqvdlNNxw2O0GoKex2jo0im6v/CR+w2Zp4JD6rPKBVKalikYm0UH2S/HoQdt3cyP+QXm3PvdTAla4Pn+Uo63QnrMJRXYisCVfIh2bN/XRyJ7TM2bPqQ=="
+     ]
     }
    ]
   },
@@ -1266,9 +1361,10 @@
       "1 085 ch",
       "1 200 ch"
      ],
-     "bonne": 2,
-     "explication": "La Galahad annonce 1 085 ch et sera limitée à 42 exemplaires.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "aCm3MmlEZm6JSp9kxeuV/hItDJjZi+0YQn5hoppC60eXPnAnmSLruyq2hY4Y0geoAGkSQNCMcaea4hnlk887NaUtg+Oo50+kvddTIjO6T25nGW3j4GUEgF9tJ9wZfgC1YdyIDI65FJz6KRScJFnkjknNNdPch+YR2acXMgZuucENgUxZcCXHTkXD8kjfvSzAa+2goh9VEaR9q/XSLAjnbtYRg4i7h8Cu6Bx05+XJzf0uBmbeTdKbJri3p924mmOV670lf3/HNNvNyZA37WWQkAMxqlxz5pNHFndZuWQm3Tt+NM9M3K65JPbH7g1wczH835otUkxEkT3f5e1qJ80qyA=="
+     ]
     },
     {
      "q": "Qu'est-ce qui diffuse le son dans la Bugatti Tourbillon ?",
@@ -1278,9 +1374,10 @@
       "Le volant",
       "Le pare-brise"
      ],
-     "bonne": 0,
-     "explication": "Ce sont les panneaux de carrosserie, mis en vibration par de petits excitateurs plus légers que des enceintes.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "spJzjzBb9Im6DAnsn5gqPUscb1MHpOrkJBZQyafjJAicT7Wiv7kdeVamgOtRSbW4gAufMGreJt8GfvCENSeKl/EnWsGk0KrAwhg57xldJw27FOssKb1FfTpYKGDGB787TES9P7kY3gzQYY7RKAvaTj4AvBYspmzg9OTGs7PkTZlE9r3J+STMEOTm8+PoSkCbvUz+KUGCgIfJLF11/jGK2EpfFP7lbubu8CJhP4KK0fA77jmSaDObOMjbKcqtgrXR4loLkV7kKFr8NGxqAzkk0riOUP6jiPulVWF6oUpFrHlDPQOHGu1V9Qe1zOCb+gAGpte+qZQNo+h7uZpuXtfp2A=="
+     ]
     },
     {
      "q": "Quelle part des ventes l'électrique représente-t-elle dans l'UE de janvier à novembre 2026 ?",
@@ -1290,9 +1387,10 @@
       "31,5 %",
       "24,2 %"
      ],
-     "bonne": 3,
-     "explication": "L'électrique atteint 24,2 % du marché, contre 16,9 % un an plus tôt.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "IlC/XPgfezzBH0S4temfs8G4lSzC0+SoYELk/ztqtsBT7C3/Vnb+tzQGPuIIU0bm89mIuwrKrx2y9nx+bniykMnYfAwJo8Qd3y1g4XWp9r1ZJrkfK7SzSw7I1uFUVyr1S7V/tHuuGc6pg65AAm1tB95KPgwjq7sF9HBKjDCYmHN1oRBUD+4Quwdgn7ZQXvb8QLX9m1/KKDq8kluDLRBsvG71jiv83oFtSyOECejn/5GLNmQgPMncsdce2sRAiNSnQ2vOgOKyNf7CIfR1lmcQkef4rOiBUgF0pF4ipOQ9vndu9WYgJS63t4kDQRMz/MSLkJDcy3rszhbEDOyXJpwOiA=="
+     ]
     },
     {
      "q": "En quelle année Toyota prévoit-il de lancer sa conduite assistée fondée sur l'IA ?",
@@ -1302,9 +1400,10 @@
       "2031",
       "2035"
      ],
-     "bonne": 1,
-     "explication": "Le premier déploiement est prévu en 2028, avec 15 modèles concernés d'ici 2031.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "ojMMrmX3qH5ak9AV1Rx4DqWplu2Rjo4PNO3arUybC7B8DiZOKH5GpX5bnS3WMU2NKyd/sJhT+4FeXkdtcM1Z2LukkxEBUiVQPtspfzSJTAJowteo7sOjU0nlmGpPkwVc+aOk7y12i/ZQwZb+n4srZwkk/ieXAhqj3LoqXx8YhEo3lu9CA8xwzOUyUgXLxUhwHXFA+IeUP1wFraQ2lkOG6EK0lecePvllYgyv6c0+QkPFBawJHJ25EJUvN9PfdRSVXoDRaMJVIKCcLyqROgUajPaOgPfIpUF8yRo2vZvKCAAiiefvWiqZui6zy/OJyrbVzLkiivLwD6GuUY3paOziiw=="
+     ]
     },
     {
      "q": "Qui dirige désormais le design de Citroën et DS ?",
@@ -1314,9 +1413,10 @@
       "Sandeep Bhambra",
       "Pierre Leclercq"
      ],
-     "bonne": 2,
-     "explication": "Sandeep Bhambra prend la tête du design de Citroën et DS, alors que Thierry Métroz quitte Stellantis après 16 ans.",
-     "date": "2026-12-24"
+     "date": "2026-12-24",
+     "c": [
+      "Phy+3MNmmN/xQ1ZG9gCz/nIUgtClLpEzBjNEjFBrloznhZeaAJQanxGV0mpTauXmTvcKyhwLGq2UsgF6gqtQ39HqkPjIVxyI5n0NJBc1zCrtM/W6cPfXkpCACuYgb5Uoei7vHxEd0YDR9XELjId6RNfts6L5yOmy5vKLnpBNsIvo2YF+RRlTuplUMf2OBy4fN3Tonx6W8YZBonfmxH4VfVo3WWTxByKerbduwURsxpxDVevrsz0574gXMmp18L6R0wg2m1rmMZ6YOlQvt6QgGflpFsUY9mnC+r88ia4DoXxGCmH60US4DWy9fSGksrimA5rEtpe/z9SXaaEhH7/AeQ=="
+     ]
     }
    ]
   },
@@ -1332,9 +1432,10 @@
       "Valeo",
       "Rimac"
      ],
-     "bonne": 1,
-     "explication": "Horse Powertrain, la coentreprise de Renault et Geely, prévoit de le produire en 2028.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "qdUvjhUREebqCM6LHr7YHmMWbO76xckBG8lcdiFqWMGYtWFI5e+e7Awpmc48ObZ4rGul3jY13KNw870SLlzWKcCK7jkvbBFUYV0MnuYq2TzZmpBcTQx0jPKBXt49r30zVSL+hAN4Z4wqP/3Bl+CqVBPhRmJC9lRAxHh3dtJAdCgETBqKlH1rzUOsnTjrntjGl620jUaBlnkx2s1Iq0iNo1gei70eky7cWQa9c0EW6XZbnPBBX0Vp3g5cbHm+L8dAGARqoawxR9VQr9NB7YtVTbnMVxeiwFZE+Kvh9tTB2EuahEI4RJqeK4Z8kh3kKzQXe4HnpENuXS08+ARqew19hw=="
+     ]
     },
     {
      "q": "Combien de salariés emploie environ la filière de la distribution auto en France ?",
@@ -1344,9 +1445,10 @@
       "120 000",
       "170 000"
      ],
-     "bonne": 3,
-     "explication": "Environ 170 000 salariés, alors que Mobilians redoute des faillites en chaîne en 2027.",
-     "date": "2026-12-20"
+     "date": "2026-12-20",
+     "c": [
+      "pOFhyG+kCtvNwGXBqJKl5z9iZkR6k1iHau7JEX6YGGAK4FMWqeF+D9SIe7sScA/Gb8CjqsA6TjKYxdTIC0nEdzSrreWAdJIu9jBHVZ4DUph8ymlv5Vsz+zetTaaeM8w9RHjBC0Rsf9TYOuZgzA2zUfU1H1f+uVjakRJT3Omxwhb9asfjdK/sqxGZSYmn5fDHnTPFxcFHaliQ9LgEvAShAIENCDbshSUahxtIS3Rk0S+TudZDQf4/XI93tSntCXhuZSf0mTsi6pypVlAL5MzRd8q1RrFF4OduUjPCT04KHDPC6ueAgBqqwLsWCYz7dRmUfjgOucJ8WNRL5sLEsSbXxg=="
+     ]
     },
     {
      "q": "Combien d'exemplaires de la Lamborghini Revuelto SV sont prévus ?",
@@ -1356,9 +1458,10 @@
       "350",
       "2 500"
      ],
-     "bonne": 0,
-     "explication": "1 963 exemplaires, avec de premières livraisons au premier trimestre 2027.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "DAQgdj4kVfCmetvVAs5sUeDFNzR6KWrUGvagc2fjEewLZm0MWufTki2Z8GRZqXj/8hTI+OgMnMBDrTlmg+0875npvUooRUREtPcdaLS9kFi0BJvP6WtT5zE7fyPHweNTsHAgjrOvkktLjrJvBgL7fKJubDUzE76hvCQD2mW0uka8MEbyRmEbOmvmzwLooHpUk5HKNLr2mPs1OY/KrVglu6nRwVno8OWYJdJS20UHk8Smvsvmo6rHWIp3EG30YkB7bMhn8KsfhBLaukKdfAfPoNGTzgYRzqRJnwXAuQom+yibWiPMqx5rqIZOv6xtaX+WsweejsGrK5reTWwwfvyDQQ=="
+     ]
     },
     {
      "q": "Quelle application permet de réserver les robotaxis de Motional à Las Vegas ?",
@@ -1368,9 +1471,10 @@
       "Uber",
       "Waymo"
      ],
-     "bonne": 2,
-     "explication": "Uber : les Hyundai Ioniq 5 y roulent sans personne au volant.",
-     "date": "2026-12-18"
+     "date": "2026-12-18",
+     "c": [
+      "ISiQuUbYzjZSfIr68dfSpM3IlLxMbLk0SxYvLujSQ6ivaZE0zp+zwycuDDdx0YAqlth1mNIY5Rb1/OtepddknWh7oHMpXiqy7i8uMPZbgR4pT75UR0kpkfqL3yqCDzMfbnSNwRo1u6OQidaEfP8+rGri2+zhVzMJldnJkI6r0t+1tg5M90nHSZu1Mb/qSTwXW18Wf1oHrv2dEACGIRpluTPVQjCeHaZtMplKozXhFQJl1MHX9rSOEMllm91mzVAtHTHp9fGLw836cyLRjPv1tiX0e9WpGdAMftMbxuB6cwkM8nL7XU/syxyeHkNzLgoZYPTS1MfnHU7RRy2gsg6Umg=="
+     ]
     },
     {
      "q": "Combien d'étoiles la Renault Twingo électrique a-t-elle obtenues à l'Euro NCAP ?",
@@ -1380,9 +1484,10 @@
       "4 étoiles",
       "5 étoiles"
      ],
-     "bonne": 1,
-     "explication": "2 étoiles sur 5, surtout parce qu'elle se limite aux aides à la conduite obligatoires.",
-     "date": "2026-12-17"
+     "date": "2026-12-17",
+     "c": [
+      "bBVWQv3apn4Dug0EqVJvnIYwZqle0Yvj0+Se+UxQ8FItzg8l8NDBOs/s0PxiAJuuq6WpZ7MOX8DApl6/+3OJStpvlPgd4a+4Q8zkcj4VSNgrOLJZM5+ZhUdWjv53nwYOOw9c9Uca/WyPLhILfP8ltarOKb2WG0FM7LHZDA26Z9Emef7FAAewNqPhVkThwuz1n0p7sPf1P0Pu6j1MFuRTj6Medhspe1uJtrW9XoxM3MIz44o++LYBGETSYf+wHfbpaNRu3XmPx2TiMRC9zpLu2BT8fFeN6lhENfp9YfxC3TKA6tHwtgZGoriFtdx1Zhk3IuNl+nK9h84pYWove382FA=="
+     ]
     }
    ]
   },
@@ -1398,9 +1503,10 @@
       "80 ans",
       "90 ans"
      ],
-     "bonne": 2,
-     "explication": "Ses 80 ans : le logo spécial montre le cheval cabré à côté d'un « 80 », avec la mention « Since 1947 ».",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "RILnAgdy/VnxGC9NoiPKI2YeBztcgWIh1FSL8sHB28+066m/ru+IiMa1L14QoCCzWe/cEZWdBUYg2+G6grhiJF9F/R8NM5YyXYfkfKeDsxWqzfjan9+WdE+ND2ToCb3+KQpXjsDuDMJhfRwvz1Oy0Sy8qgmT0WoW2xWGzYWIM9/VD09Ku3ZwkelaJE0tlW/istRK7j5NwW0vS/+JVU+cnEN8Y9pGNTOjcqlRnICtMISVMNBI4wj4hOLcjI2Drz9OgSdFHCF8upsvMpH54G9yTPW/u7rMktbNSmtur6FyYKDwbU5P4VR4xi3O8mY/JuVZfL+shiJJk0yAU3beeEV7mQ=="
+     ]
     },
     {
      "q": "Quelle voiture a été élue préférée des Français aux Automobile Awards 2026 ?",
@@ -1410,9 +1516,10 @@
       "Renault Twingo",
       "DS N°8"
      ],
-     "bonne": 0,
-     "explication": "L'Alpine A390, fabriquée à Dieppe, succède à la Renault 5 Turbo 3E.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "SrkPxZlf3x3ISyOUCu70A6DCMwgs+VIB8MLXCannV5hW+st8mnfJEYSjtrM1P/l4cN+0NVfEVuxMLZNYybw3GRRsUnQnQWR6GjWFYjgaPba2DS15qFhBib+rpVMd2Tvao4useOQ7HzvJf1iSEPHOsNd7rs0mzhnlCjtNuUErQOkzZof2hKw7etxkTmH7IsvaSQsRITOR5ESdYDG5kpaqMNkBrAo2qdVEr2a/oZYbDzSX0j2t6VQn+qSPV9KLD6gKIZfPWukBymwCQhbzAaLdAZdbFyBqlrdbEnqasj5cwqsHluCndAOpH1dfUi+mdnP0cT+s5AOp4h7IFPtobCyNSg=="
+     ]
     },
     {
      "q": "De quelle couleur est le Lamborghini Revuelto filmé à Monaco ?",
@@ -1422,9 +1529,10 @@
       "Bleu ciel",
       "Rose pâle"
      ],
-     "bonne": 3,
-     "explication": "Il est rose pâle, avec des étriers de frein roses.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "NHt4uzAh42pRXqJ4yzIMcH9CY4CKuL0TdhNVFngtbag2Gj7e99M9AiTy2T4UHJTOHmAktRm4iFh0xFuePTo2UTV7ofZJLSOopcjMLM8b7cMHruKuR1c/Yr9IKwL+WZKtjxqa004pRFuYXmiXhNt47wle93TMotwWzxLqOwzUJjrRqt/G6/WQv50059jlL5OCdn2AaUdTSbjhmJ17dtDsrdtIu42q2zXwCGeimgqLi3keENmry5ps+mD1UmukKCW8JRJiTO0hxdj63UONxo6PzM9J2P4PWSOinTq9Pe3rfceg34cBTFqSjmhbJhP8iYN+sNFTU5yiQZBG5SUK3CMdNw=="
+     ]
     },
     {
      "q": "Dans quelle région d'Espagne MG va-t-il construire une usine ?",
@@ -1434,9 +1542,10 @@
       "Andalousie",
       "Aragon"
      ],
-     "bonne": 1,
-     "explication": "En Galice, pour 200 millions d'euros, avec une production prévue en 2028.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "S1o6bXNeL0SKs2wuoG/6wyjDrtVAfGCNl/Kj3qWPXNTPFW/LduWfezBd459gpc0tSFKdlel8F40A8f9KjLwaBiY4362htpHn9zig5Iga/8KwNWLOV5hRbzhjAHjzb1/1jHheAGa/EWcizcdxTUxa23K1lTLjlesuKIXkBPSto6bmnp5zWzPFqXrDmdh1PWNjNdEr3HM7bAq4gRCoGbGJIaPvfPkxqplwQeIGGU79YvwldkrP+li0IxPDtxKhb1PAG8zc2cm+o93VxrQdWyMuCzvAvaCufWN4IbxCI8sD5jgSzQ6PM4KCVEYaRIyUlRAoh1dqFBdpQfNsTtaXAOvsUQ=="
+     ]
     },
     {
      "q": "Quelle capacité annuelle BMW vise-t-il pour son usine de Debrecen ?",
@@ -1446,9 +1555,10 @@
       "150 000 véhicules",
       "300 000 véhicules"
      ],
-     "bonne": 2,
-     "explication": "Environ 150 000 véhicules par an, dans une usine qui tourne 24 h/24 avec trois équipes.",
-     "date": "2026-12-22"
+     "date": "2026-12-22",
+     "c": [
+      "oAak5tTo+4I9XKFxdd1mKsaCtUfWAZmVpQ/hyhOncQbivTkzXhKap1WPps2EIb2umuu7BqwtDGKgM7On20B5EnyCCF/0NH1KocfL3Et/6KW9lvpfi0HKct/76Oczz4dEeF8+YNYCtxpS/nUo9hj4Rdaj0PSMdYNbLW80pqhFrjsEqx1K2EOJXimwu+YlFhSFxwptDeYrr93SezlRAX5SCBUAZy5JTV3beRUMFCKFsAcjLQI0IH+XTV0aSIs0DQziBydDQMpPKGSOwIqbnVoMkQmNuPi1IqZRJ7LUFlV5W4XgAShqwUGRFvFzouTuJLFcaQjvnmCWPtfuWsubfwUEYQ=="
+     ]
     }
    ]
   },
@@ -1464,9 +1574,10 @@
       "250",
       "500"
      ],
-     "bonne": 2,
-     "explication": "Les 250 exemplaires sont vendus, avec une première livraison visée au deuxième trimestre 2027.",
-     "date": "2026-12-20"
+     "date": "2026-12-20",
+     "c": [
+      "YXKepADJeHpgtFomwBvDi8YrZG6KQEwi/84fFlmZk3s7P9iAO9OBqZYXAEuz2FWBKl0lTFcLcwOoAKqCp/zv8q/kLENruQnnZFamgSdYIn7h4C2XPI6lZZNcg1NIbPKT0nv1jgv20yAuLH+oaHxg677OUT66W56FR8cUqf/j7M8JtM1xdl4QNc+ulu1PFAnV83NiIQqN3FBDqq8qtP5TNnn8VrLoXFULZnCjyEBgqmS0f4SrEAUm2vqJmtj7G8PWWG8VOpEEFHCF8sLjW5jc0UCK9WbayXPghnYiOAsZU+g7c3eG8wcd+zKigs8MFzlUraj1SZkIEgTfuzNMh9yj3w=="
+     ]
     },
     {
      "q": "Quel est le prix de la Hyundai Ioniq 6 N essayée par L'argus ?",
@@ -1476,9 +1587,10 @@
       "92 000 €",
       "105 000 €"
      ],
-     "bonne": 0,
-     "explication": "79 000 €, pour 609 ch et un 0 à 100 km/h en 3,4 s.",
-     "date": "2026-12-20"
+     "date": "2026-12-20",
+     "c": [
+      "XwYpZqMqb6E4cUCA3s/innCRWh2b4SGSJZFbEZQj3eguLwMc0U+1SY4tcFgwfGcxkA7AK+HcE8O3rXNpdE/vgSXYNpdAUI6fusO77kTQPFZcylkjTKVweJl4opDbejWNa0K39zzEcyzz6/v73Vjnvx5v13o+gR3a8X/yg2UG8NzeBRkhsxyH1XuNLGFtUwbWgN3/ZPuoINDANOx6Co/YMxeh+uo4Pan3w26AburnHCVRdz0m16lDVtNwsCLe3yK1iGZXctJ0Vl2JM1MTlY9laX6CPNy3b5KKGoYBLfyjteJS8zUCRQrJtLTtUhTfYcnl/WRNERHr5LtCcYUR1QFNQQ=="
+     ]
     },
     {
      "q": "À quelle date le gouvernement italien a-t-il convoqué Stellantis à Rome ?",
@@ -1488,9 +1600,10 @@
       "5 février",
       "19 février"
      ],
-     "bonne": 1,
-     "explication": "Le 22 janvier, pour obtenir des garanties sur l'investissement, la production et l'emploi.",
-     "date": "2026-12-20"
+     "date": "2026-12-20",
+     "c": [
+      "XJD9McOVAcsOIRE9ELJJjCdMAXp64fnirl9ukIJOoEStvF/mWgJkFaKhNiuRihS2hxD9Ny3KmgN6s3crgyq6Wh3k5kH7N2fXgZ3ZTxbTDxKJK1yXjSu1Al5QCb70oRKK0JYxXYhm7UbdozVPE3zvqqYAsEWSDCTj3nfOvAWzzsz8krwLw3U8lyOcF1mz560WkSwAC+CzNCfjWqTE9okBFwrs42GpcJYxdl+/vAphdU7R942FWHbTyOvyOycPdEa8E/8BiDEWfY+3TnPJx28CeZMm2yOIAtUu+k+cyWYP8sfKgDHsMJI3roSdLD8X+jN41nTCR+Ns0hcYa+s8cAfU5w=="
+     ]
     },
     {
      "q": "Quelle puissance de pointe vise la station « Flash Charging » de BYD près d'Oslo ?",
@@ -1500,9 +1613,10 @@
       "1 000 kW",
       "1 500 kW"
      ],
-     "bonne": 3,
-     "explication": "Jusqu'à 1 500 kW, avec 10 à 70 % en 5 minutes annoncé.",
-     "date": "2026-12-16"
+     "date": "2026-12-16",
+     "c": [
+      "V2KNVDXkqQ78CYMH6/PSQcmUjxQz+JEQCSyfjtxu5hM0coneORlG2b9PuR5SlRmDIiO066rzi69mTkHxFuydwq6nh/Zm7OxBckcVMPOIbZ/fDz+VfXcxzvJEh+WPXsm7xW0UPafZ1ZAgrPp17lXbUv68Q3toyX7zlwVMlu9PyhCStUUSOlU0qWl2A5nVJj1AmjykScdcRP9YXgLGYycwLD9aM5yO/dClKfxM/JnFgcuSUVvCeMwMBwSY7brPIVXeBVZS9VV8e8D6zV4pvXFZWAHu6iBJqoGWkk3MBmw2FYL6MsWZiocDsnSaO+TXSFmkwd50jGMekZtQYVHpqFbR8A=="
+     ]
     },
     {
      "q": "Dans quelle usine BMW a-t-il construit ses 100 000 premiers iX3 ?",
@@ -1512,9 +1626,10 @@
       "Debrecen",
       "Spartanburg"
      ],
-     "bonne": 2,
-     "explication": "À Debrecen, en Hongrie, moins d'un an après le début de la série.",
-     "date": "2026-12-17"
+     "date": "2026-12-17",
+     "c": [
+      "pCqD0BY8ghrWbKZVAC/CYxX9zK5fsM+02Sa8afuM0iyIkp7svhZtnH94OoppJ6GWmmSvfGreUu+0h5YEc2OvlTspdEU8mET5aKX9LwVPpkfV7Ia1PdLB2SW6Z/LW7QWHjtcHqU1Sn6r1TEWFparmKLoNU5nGPUFjMkUI0kyg9btXkSSQwHuSxzuaphx781wXhkG7XwlZN6HKXC1g6ApdH0cXsmu+NIevAqlrX77ka83A4dxOPSVk9eAw7eZ/9ch/G8pO00v1BR0KLFLd9Imb+c7yqu8qQa0gLnnxGkVqNJUV/zghAiDXgY43TeMuT5WgvRCL5yQNAhu98Q1Xb5HOtQ=="
+     ]
     }
    ]
   },
@@ -1530,9 +1645,10 @@
       "1 500 ch",
       "1 800 ch"
      ],
-     "bonne": 0,
-     "explication": "1 625 ch à l'E85, contre 1 300 ch à l'essence, pour une série de 30 exemplaires.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "U/v/8znU32a9m8FFCuoO1fYZAqembGTU8S8qx13iOSzgBfkdOpb373Ue49pfBBfMWjrlh4s1npUDrEj0vVLrGKo3B+krX1gUQ7Mr16tGQLeWu+NB4GscVwFByeHdqmpHaH9M7qoPkpSlUlx+PQlfgnYljOs+0RAeb+aEMSYEbdpW1iM6cQiPmQiv0oPkO8LHnNi61OwcP6eHYnmcuhDYkv7PNORgJrJDc3Wad9h+rQfZLlA0qA8/7abgd1bZN5Qb20VoLE1WT2cZJ8CgPyg8BPEGWFik7Q9CYmu7LPQ6WyD7iisDlWFnSrRHJZVWAGW9E/yJ/NepQWNIn0aQ4Y9VLg=="
+     ]
     },
     {
      "q": "Quelle marque a pris à Porsche le record des électriques de série au Nürburgring ?",
@@ -1542,9 +1658,10 @@
       "Denza",
       "Nio"
      ],
-     "bonne": 2,
-     "explication": "Denza (groupe BYD), avec sa Z Racing en 6 min 50,964 s, 4,6 s de mieux que la Taycan Turbo GT.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "VEgSXT5F/rcHguvmqFVtXdWbXSs1svRTN2pTBHkdNs1fOUSVGyDO8Mt22g/mZG4VNI+U2PCeRTaGUebbvOqSlpkXTHZo1VFhAAcfD662yw60BR7U0R2yA9/7lB7OaejNpFm/vPw2X5Ibhu/+Xlt6AU0p9cKvr5h7hYFS8FPyEANHRVr0Mh9S2Bx6NKrH/qlbCdxGmetuAkwG3XXLoOLNMfbwFGwFTvEVWGfyywxNvkh6nu5kxwwHhujGuZrNT2Q44+TRlQfm1bzyRQblsJhVtO3h+jgeFj20qE10bSefCYXT4xjohYdD80Gniu1a+bVApWCuZ3UDmYFXQCtVKYYJUQ=="
+     ]
     },
     {
      "q": "Quelle part de l'usine de Gand Volvo garde-t-il après l'accord avec Geely ?",
@@ -1554,9 +1671,10 @@
       "40 %",
       "51 %"
      ],
-     "bonne": 1,
-     "explication": "Volvo garde 25 % de l'usine belge et en vend 75 % à une coentreprise avec Geely.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "sxSKPFrA14gDPSYSUgjBxN2poFNHl2MwWJu0hGg9di8ECllmzE5tsH83Rw79Mm/FZNf/4gFpHzsw+pZOSjg18zksLG+3gXTj7prg78Vw2jZ7k0r8qLEkyxNweQOOYDRPWbO6cNuzlklBD1LjH3FGJAqb358iRGZt5yT4wDC7HP2YLRKqHWnCyjMg1/fB2dTJxzap6sawxOi5HPGUAgJmQWAkvBr4n0jHM+3cvMkhN6BjMefbS0j66f3EcDioE/JmJVzxaXduUF0IsaJbda+kPWTRrv+rtdHPSqZgcMyfoL4h3D1CltY9ZzDCfdKqGGEOiR6m0mugcIL2L54+QEMSSA=="
+     ]
     },
     {
      "q": "Jusqu'à combien par an l'offre de recharge bidirectionnelle de Renault et Tohmo promet-elle d'économiser ?",
@@ -1566,9 +1684,10 @@
       "90 €",
       "120 €"
      ],
-     "bonne": 3,
-     "explication": "Jusqu'à 120 € par an, pour les copropriétés éligibles en France.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "isgiJE3qmBJmYk4FGHwhKnuXSpnJloZrqxCQcI1QwVwaSofm3FlZrEGLAl/vGd0xiEEj0DPP1cLlwzSb7duA+Vqso3M1oSLGUIFwEDtdDR41lBy6NCarqhttlnX419UBn8Bj8QW7u4FDM47GkhGtP2mKRQc7bgHVcXrGVubXa/2p6JHPZyp7csV3Yd3cxSkxo9MEWNENl/m80ImbBHMvW2lP8OtcpVHi9VUn1yBhbRud/kxA9T4z3Txx9t+Apw1v06S9w2l5RSZqhlvvZeYDZHn0V1Z5e8fcbl1eMuM20c8bU35NoWQ2VxzABUIFZbzpMK5GL/wm0dksVHyGYWoqpA=="
+     ]
     },
     {
      "q": "Quelle puissance annonce Mansory pour sa Revuelto « Initiate » noir et or ?",
@@ -1578,9 +1697,10 @@
       "1 100 hp",
       "1 200 hp"
      ],
-     "bonne": 1,
-     "explication": "1 055 hp, contre 1 001 hp pour une Revuelto d'origine.",
-     "date": "2026-12-21"
+     "date": "2026-12-21",
+     "c": [
+      "MQcoxCCVxFsxjleBrEtbObYoD8+jByS+tul1lvJ4hDwYaXzqB/B+ER7UaG/ST/vld6QaV9BQQZ7C8fIIS6xgwNesdl3rLEVZ6EJu7Xi2uF2eRQlfoq7txREBwMXcLYwI27e6pfCn4Gl69wKgCjk37qpyrjWt7V1XC/9XhxLpO8EzRx5eruo/JnNvVJ3eMskqQVmYGaVpPtxtp4t56lAZ2arCcmj/mDJVOQzF4PfvsEWMKzqm/jBN4zaB0gaqxrZ8m3SDWwJuoHCXoWKkTpi/yKL+Ynw3UseyYuWH2z0g1P0oJeKlHxVUTTH8tyQTEA1j5p41uZUPaFl4OtzRRYuDSQ=="
+     ]
     }
    ]
   },
@@ -1596,9 +1716,10 @@
       "27 826",
       "78 260"
      ],
-     "bonne": 2,
-     "explication": "27 826 Air, à cause d'un goujon trop long sur le module d'airbag.",
-     "date": "2026-12-18"
+     "date": "2026-12-18",
+     "c": [
+      "YCs8v+5LOTqKz55HeOEhB2AAfuoRc6zILTBP6CvMEaYZ1960pnlhAMfRltC/oE91++5vRStrQ3+OEuqtVdWlqxGlVJQBVjRSyTKVBHE7LCsvOCxIdOkMrUwVVGATGn+5vamMKW10SfMLHcxLjC+nE2GxOaZgDqdbDtHhhLFazsqMxJxxGRFIs2AGGi71c130FSoSGXocOHY2OuQG5MHYRywKYkJS1hFQw/ZGjYia2kgBXdaF3G6HmrIn2AjODomdVAn9rGWZpRn4fXk1o4i27AX3sjMLZ5Jj/77wMLLfMUN4ZrCRLH9/VscMcpho6uvv9VRFx/A9M/ViYvxXQClgSA=="
+     ]
     },
     {
      "q": "Selon le vote du Parlement européen, la baisse de CO2 exigée en 2035 passerait de 100 % à combien ?",
@@ -1608,9 +1729,10 @@
       "90 %",
       "95 %"
      ],
-     "bonne": 3,
-     "explication": "95 %, adopté par 363 voix pour et 189 contre.",
-     "date": "2026-12-16"
+     "date": "2026-12-16",
+     "c": [
+      "gglRRUkToHNBECi10gPgpjT+nAqZDX0ygorqHfSAxpymvdK9LsY2AhKKyy7Tf9ksl0aLEhuHSWX8g3fsXNOyKxa7BoQ5zwJ0d2vP/NIs1IvzEMqw92wzClsbABUg7f9ctRyJI+/cOPERZY9VH4spnQ8vy0C4uykr3xxfIj9B93gFM0o6AsxZY2ahgWoXqyze5S1k/9WCKzFiXOmpWMRndgz3mlfcn/LvhqEdeVtGTrNbyLwpwp1BqCEvVro1sGIweaNYHaNcHWJAUrSWN68KoNJkL6FhBWsM7/4vIhtBJYUfAlrwit/K5qXrXcZsLdXVQICI+hZF0DRl1xNBbjKKkg=="
+     ]
     },
     {
      "q": "Quel prix demande-t-on pour la Bugatti Mistral unique signée Mansory ?",
@@ -1620,9 +1742,10 @@
       "15 millions $",
       "20 millions $"
      ],
-     "bonne": 2,
-     "explication": "15 millions de dollars, contre 9,25 millions pour un Mistral d'origine.",
-     "date": "2026-12-15"
+     "date": "2026-12-15",
+     "c": [
+      "juqnflt9If4YsHn0PDaj/W0qk4lC7PaV6U7F+YRCHCGmfR4iOUb99btDeGgon0FL7JjGmvkUO5f/51CqpUidm8o6MNUQIylcCXvK6abqKcgim4I8CwSd7Ph6j20+7aYWSEygyP6ZWs5oC7ZWhgtMOKSkM4vLO16C8quH0S7US/U/lv9RpBFzuelaa+utErUck6nB7rgqjgbK2bpqvY9BKXeEgHUPU7EglyNoJ2BNEyryMv+0q92soxvCOol9kT8qJKFQ7s/XTmUBrnLWGhyiMmKK+G3Yflrch/quo+Jzh68wl6DMmbSF7K6RJkjtzJQ9nkfdX/czxltFAegMR0B3vA=="
+     ]
     },
     {
      "q": "Quelle voiture gagne jusqu'à 141 km en préchauffant branchée par grand froid ?",
@@ -1632,9 +1755,10 @@
       "Dacia Spring",
       "Renault Mégane E-Tech"
      ],
-     "bonne": 1,
-     "explication": "La Mercedes EQE 350+, lors de mesures Green NCAP à -7 °C.",
-     "date": "2026-12-14"
+     "date": "2026-12-14",
+     "c": [
+      "IjMv/35ef+2xSkZtKudNYwCZgJfztdRJDepdP08UlLa1wkiPSWdpjILWCaAxELOSmD1aBc4kkBCiEBXtZD7sPXpdanhqscDNHsugbo47cFE9vJaYqJir2P6Dm3LLcRg0SR6gyl3RBRDKspp78CicFERVMsx9sS3WMHxngB8CmlXsj4Q/mM6VC0F1CY9fYD1wRPFKH4t/UQlCh1LgW5UNeW388pNNvW+uy4kfpvRFNIn2UQWtjd1kH86NDgER66mO/j/e7UOPfAafccSI+MkjYDg+a/wTgqV+ifxbTc4yT4/QNxn6zYpUraCY70eu+42UxiP5Hnzx3VmNfAtAjQRINA=="
+     ]
     },
     {
      "q": "À partir de quel seuil démarre le malus CO2 au 1er janvier 2027 ?",
@@ -1644,9 +1768,10 @@
       "113 g/km",
       "118 g/km"
      ],
-     "bonne": 0,
-     "explication": "103 g/km, contre 108 g/km auparavant.",
-     "date": "2026-12-13"
+     "date": "2026-12-13",
+     "c": [
+      "HVrwt/zYkiIp8/qaOmOYtQAf6PAdm4/RMN8JBaILSE7uccLuyaWhkrDSOfwaUDXE/9n4+PhWwQr5GiN/df16+JzalArNNYrkUAwoLwOruBKIlFLSOW1htUSTiFc/TCu1UAsKosuGF3d6LHO8f76TtYSEb4FL2Bi+SBdOi5Bp1p/o7aTjUiEoKhR2LfQarpJe+YrFSrnPTiLrNK7tA/+uoVqT2rTrrPxcP/Xd/gkRr31FlSts8OeBcUu8pxr75kUmKRIJVlORmOZ6G+HP9AcuRgPFdIt+Bikn71ldQkrDBcXnfmgkiQQbMvsVLJ5jf+zmha2qnLXt2okogeIINR59Fg=="
+     ]
     }
    ]
   },
@@ -1662,9 +1787,10 @@
       "110",
       "190"
      ],
-     "bonne": 1,
-     "explication": "71 exemplaires seulement, sur les 190 prévus au départ.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "KFMXDxpIgsl3yiMdQzV/fT98Cv/8/23JEfTGPwW2KzKMpYTETzJ7AIDjTVV7JhOIGqfSQz3KIRX5sm2jKeHS+AABCRY0WhZb2zEz1m0OLZ35HgLhp0p3GKIwF6bCvNQpzQRppT6bpSIwcwH9dBCH3YS/XaSnHvFhOZTCLQlPdlDhXbGcTmMlGvD88goD//zt7gJLLKKO+UxI9gYtPN9Z70WYQMnQtOAz99jRxtq8JSYEyrCtw8dNUGHjt4ggV0+bkK+H9srC533Y1C4uCjAj0aS2R3NgX11OIXGUgKYSPtR7N0vo/bRaQ+ceuAKwD1ApayKduN1mSPBy2w67Uf2TJw=="
+     ]
     },
     {
      "q": "Quelle puissance développe la Lamborghini Revuelto SV ?",
@@ -1674,9 +1800,10 @@
       "1 050 ch",
       "1 100 ch"
      ],
-     "bonne": 2,
-     "explication": "1 050 ch, avec un 0 à 100 km/h en 2,4 s.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "ULbwrET+FKVPU0TYy44p527RPnluUFFnmUe7UHH1Q51J6NCG1AELm46rv0Lg1rKtPReDr4i/ZxXE5nMRkIJjQNHJpIqX8LGpirSKfXw7A7SUpdMyS7NVENU0/bSi+8UUnWtFGQrZL4YnEEMdYlpcVipO7tBL7Qug3ZnNZW+EfXQXYLKXL60iuzfURAXvb5353A9BM3h4KFwCrlqaqQc0CW2I9m+OZakwjQAkNycKk0AKw7hTIVF3Fw9zbE/PPe2piceWbBYoJaFdHmulXjcnubjkzPkfVRm43fOx4xMDWydbd/iAiP5aEHafS+wkWPN+iN/nUYdoguDW/6YOWQtY+w=="
+     ]
     },
     {
      "q": "Qu'est-ce que la Polestar 5 remplace par une caméra ?",
@@ -1686,9 +1813,10 @@
       "Les feux arrière",
       "La lunette arrière"
      ],
-     "bonne": 3,
-     "explication": "La lunette arrière, remplacée par une caméra et un rétroviseur numérique de 8,9 pouces.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "gM7D/310KNkgj14E2QpjTJhfBEER120lbrHmWKY+xGV8s2d6vhFY/nleR690IAc8Z8tOrdwL5IZ5AGjAbFg0+z9AWLufnyz3cBMDKlndRfQc/BBJzq3cfmxb8Mh3OAewYHGRK2cAFYs/0zSbWratSfwGX7kRz8WqsrKjrMrLB975HBV06cQ9i1cyI50wOrFaXceF0c3T3QMb5avJ2TBhAKT55SKNcpEm7PjKu9IePDSn5BepMIs8s5w5s4kp+573E3N1d5J9VakSUsatldWE7FTK+uQGt4J3UGv3LMh3C1loDIirVrUrChlNd/pj8Uerks4kO5OIRd6rAOqqXF+VKw=="
+     ]
     },
     {
      "q": "À quel modèle le BYD Ti7 ressemblerait-il trop, selon la justice néerlandaise ?",
@@ -1698,9 +1826,10 @@
       "Mercedes Classe G",
       "Toyota Land Cruiser"
      ],
-     "bonne": 0,
-     "explication": "Le Land Rover Defender : le Ti7 est interdit dans l'UE depuis novembre.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "Vtuelhi5+vOGXdPLUE3SLF4/U1JYS4slynguGXe+BUtHKi6WvvGEQDbfBKG3Swks4hdVEXq9VJJC4vReUgwDJI6celM+6ghQqqge3G14OiiV8k2JlRWB13MKsKl5twJOyzZH9zpoeh/2XLPK9M5QVkhpDjFB0SoFoSjuPIeoIqQQ/JMyTgyH1PbZ31Wtl1CMZzicQFSAbMqdaNX1DIPiTtlxmXf+vZ4N7rCeYop+sUOkL9vBk2Vm3W9RDIHtCjEnrf3IFydFVO0E5JJ0CU8anWLNMHVHmbXUMUXvbWRpmOGTPjizlQof9ongRqnOUSs8uZA0KRyUG6bddXniPDmyGw=="
+     ]
     },
     {
      "q": "Quelle autonomie annonce la Polestar 5 ?",
@@ -1710,9 +1839,10 @@
       "720 km",
       "784 km"
      ],
-     "bonne": 1,
-     "explication": "678 km, avec une batterie de 112 kWh.",
-     "date": "2026-12-19"
+     "date": "2026-12-19",
+     "c": [
+      "MABLw4pz/REYsD8cN1wlVBOfDB2+Q3jlXYW8R1ekRcEkpNs7t9UvN8wJmIBEqmc6YIBpwaeRwcixIWJuRl5/ExoL8IHM2R7OLS5Hn7ngE61zWYtzy1uypapRG1z5wfAVEOkvg2c1+Sl6mR2GXwjlPCc34oOHdfS/BlfeoJqJjXFhBAqTZalTH38ztyCC8r8o+4u1dsbYu1rED8AotdQ2QCAoGa2C91R0TqP7fLNbhXAHmWcuX+4E8cOISBUfmfh6mb3VjhoWix4I2kaaNtOcwJ79D81aqI9rMaoJlioAWfs3wZxUswdv6unMNo2F6+M0F3ld0r1XOUA0xqFPDi1hQg=="
+     ]
     }
    ]
   },
@@ -1728,9 +1858,10 @@
       "900 ch",
       "1 000 ch"
      ],
-     "bonne": 2,
-     "explication": "900 ch, et seulement 25 exemplaires dans le monde.",
-     "date": "2026-12-15"
+     "date": "2026-12-15",
+     "c": [
+      "PwVZkdbHo0l+1rqoBuEW9gMDEwINFj3sH/Nel2KNfvUsC3zViHIfZD3EISFleWKi6a8VLM24ta/rR4zTldxjhShCFi5N7WCoFuEw0EaGOsCHdC1yBIGGV6tT1V5424QX2xQ8E+T0XM6mDsuIOetpwCWtc6eUVA/11WVHOP+oFtWB5VRwOqItO2O9pDNUmtLls+MDgUSU6KkvRcQsVikmLz2ch1YXgANrC2jl3x2Vhwleh74wbkRc5y+/n48WpoUD6viNPixlgrZxmdKv1VvPbDBgp8FajVF1ERn5kujIBNpCIfS4Ud5pa7sWIartU05lFbFHxcffjV/oUlWFeHspUA=="
+     ]
     },
     {
      "q": "Combien de Lamborghini Temerario sont concernées par le rappel annoncé le 16 décembre ?",
@@ -1740,9 +1871,10 @@
       "147",
       "470"
      ],
-     "bonne": 1,
-     "explication": "47 Temerario, à cause d'un risque de fuite de carburant.",
-     "date": "2026-12-16"
+     "date": "2026-12-16",
+     "c": [
+      "sELOqoGtpShZTR23WglzCdpQX6ygSpRo31uYgYWIrs2pJ1kqk5yvSv8+PCGxDf67hRYzt2zSIHLNUVKgrKDh1n66XMdGQR7BfEYSDHWWoFz3K97P4kfOlnsYAib4ZL+SKJ40WLMAJRA7/LdbA5EiP4r28jdw9tcdQa6fyiz9KmrYlhASDP/KN3wROFwpXefjFIb8CBVQIIbsKOA9eU5ssyr365MufNeozhTBC2rFooMoqNNXfOZxFSiZWNozboAY48QpTBhxofIhyUpqaINE4Z1pLKRdbzIzJVYyY8CPHrn3ABxSZFCFrs0gWns/Ar9kGGTT0QCchQyVXnqJFKP+gA=="
+     ]
     },
     {
      "q": "Quand la première BMW M3 électrique sera-t-elle dévoilée ?",
@@ -1752,9 +1884,10 @@
       "Le 14 février",
       "Au printemps"
      ],
-     "bonne": 1,
-     "explication": "Le 6 janvier 2027, au salon CES de Las Vegas.",
-     "date": "2026-12-15"
+     "date": "2026-12-15",
+     "c": [
+      "LM58JM7LgErO65D//gXli9j8obR74xPj4OLkvV1R4gxMNyCopCAHdasoJY3VBV6mH12C9MVq7B/0mVAHgSejDiwV0Od36bNXf9QB/dwosmir0NKsae/sPn+oyoF41dqaLgBnIRRf1O8SZLNOSY8aNsG5eL1pQWyvz3Uv52nRJuk80svtkAYxaaIIQ1oS3jy+RF4Bc3BfLnQOAYZqWRjA22MFyLxncIzZy9Ybay5iCW9bxTcZwEWEGlQbsB7autE34GNx5P5ZBSx538OW5q55iPhYx6LjzvoMsWU1Bc5YZP+NQGHchYPr2ovBMbEfJN4EXwTzCNw1QYJ4IxE1mlUt8g=="
+     ]
     },
     {
      "q": "Quelle note la Dacia Striker a-t-elle obtenue au crash-test Euro NCAP ?",
@@ -1764,9 +1897,10 @@
       "4 étoiles",
       "5 étoiles"
      ],
-     "bonne": 1,
-     "explication": "3 étoiles seulement, surtout à cause d'aides à la conduite manquantes.",
-     "date": "2026-12-16"
+     "date": "2026-12-16",
+     "c": [
+      "H/SRGEY/QPb8eBepw+vUocQ0avEWYc7+/grHKg3o4LZfz2QLWBt2pfP2KHoEpZe8Igaj6WZ6qIrjF6LoYUdtDtP70B0FeQ9P4R9bvNPJxdWvfc1uoHYdQHuShA0eGyV6Q+uC7Bo7eTiQTLWrtRbmQKV5qh9EOZJtoNDNtv/I058t39BZ1d1umC9E6DVbgH9dGSBlPEYmw/2aYRvhZOvy7Mx6roV94ufgEjwMbuDravSF0ZX9T86gkYE4xLHZ1vH9AFTRNrnlkgfy9e0Vgrk4SIOyTSXs3XnakH6JMDuh2hObanWz+BrLhKq2/TB0HPOVbt92vGt+274xfc7S0s7fMA=="
+     ]
     },
     {
      "q": "Quelle boîte de vitesses la nouvelle Nissan Skyline propose-t-elle encore ?",
@@ -1776,9 +1910,10 @@
       "Une boîte à 2 rapports",
       "Une boîte séquentielle de course"
      ],
-     "bonne": 0,
-     "explication": "Une manuelle à 6 rapports, en plus d'une automatique à 9 rapports.",
-     "date": "2026-12-15"
+     "date": "2026-12-15",
+     "c": [
+      "qkPrFtTT8MyxcrjeYJ5UW/8ANeJqghxw41nnzxrZLKVzRSCThg/Lgvu/cjRp1sOPClj4MsmTI/wa+Nof7bGIJ+84qJe3jpwT0WTL8GbXuzEM8rRr+rIddF56UhNuQx+Tx99IzjwVq/wFxQe8GjT4ITMMhrRH8h35uSBshe0RZzyMv+npUuvjpUDZjadCk7DRouB4CVawDMSQGON2eHAXc+n/MvcH1ZSzAvt84iKwOX1rfsjL2cyvHFhw5hNRWliNOexDOtiyAfFoURDy0GbDmSOWwlCFITqbzwZlrgLoGjp4fnNWWiYP/Rnp49okJu9V+rKfg8fJV85Gf8rYLaTQ3g=="
+     ]
     }
    ]
   }
