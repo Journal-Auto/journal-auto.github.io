@@ -171,6 +171,8 @@ header{align-items:center}
 .rep .ok{border-color:#00806A;background:color-mix(in srgb,#00806A 16%,var(--panel));color:var(--fg)}
 .rep .ko{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--panel))}
 .expl{margin:10px 0 0;color:var(--muted)}
+.rep button.att{opacity:.6;outline:2px dashed var(--accent)}.score .mieux{flex-basis:100%;font-weight:700}.score .mieux:empty{display:none}
+.qz-wa{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#25D366;color:#0B2E17!important;font-weight:700;text-decoration:none}
 .score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:6px solid var(--accent);padding:16px 20px}.score b{color:var(--accent)}
 .score b{font:italic 800 2.6rem/1 var(--f-display)}
 .score button:not(.btn-share){all:unset;cursor:pointer;text-decoration:underline;font-weight:600;margin-left:auto}
@@ -643,6 +645,16 @@ let QUIZ=[];
 const qKey=id=>'ja-quiz-'+(user||'invite')+'-'+id;
 const qzJour=()=>{const d=parisJour(),sem=q=>q.id.length===10?1:0;return QUIZ.filter(q=>q.id.slice(0,10)===d).sort((a,b)=>sem(a)-sem(b)||a.id.localeCompare(b.id))};
 const qzFini=q=>Object.keys(LS.get(qKey(q.id),{})).length===q.questions.length;
+// Quiz protégé : les bonnes réponses sont chiffrées dans quiz.json. Le serveur donne la réponse au moment où tu réponds ;
+// on la garde ici (ja-qzsol-<quiz>) pour réafficher le quiz, même hors connexion.
+const solK=id=>'ja-qzsol-'+id;
+function qzSolutions(){for(const Q of QUIZ){const S=LS.get(solK(Q.id),null);Q.questions.forEach((x,i)=>{if(x.bonne==null&&S&&S[i]){x.bonne=S[i].b;x.explication=S[i].e}})}
+ try{const lim=new Date(Date.now()-12*864e5).toISOString().slice(0,10);for(let k=localStorage.length-1;k>=0;k--){const c=localStorage.key(k);if(c&&c.startsWith('ja-qzsol-')&&c.slice(9,19)<lim)localStorage.removeItem(c)}}catch{}}
+const qzGrille=(Q,R)=>Q.questions.map((x,i)=>R[i]===x.bonne?'🟩':'🟥').join('');
+function qzMieux(Q,pts){const el=document.querySelector(`.qz-bloc[data-qid="${Q.id}"] .mieux`);if(!el)return;const M=LS.get('ja-mieux',{}),m=M[Q.id];
+ const aff=v=>{if(v&&v.joueurs>=3&&v.mieux!=null)el.textContent=v.mieux>=50?`Tu fais mieux que ${v.mieux} % des joueurs.`:`${v.joueurs} joueurs ont fait ce quiz.`};
+ if(m&&Date.now()-m.t<6e5){aff(m);return}
+ fetch(CLT+'/mieux?quiz='+encodeURIComponent(Q.id)+'&score='+pts,{cache:'no-store'}).then(r=>r.json()).then(v=>{v.t=Date.now();const M=LS.get('ja-mieux',{});M[Q.id]=v;for(const k in M)if(Date.now()-M[k].t>864e6)delete M[k];LS.set('ja-mieux',M);aff(v)}).catch(()=>{})}
 function quiz(){
  trophees();
  const J=qzJour();
@@ -651,15 +663,23 @@ function quiz(){
  let html='',ouvert=true;
  J.forEach((Q,n)=>{if(!ouvert)return;const R=LS.get(qKey(Q.id),{}),fini=qzFini(Q),pts=Q.questions.filter((x,i)=>R[i]===x.bonne).length;
   const num=J.length>1&&Q.id.length>10?' · n°'+(n+1):'';
-  html+=`<div class="qz-bloc" data-qid="${e(Q.id)}"><h3 class="sec-t">${e(Q.titre)}${num&&!/n°/.test(Q.titre)?num:''}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span></div>`:''}
+  html+=`<div class="qz-bloc" data-qid="${e(Q.id)}"><h3 class="sec-t">${e(Q.titre)}${num&&!/n°/.test(Q.titre)?num:''}</h3>${fini?`<div class="score"><b>${pts}/${Q.questions.length}</b><span>${mots[Math.round(pts/Q.questions.length*5)]}</span><span class="mieux"></span><a class="qz-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`🏁 ${Q.titre} : ${pts}/${Q.questions.length}\n${qzGrille(Q,R)}\nTu fais mieux ? https://journal-auto.github.io/#quiz`)}">Envoyer sur WhatsApp</a></div>`:''}
   <div class="qz">${Q.questions.map((x,i)=>{const r=R[i];const rep=r!=null;return `<div class="qq"><h4><span class="num">${i+1}.</span>${e(x.q)}</h4><div class="rep">${x.choix.map((c,k)=>`<button data-qi="${i}" data-qc="${k}" data-qid="${e(Q.id)}" ${rep?'disabled':''} class="${rep&&k===x.bonne?'ok':rep&&k===r?'ko':''}">${e(c)}</button>`).join('')}</div>${rep?`<p class="expl">${r===x.bonne?'✓ Bonne réponse. ':'✗ Raté. '}${e(x.explication)}${/^\d{4}-\d\d-\d\d$/.test(x.date||'')?` <a href="editions/${e(x.date)}.html">Lire l'article →</a>`:''}</p>`:''}</div>`}).join('')}</div></div>`;
   if(!fini){ouvert=false;if(n<J.length-1)html+=`<p class="vide">🔒 ${J[n+1].id.length===10?'Le quiz de la semaine':'Le quiz n°'+(n+2)} s'ouvre quand tu as fini celui-ci.</p>`}});
  if(ouvert)html+='<p class="vide">C\'est tout pour aujourd\'hui. Nouveaux quiz demain matin !</p>';
  $('qz-box').innerHTML=html;
+ for(const Q of J){if(qzFini(Q)){const R=LS.get(qKey(Q.id),{});qzMieux(Q,Q.questions.filter((x,i)=>R[i]===x.bonne).length)}}
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qi]');if(!b||!b.dataset.qid)return;
- const Q=QUIZ.find(q=>q.id===b.dataset.qid);if(!Q||Q.id.slice(0,10)!==parisJour())return;const R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;R[b.dataset.qi]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();
- if(qzFini(Q)){if(LS.get('ja-pseudo',''))document.querySelector(`.qz-bloc[data-qid="${Q.id}"] .score`)?.scrollIntoView({behavior:'smooth',block:'center'});else{classement().then(()=>$('clt').scrollIntoView({behavior:'smooth',block:'start'}))}envoyerScores()}});
+ const Q=QUIZ.find(q=>q.id===b.dataset.qid);if(!Q||Q.id.slice(0,10)!==parisJour())return;const R=LS.get(qKey(Q.id),{});if(R[b.dataset.qi]!=null)return;
+ const i=+b.dataset.qi,x=Q.questions[i];
+ if(Array.isArray(x.c)&&x.bonne==null){if(b.closest('.rep').dataset.att)return;const rep=b.closest('.rep');rep.dataset.att=1;rep.querySelectorAll('button').forEach(y=>y.disabled=true);b.classList.add('att');
+  post('/reponse',{joueur:idJ(),quiz:Q.id,i,choix:+b.dataset.qc}).then(r=>{if(!Number.isInteger(r.bonne))throw 0;const S=LS.get(solK(Q.id),{});S[i]={b:r.bonne,e:r.explication};LS.set(solK(Q.id),S);x.bonne=r.bonne;x.explication=r.explication;
+   const R=LS.get(qKey(Q.id),{});R[i]=Number.isInteger(r.choix)?r.choix:+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();qzApres(Q)})
+  .catch(()=>{delete rep.dataset.att;rep.querySelectorAll('button').forEach(y=>y.disabled=false);b.classList.remove('att');if(!rep.nextElementSibling||!rep.nextElementSibling.classList.contains('expl'))rep.insertAdjacentHTML('afterend','<p class="expl">Pas de connexion : réessaie dans un instant.</p>')});return}
+ R[i]=+b.dataset.qc;LS.set(qKey(Q.id),R);quiz();qzApres(Q)});
+function qzApres(Q){
+ if(qzFini(Q)){if(LS.get('ja-pseudo',''))document.querySelector(`.qz-bloc[data-qid="${Q.id}"] .score`)?.scrollIntoView({behavior:'smooth',block:'center'});else{classement().then(()=>$('clt').scrollIntoView({behavior:'smooth',block:'start'}))}envoyerScores()}}
 
 var SHARE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const CLT='https://journal-auto-classement.mon-journal.workers.dev';
@@ -670,7 +690,7 @@ const post=(u,d)=>fetch(CLT+u,{method:'POST',headers:{'Content-Type':'applicatio
 let cltMsg='',cltEdit=false;
 async function envoyerScores(){if(!LS.get('ja-pseudo',''))return;const env=LS.get('ja-envoyes',{});
  for(const Q of QUIZ){if(env[Q.id])continue;const R=LS.get(qKey(Q.id),{});if(Object.keys(R).length!==Q.questions.length)continue;
-  try{const r=await post('/score',{joueur:idJ(),quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}}catch{}}
+  try{const r=await post('/score',{joueur:idJ(),quiz:Q.id,reponses:Q.questions.map((x,i)=>R[i])});if(r.ok||/ancien|inconnu/.test(r.erreur||'')){env[Q.id]=1;LS.set('ja-envoyes',env)}if(r.ok&&r.joueurs!=null){const M=LS.get('ja-mieux',{});M[Q.id]={mieux:r.mieux,joueurs:r.joueurs,t:Date.now()};LS.set('ja-mieux',M);qzMieux(Q,r.score)}}catch{}}
  classement()}
 async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('ja-pseudo','');
  let d=null;try{d=await fetch(CLT+'/top'+(joueur?'?joueur='+joueur:''),{cache:'no-store'}).then(r=>r.json())}catch{}
@@ -685,7 +705,7 @@ async function classement(){const box=$('clt'),sb=$('sem-clt');const ps=LS.get('
 document.addEventListener('submit',async ev=>{if(!ev.target.classList.contains('clt-f'))return;ev.preventDefault();const p=ev.target.querySelector('.clt-p').value.trim();
  try{const r=await post('/pseudo',{joueur:idJ(),pseudo:p});if(r.ok){LS.set('ja-pseudo',r.pseudo);ntLie();cltMsg='';cltEdit=false;$('qui').textContent='· Bonjour '+r.pseudo;envoyerScores()}else{cltMsg=r.erreur||'Erreur';classement()}}catch{cltMsg='Pas de connexion.';classement()}});
 document.addEventListener('click',ev=>{if(ev.target.id!=='clt-chg')return;cltEdit=true;cltMsg='';classement()});
-fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
+fetch('quiz.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{QUIZ=(Array.isArray(j.quiz)?j.quiz:[]).filter(q=>Array.isArray(q.questions)).sort((a,b)=>b.id.localeCompare(a.id));qzSolutions();if(location.hash==='#quiz')quiz();envoyerScores();classement()}).catch(()=>{});
 const TH=['auto','dark','light'],THL={auto:'◐ Auto',dark:'☾ Sombre',light:'☀ Clair'};
 function theme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;
  const c=t==='dark'?'#1b1d21':t==='light'?'#E9EBEE':null;$('tc1').content=c||'#E9EBEE';$('tc2').content=c||'#1b1d21';LS.set('ja-theme',t)}
@@ -889,7 +909,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('sp-ov').hidde
 $('nt-quiz').addEventListener('change',ev=>{ev.stopPropagation();LS.set('ja-notif-quiz',ev.target.checked);ntLie();ntMsg(ev.target.checked?(joueur?'Tu seras prévenu si quelqu\'un te double.':'Choisis un pseudo dans Quiz pour recevoir cette alerte.'):'Alerte du quiz coupée.')});
 ntLie();ntSujets();
 // Mon compte sur un autre appareil : les données sont chiffrées avec le code dans le navigateur ; le serveur ne voit ni le code ni les données.
-const TR_SANS=/^ja-(notif|visite|vu$|acces|sponsor-c|pluie)/;
+const TR_SANS=/^ja-(notif|visite|vu$|acces|sponsor-c|pluie|mieux)/;
 const trAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const trB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),trBin=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function trCles(code){const E=new TextEncoder(),id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',E.encode('journal-auto-id:'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('');

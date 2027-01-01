@@ -15,6 +15,28 @@ const PAGES = ["journal", "semaine", "agenda", "fiches", "favoris", "quiz"];
 const TYPES = ["sujet", "duel", "erreur", "autre"];
 const joueurOk = j => typeof j === "string" && /^[a-f0-9]{32}$/.test(j);
 async function quizzes() { const r = await fetch(SITE + "/quiz.json", { cf: { cacheTtl: 120, cacheEverything: true } }); if (!r.ok) throw new Error("quiz"); const j = await r.json(); return Array.isArray(j.quiz) ? j.quiz : []; }
+// Quiz protégé : dans quiz.json, la bonne réponse et l'explication sont chiffrées (champ « c », RSA-OAEP, clé publique dans tools/quiz_cle.json).
+// Seul le Worker a la clé privée (créée par lui, gardée dans D1 table config). Il révèle une réponse quand on répond, garde ce premier choix
+// (table reponses, avec l'identifiant tiré au hasard de l'appareil, effacé après 10 jours) et compte le score à partir de ces choix.
+async function cleQuiz(env) {
+  let r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'quiz_rsa'").first();
+  if (!r) { const k = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+    const priv = await crypto.subtle.exportKey("jwk", k.privateKey), pub = await crypto.subtle.exportKey("jwk", k.publicKey);
+    await env.DB.prepare("INSERT OR IGNORE INTO config (cle, valeur) VALUES ('quiz_rsa', ?)").bind(JSON.stringify({ priv, pub: { kty: "RSA", n: pub.n, e: pub.e } })).run();
+    r = await env.DB.prepare("SELECT valeur FROM config WHERE cle = 'quiz_rsa'").first(); }
+  return JSON.parse(r.valeur);
+}
+let CLE_Q = null; const SOL = new Map();
+async function solution(env, qid, i, x) {
+  if (!x || typeof x !== "object") return null;
+  if (!Array.isArray(x.c)) return Number.isInteger(x.bonne) ? { b: x.bonne, e: String(x.explication || "") } : null;
+  const k = qid + "#" + i; if (SOL.has(k)) return SOL.get(k);
+  if (!CLE_Q) CLE_Q = await crypto.subtle.importKey("jwk", (await cleQuiz(env)).priv, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+  const parts = []; for (const c of x.c) parts.push(new Uint8Array(await crypto.subtle.decrypt({ name: "RSA-OAEP" }, CLE_Q, Uint8Array.from(atob(c), ch => ch.charCodeAt(0)))));
+  const tout = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { tout.set(p, o); o += p.length; }
+  const v = JSON.parse(new TextDecoder().decode(tout)); const sol = { b: Number(v.b), e: String(v.e || "") }; SOL.set(k, sol); return sol;
+}
+const T_REP = "CREATE TABLE IF NOT EXISTS reponses (joueur TEXT NOT NULL, quiz TEXT NOT NULL, i INTEGER NOT NULL, choix INTEGER NOT NULL, cree INTEGER NOT NULL, PRIMARY KEY (joueur, quiz, i))";
 // Accès éditeur (page de stats) : identifiant et mot de passe gardés en secrets du Worker (ADMIN_USER, ADMIN_PASS).
 async function acces(req, env) {
   const jour = parisDate();
@@ -75,6 +97,7 @@ async function messageDuJour() {
 }
 const slugS = t => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "page";
 async function envoiDuMatin(env) {
+  try { await env.DB.prepare(T_REP).run(); await env.DB.prepare("DELETE FROM reponses WHERE cree < ?").bind(Date.now() - 10 * 864e5).run(); } catch (e) {}
   const deja = await env.DB.prepare("SELECT n FROM stats WHERE jour = ? AND cle = 'notif-envoi'").bind(parisDate()).first();
   if (deja) return;
   const msg = await messageDuJour(); if (!msg) return;
@@ -132,6 +155,24 @@ export default {
         await env.DB.prepare("INSERT INTO joueurs (joueur, pseudo, cree) VALUES (?, ?, ?) ON CONFLICT(joueur) DO UPDATE SET pseudo = excluded.pseudo").bind(b.joueur, p, Date.now()).run();
         return json(req, { ok: true, pseudo: p });
       }
+      if (req.method === "GET" && u.pathname === "/quiz-cle") return json(req, (await cleQuiz(env)).pub);
+      if (req.method === "POST" && u.pathname === "/reponse") {
+        const b = await req.json().catch(() => ({})); const i = Number(b.i), ch = Number(b.choix);
+        if (!joueurOk(b.joueur) || typeof b.quiz !== "string" || !Number.isInteger(i) || !Number.isInteger(ch) || ch < 0 || ch > 9) return json(req, { erreur: "requête" }, 400);
+        const Q = (await quizzes()).find(q => q.id === b.quiz); const x = Q && Array.isArray(Q.questions) ? Q.questions[i] : null;
+        if (!x) return json(req, { erreur: "quiz inconnu" }, 404);
+        if (Q.id.slice(0, 10) !== parisDate()) { const sol = await solution(env, Q.id, i, x); return json(req, { bonne: sol.b, explication: sol.e, choix: ch, ancien: true }); }
+        await env.DB.prepare(T_REP).run();
+        await env.DB.prepare("INSERT OR IGNORE INTO reponses (joueur, quiz, i, choix, cree) VALUES (?, ?, ?, ?, ?)").bind(b.joueur, Q.id, i, ch, Date.now()).run();
+        const g = await env.DB.prepare("SELECT choix FROM reponses WHERE joueur = ? AND quiz = ? AND i = ?").bind(b.joueur, Q.id, i).first();
+        const sol = await solution(env, Q.id, i, x); return json(req, { bonne: sol.b, explication: sol.e, choix: g ? g.choix : ch });
+      }
+      if (req.method === "GET" && u.pathname === "/mieux") {
+        const q = String(u.searchParams.get("quiz") || "").slice(0, 20), sc = Number(u.searchParams.get("score"));
+        if (!Number.isFinite(sc)) return json(req, { erreur: "requête" }, 400);
+        const r = await env.DB.prepare("SELECT SUM(CASE WHEN score < ? THEN 1 ELSE 0 END) AS moins, COUNT(*) AS n FROM scores WHERE quiz = ?").bind(sc, q).first();
+        return json(req, { mieux: r && r.n ? Math.round(100 * r.moins / r.n) : null, joueurs: r ? r.n : 0 });
+      }
       if (req.method === "POST" && u.pathname === "/score") {
         const b = await req.json();
         if (!joueurOk(b.joueur) || typeof b.quiz !== "string" || !Array.isArray(b.reponses)) return json(req, { erreur: "requête" }, 400);
@@ -142,11 +183,14 @@ export default {
         const age = (Date.parse(parisDate()) - Date.parse(Q.id.slice(0, 10))) / 864e5;
         if (!(age >= 0 && age <= 7)) return json(req, { erreur: "Ce quiz est trop ancien pour le classement." }, 400);
         const total = Q.questions.length; let score = 0;
-        Q.questions.forEach((q, i) => { if (Number(b.reponses[i]) === q.bonne) score++; });
+        const chiffre = Q.questions.some(q => Array.isArray(q.c));
+        let gardes = {}; if (chiffre) { await env.DB.prepare(T_REP).run(); for (const x of (await env.DB.prepare("SELECT i, choix FROM reponses WHERE joueur = ? AND quiz = ?").bind(b.joueur, Q.id).all()).results) gardes[x.i] = x.choix; }
+        for (let i = 0; i < total; i++) { const sol = await solution(env, Q.id, i, Q.questions[i]); const ch = chiffre ? gardes[i] : Number(b.reponses[i]); if (sol && ch === sol.b) score++; }
         const avant = await podium(env);
         const r = await env.DB.prepare("INSERT OR IGNORE INTO scores (joueur, quiz, semaine, score, total, cree) VALUES (?, ?, ?, ?, ?, ?)").bind(b.joueur, Q.id, semaine(), score, total, Date.now()).run();
         if (r.meta.changes > 0 && score > 0 && ctx) ctx.waitUntil(doublage(env, avant, b.joueur).catch(() => {}));
-        return json(req, { ok: true, score, total, deja: r.meta.changes === 0 });
+        const rang = await env.DB.prepare("SELECT SUM(CASE WHEN score < ? THEN 1 ELSE 0 END) AS moins, COUNT(*) AS n FROM scores WHERE quiz = ? AND joueur != ?").bind(score, Q.id, b.joueur).first();
+        return json(req, { ok: true, score, total, deja: r.meta.changes === 0, mieux: rang && rang.n ? Math.round(100 * rang.moins / rang.n) : null, joueurs: rang ? rang.n : 0 });
       }
       if (req.method === "POST" && u.pathname === "/hit") {
         const b = await req.json().catch(() => ({})); const jour = parisDate();

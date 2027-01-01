@@ -427,6 +427,7 @@ for t in data.get("suivi") or []:
 const S=g();if(k in S&&S[k]<b.dataset.d){{S[k]=b.dataset.d;localStorage.setItem('ja-suivis',JSON.stringify(S))}}m();
 b.addEventListener('click',()=>{{const S=g();if(k in S)delete S[k];else S[k]=b.dataset.d;try{{localStorage.setItem('ja-suivis',JSON.stringify(S))}}catch(_){{}}m()}})}})()</script>
 <p class="muted">Suivre un sujet le met en tête de la page d'accueil et te signale ses nouvelles étapes. Si tu as activé les notifications, la notification du matin te le dira aussi.</p>
+{'<p><a class="cta" href="../malus.html">🧮 Calculer le malus 2027 d&#x27;une voiture</a></p>' if 'malus' in sl else ''}
 <div class="box"><h2>La chronologie</h2><ul class="l">{chrono}</ul></div>
 {f'<div class="box"><h2>Les articles</h2><ul class="l">{art}</ul></div>' if art else ''}
 <a class="cta" href="../">Lire le journal du jour</a> <a class="cta" href="./">Tous les sujets suivis</a>"""
@@ -448,7 +449,7 @@ pages["sujets/"] = max([m["maj"] for m in man_s.values()] or [""])
 # ---------------------------------------------------------------- sitemap.xml
 dern = dates[0] if dates else ""
 pages[""] = max([dern, maj_h])
-for p in ("mentions-legales.html", "confidentialite.html", "contact.html", "corrections.html", "rappels.html", "ces.html"):
+for p in ("mentions-legales.html", "confidentialite.html", "contact.html", "corrections.html", "rappels.html", "ces.html", "malus.html"):
     if os.path.exists(os.path.join(SITE, p)):
         pages[p] = ""
 ordre = sorted(pages, key=lambda p: (p != "", not p.endswith("/"), p))

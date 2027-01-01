@@ -22,7 +22,7 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 <h1>Confidentialité</h1>
 <p class="muted">Dernière mise à jour : 1er janvier 2027</p>
 <div class="box">
-<p>En bref : le Journal auto n'a <b>pas de compte, pas de cookies et pas de pistage</b>. Il peut afficher une annonce marquée « Publicité », sans aucun pistage publicitaire (voir plus bas). Il ne demande ni nom de famille, ni e-mail, ni numéro de téléphone. Seules six choses envoient des informations : le classement du quiz, le duel du jour, le formulaire de contact et les notifications, si tu choisis de les utiliser, un compteur de visites anonyme et le compteur de l'annonce « Publicité » (voir plus bas).</p>
+<p>En bref : le Journal auto n'a <b>pas de compte, pas de cookies et pas de pistage</b>. Il peut afficher une annonce marquée « Publicité », sans aucun pistage publicitaire (voir plus bas). Il ne demande ni nom de famille, ni e-mail, ni numéro de téléphone. Seules six choses envoient des informations : le quiz et son classement, le duel du jour, le formulaire de contact et les notifications, si tu choisis de les utiliser, un compteur de visites anonyme et le compteur de l'annonce « Publicité » (voir plus bas).</p>
 
 <h2>Ce qui reste dans ton appareil</h2>
 <p>Pour se souvenir de tes réglages, le site utilise le stockage local de ton navigateur (« localStorage »). Ces informations restent dans ton téléphone ou ton ordinateur et ne sont envoyées à personne (sauf ton pseudo, tes scores et ton vote si tu participes au classement ou au duel, voir plus bas) :</p>
@@ -32,7 +32,7 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 <li>ton pseudo du classement (s'il y en a un) ;</li>
 <li>les articles mis en favori ou déjà lus, et si le mode « 1 news » ou les notifications sont activés ;</li>
 <li>tes scores, tes séries et tes trophées du quiz (ils ne sont envoyés à personne) ;</li>
-<li>un identifiant tiré au hasard pour ton appareil. Il n'est pas créé quand tu ouvres le site : il n'apparaît qu'à ton premier score, ton premier pseudo, ton premier vote du duel ou ton premier message, et ne sert qu'à ça.</li>
+<li>un identifiant tiré au hasard pour ton appareil. Il n'est pas créé quand tu ouvres le site : il n'apparaît qu'à ta première réponse au quiz, ton premier pseudo, ton premier vote du duel ou ton premier message, et ne sert qu'à ça.</li>
 </ul>
 <p>Ce stockage sert uniquement à faire marcher ce que tu as demandé : il ne demande donc pas de bandeau « cookies ». Pour tout effacer, supprime les données du site dans les réglages de ton navigateur.</p>
 <p>Le code de sauvegarde (s'il est proposé) est fabriqué dans ton appareil avec ces mêmes réglages. Il n'est envoyé nulle part : c'est toi qui le copies et le gardes.</p>
@@ -44,6 +44,9 @@ a{color:var(--accent)} .muted{color:var(--muted);font-size:14px}
 <li>si ton appareil a déjà l'identifiant tiré au hasard (voir plus haut), il est envoyé avec la date au serveur du classement chez Cloudflare, pour compter combien de fois l'annonce t'a été montrée aujourd'hui, y compris sur un appareil que tu as relié. Ce compteur ne garde que le nombre et la date, pas d'adresse IP, et il ne sert à rien d'autre ;</li>
 <li>le lien de l'annonce mène au site de l'annonceur, qui a ses propres règles. Le Journal auto ne lui transmet rien.</li>
 </ul>
+
+<h2>Réponses au quiz</h2>
+<p>Pour que personne ne puisse lire les bonnes réponses à l'avance, elles sont chiffrées et c'est le serveur qui te les donne quand tu réponds. Pour chaque question, il garde ton premier choix avec l'identifiant tiré au hasard de ton appareil et la date, chez Cloudflare. Ça sert seulement à compter ton score et à t'empêcher de changer de réponse. Ces réponses sont effacées au bout de 10 jours. Pas de nom, pas d'e-mail, pas d'adresse IP. Le serveur calcule aussi « Tu fais mieux que … % des joueurs » à partir des scores du classement, sans montrer qui a fait quoi.</p>
 
 <h2>Classement du quiz</h2>
 <p>Seulement si tu participes au classement :</p>
