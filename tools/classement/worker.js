@@ -197,7 +197,7 @@ export default {
         const rang = await env.DB.prepare("SELECT SUM(CASE WHEN score < ? THEN 1 ELSE 0 END) AS moins, COUNT(*) AS n FROM scores WHERE quiz = ? AND joueur != ?").bind(score, Q.id, b.joueur).first();
         return json(req, { ok: true, score, total, deja: r.meta.changes === 0, mieux: rang && rang.n ? Math.round(100 * rang.moins / rang.n) : null, joueurs: rang ? rang.n : 0 });
       }
-      if (req.method === "POST" && u.pathname === "/hit") {
+      if (req.method === "POST" && (u.pathname === "/hit" || u.pathname === "/ouvre")) { // « /ouvre » : même compteur, adresse que les bloqueurs de pub ne coupent pas
         const b = await req.json().catch(() => ({})); const jour = parisDate();
         const page = PAGES.includes(b.page) ? b.page : "journal"; const app = b.appareil === "mobile" || b.appareil === "tablette" ? b.appareil : "ordi";
         const cles = ["vues", "page:" + page]; if (b.nouveau === true) cles.push("visiteurs", "app:" + app);

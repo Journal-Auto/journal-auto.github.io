@@ -826,7 +826,7 @@ function compter(k){if(location.hostname!=='journal-auto.github.io'||k===dejaCom
  let nouveau=false;const j=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());try{if(localStorage.getItem('ja-vu')!==j){localStorage.setItem('ja-vu',j);nouveau=true}}catch{}
  // Provenance : une fois par jour et par appareil, avec sa propre date (ja-vu-src), pour compter aussi les appareils déjà venus avant l'ajout de ce compteur.
  let srcNouv=false;try{if(localStorage.getItem('ja-vu-src')!==j){localStorage.setItem('ja-vu-src',j);srcNouv=true}}catch{}
- fetch(CLT+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,source:srcNouv?provenance():undefined,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
+ fetch(CLT+'/ouvre',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:k,nouveau,source:srcNouv?provenance():undefined,appareil:(/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Android/.test(navigator.userAgent)&&!/Mobile/.test(navigator.userAgent)))?'tablette':matchMedia('(pointer:coarse)').matches?'mobile':'ordi'}),keepalive:true}).catch(()=>{})}
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});
 $('q').addEventListener('input',()=>{jours();if($('q').value.trim().length>=2){recherche();return}const L=liste();if(L[0]&&!L.some(x=>x.date===sel))sel=L[0].date;edition()});
 document.addEventListener('click',ev=>{
