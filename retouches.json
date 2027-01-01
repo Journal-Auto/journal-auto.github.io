@@ -1,11 +1,33 @@
 {
  "_note": "Corrections qui doivent rester même quand l'édition du matin réécrit data.json. Appliquées par le site (index.html) et par tools/seo.py. Fiches : clé = « marque|modèle ».",
  "fiches": {
-  "Aston Martin|Valhalla": {"puissance": "1 079 ch"},
-  "Bugatti|W16 Mistral Royale (Sur Mesure, pièce unique)": {"puissance": "1 600 ch"},
-  "Mercedes-AMG (restomod HWA)|Hammer par HWA": {"puissance": "800 ch (789 hp)"}
+  "Aston Martin|Valhalla": {
+   "puissance": "1 079 ch"
+  },
+  "Bugatti|W16 Mistral Royale (Sur Mesure, pièce unique)": {
+   "puissance": "1 600 ch"
+  },
+  "Mercedes-AMG (restomod HWA)|Hammer par HWA": {
+   "puissance": "800 ch (789 hp)"
+  }
  },
  "suivi": [
-  {"sujet": "HWA AMG Hammer (restomod 789 ch)", "nouveau_sujet": "HWA AMG Hammer (restomod 800 ch)", "de": "789 ch", "vers": "800 ch (789 hp)"}
- ]
+  {
+   "sujet": "HWA AMG Hammer (restomod 789 ch)",
+   "nouveau_sujet": "HWA AMG Hammer (restomod 800 ch)",
+   "de": "789 ch",
+   "vers": "800 ch (789 hp)"
+  }
+ ],
+ "une": {
+  "date": "2027-01-01",
+  "titre": "Malus 2027 : 3 119 € pour une voiture à 140 g/km",
+  "texte": "Le nouveau barème s'applique depuis ce matin. Le malus commence à 103 g/km de CO2, il passe de 2 205 € à 3 119 € à 140 g/km et peut monter jusqu'à 90 000 € dès 190 g/km. Si tu commandes une voiture thermique, vérifie son taux de CO2 avant de signer.",
+  "lien": "sujets/malus-ecologique-2027.html"
+ },
+ "editions": {
+  "2027-01-01": {
+   "titre": "Malus 2027 : 3 119 € à 140 g/km dès aujourd'hui, la Denza Z bat un record"
+  }
+ }
 }

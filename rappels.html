@@ -46,13 +46,13 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600}
 </main>
 <script>
 const e=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const maj=t=>{t=String(t||'').trim();return t?t[0].toUpperCase()+t.slice(1):''};
+const SIG=new Set(['bmw','ds','ktm','vw','mg','byd','amg','suv']);const maj=t=>String(t||'').trim().replace(/[\p{L}\p{N}]+/gu,w=>SIG.has(w.toLowerCase())?w.toUpperCase():w[0].toUpperCase()+w.slice(1));
 const fd=d=>new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const API='https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-espaces/records';
 const W='sous_categorie_produit="automobiles, motos, scooters"';
 let R=[];
 async function charge(){const m=document.getElementById('marque').value,q=document.getElementById('q').value.trim().replace(/"/g,'');
- let w=W;if(m)w+=' AND marque_produit="'+m.replace(/"/g,'')+'"';if(q)w+=' AND (search(libelle,"'+q+'") OR search(modeles_ou_references,"'+q+'"))';
+ let w=W;if(m){let v;try{v=JSON.parse(m)}catch(_){v=[m]}w+=' AND ('+v.map(x=>'marque_produit="'+String(x).replace(/"/g,'')+'"').join(' OR ')+')'}if(q)w+=' AND (search(libelle,"'+q+'") OR search(modeles_ou_references,"'+q+'"))';
  const u=API+'?'+new URLSearchParams({where:w,order_by:'date_publication desc',limit:'40',select:'date_publication,marque_produit,libelle,modeles_ou_references,risques_encourus,motif_rappel,conduites_a_tenir_par_le_consommateur,lien_vers_la_fiche_rappel,date_debut_commercialisation,date_date_fin_commercialisation'});
  const L=document.getElementById('liste');
  try{const d=await fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});R=d.results||[];
@@ -63,7 +63,10 @@ ${r.conduites_a_tenir_par_le_consommateur?`<p><b>Que faire :</b> ${e(maj(String(
 ${/^https:\/\/rappel\.conso\.gouv\.fr\//.test(r.lien_vers_la_fiche_rappel||'')?`<p><a href="${e(r.lien_vers_la_fiche_rappel)}" target="_blank" rel="noopener">Voir la fiche officielle</a></p>`:''}</div>`).join(''):'<p>Aucun rappel trouvé pour cette recherche.</p>'}
  catch{L.innerHTML='<p>Impossible de charger les rappels pour le moment. Réessaie plus tard ou va sur <a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener">rappel.conso.gouv.fr</a>.</p>'}}
 fetch(API+'?'+new URLSearchParams({where:W,select:'marque_produit,count(*) as n',group_by:'marque_produit',order_by:'n desc',limit:'60'})).then(r=>r.json()).then(d=>{
- const s=document.getElementById('marque');(d.results||[]).map(x=>x.marque_produit).filter(Boolean).sort().forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=maj(m);s.appendChild(o)})}).catch(()=>{});
+ // Une seule entrée par marque : « Citroen », « CITROËN » et « Bmw. » sont regroupées (accents, casse et points ignorés).
+ const s=document.getElementById('marque'),G=new Map(),AL={vw:'volkswagen','ds automobiles':'ds','citroen ds':'citroen ds'},cle=m=>{const k=m.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();return AL[k]||k};
+ for(const m of (d.results||[]).map(x=>x.marque_produit).filter(Boolean)){const k=cle(m);if(!k)continue;if(!G.has(k))G.set(k,[]);G.get(k).push(m)}
+ [...G.values()].map(v=>({v,nom:maj(v.find(x=>/[À-ÿ]/.test(x))||v.find(x=>!/\.$/.test(x)&&!/^(vw|ds automobiles)$/i.test(x))||v[0]).replace(/\.$/,'')})).sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).forEach(({v,nom})=>{const o=document.createElement('option');o.value=JSON.stringify(v);o.textContent=nom;s.appendChild(o)})}).catch(()=>{});
 let tq;document.getElementById('q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(charge,400)});document.getElementById('marque').addEventListener('change',charge);
 charge();
 </script>

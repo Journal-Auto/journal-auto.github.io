@@ -140,6 +140,10 @@ def retoucher(data):
     for f in data.get("fiches") or []:
         if isinstance(f, dict):
             f.update({k: v for k, v in ((R.get("fiches") or {}).get("%s|%s" % (f.get("marque"), f.get("modele"))) or {}).items() if isinstance(v, str)})
+    for x in data.get("editions") or []:
+        y = (R.get("editions") or {}).get(x.get("date")) if isinstance(x, dict) else None
+        if y and isinstance(y.get("titre"), str):
+            x["titre"] = y["titre"]
     for r in R.get("suivi") or []:
         for t in data.get("suivi") or []:
             if isinstance(t, dict) and t.get("sujet") == r.get("sujet"):
