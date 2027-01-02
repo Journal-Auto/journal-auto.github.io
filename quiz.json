@@ -1,6 +1,144 @@
 {
  "quiz": [
   {
+   "id": "2027-01-02-b",
+   "titre": "Quiz du 2 janvier · n°2",
+   "questions": [
+    {
+     "q": "Laquelle est la plus puissante ?",
+     "choix": [
+      "AMG Hammer de HWA",
+      "Bentley Continental GTC Speed de Brabus",
+      "BMW M3 électrique",
+      "Czinger 21C Vmax"
+     ],
+     "date": "2026-12-30",
+     "c": [
+      "gM18IODHf/3CbtTVcWQB6dfqwBIbnaSg09q1JCbx4rCbeJRmulxso2GT2F5m8NSJNrdujxF7tdgpkrK67JMJV0DJq/a09iQvc1egt1KziM7Vc7cOlCAzDz7qKAgxxAQfiu7/7ckUZ5fPna+BPne0WC7xKffbmXcy85SnqBf1Gy1PWd5Pxz1kpj2vwKxXrRP2xJEc5jgY3SG49e4XWCSARjwfE8lfk8+HI3VOCPH10LQDydW5rC1x7mips4u9V+8xefksPeaXHdSLZUXUGiZtH7TJGGPZ91IuX2LR3JABxaLjeEyflm2NPha+hcKUtpZ6lQEgkWOw0Lb00V9fBhXzzg=="
+     ]
+    },
+    {
+     "q": "Laquelle est la plus rare ?",
+     "choix": [
+      "Bugatti Bolide",
+      "Mercedes-AMG G 63 « Icon Bleu »",
+      "Kode57 de Ken Okuyama",
+      "Kode89 de Ken Okuyama"
+     ],
+     "date": "2027-01-01",
+     "c": [
+      "VTOjJBzTVdRR6oUXbkAorkgHW3eW7atb4jh8hjDB03cX0HWa98IAqY8+KplQ1PmmTQvul+8Lq48LFgpGmXZU9yGvN0r9kHC5KJaljBOPbqEV9j8OkhN8Or8DghRYMzbCjcM423l9EC2iXMhnXVtLHf7O6HjmxcpEHjwh4wVgA8h22dmP+m8g4WaoT/roGYYRaUunuWCkRkLw1RuZDMI3vy569JFk3V3LwRKbRZ8dxygZAZS9W86mCVj+KIJgyGHTqLhbIU5zLhisAksX6K4O296db8csC5aOZH2Og8AGWAVPu6nk82Vu7GgAgBKuTGzb/j9EKtO8xmb2+dU8RFNn3g=="
+     ]
+    },
+    {
+     "q": "Vrai ou faux : au Paul Ricard, la BMW M3 électrique a battu la M4 GT4 avec ses pneus de série ?",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "date": "2026-12-31",
+     "c": [
+      "lvNmy/MTXDunAXWMkQ8WQg7S71QK55BsB8yEzcriujJRD5cMnLTQZWrxQd+e7py4rkEP+n8FaIskpHAW10xtiQ+XAFmo2J1ie55uR8yM0BYytZFLbo9/tiKB/vZWXeP8ZCSHtbd4AIGLOa433/8GSnyXbS82c6a02boY/dPgzSCyyTrvPb7aDTvudq9HGRUZt/35PiG40JyaL8PtVxWpSpFR56x3BLnIkbVw/pJQt4AceB3PI1vFxn6IN3LtxNRwVtgoilQU4ycSlDcTqTbkeY0PDWBw1GVLq7iPj7sXbBV/JaXJvTEv+BlbjzazcbDhwdJgfXzOvT2yCkb7rwwHyA=="
+     ]
+    },
+    {
+     "q": "Dans quelle usine française Stellantis supprime-t-il l'équipe de nuit en janvier 2027 ?",
+     "choix": [
+      "Sochaux",
+      "Mulhouse",
+      "Rennes",
+      "Poissy"
+     ],
+     "date": "2026-12-29",
+     "c": [
+      "rSkieGOtQQ2FWGaS2A/0tpZk6x+e2XK1+96/dKwoCtodwI4pa4N4IwPhtCpamaOontqI7tZOL0hvdJYU+BEU4/04vHvlemo5jpk/n/1TGSyT+F1QUiEAEB3de5VLDkKI1sqRxbC4tz4oHC9HJXnCVozyLcdwxPXmHkuQ4Us/0KNSc6156tWqRnQDpd9w1U8NQ4pqP0HTwalNr9JSyvj2grWuuz1yreAZMjfyP+IyNNDs4ybPGDxpw5HP2uKNZNERNWK+mq9MtU2aDDWx1L+uGpLYgbQa+XQXRMV9pbAuYbam+v/UB8u4tPrvd0odNeNK+d3sLneLHF+9tfgVE0MHnQ=="
+     ]
+    },
+    {
+     "q": "Qu'est-ce qui manque à bord du Tesla Cybercab ?",
+     "choix": [
+      "Les sièges",
+      "Le chauffage",
+      "Le volant et les pédales",
+      "Les portières"
+     ],
+     "date": "2026-12-27",
+     "c": [
+      "ncvvZ0KN/58Od4i6MPgFTvrlZVjC6AEytU6LRsC2vO8ODgaTH8se+pjRWVFAXl8dtgJ6TDV0DkcKiaw89YL8Zvt/9LW0iKHyrlJYT4kiIJLVEDYCrp6GNR3iCx1YaKI/GSildyU6PcqFWm8gTNdLyh5IDKl+XpRhBZ1oUNJPR2zNSY84nCqR9edJyB35V8IqvrdYX4x10EYEK2kpW9uTZ5i7ZjlJT7sa2fycGXVs9MkEiPRwdqAXfGUGGiPL+oOLDxN5nouAFiL7B/BIKeqV5E7iwRrfW+TNK6HFevdJjSJSwkSo2Ohm9dj2KlXu+yXoRZqd/7dy/m1RZwF9Z5FpQA=="
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-a",
+   "titre": "Quiz du 2 janvier · n°1",
+   "questions": [
+    {
+     "q": "Dans quel pays roule l'unique Lamborghini Diablo GT2 homologuée pour la route ?",
+     "choix": [
+      "En Italie",
+      "Au Royaume-Uni",
+      "Au Japon",
+      "En Allemagne"
+     ],
+     "date": "2027-01-02",
+     "c": [
+      "KYjHMe2Vy7F8ZRublKWs/11ZbqQm9mDPW6D6TPeLbRsPX/9yhxSAbn9nYFWsLBL/uCM4X06t4jPgmOn2PqfIQyuuGjR6kHeu+CNmIL4kxcOa0MwqeFyfNGnBoIDW5EK6ZlmHDNbhdFMNvCcbL567pNzka0dwhS0I4ayKGeHbvXnqBCxA4cHBBkoX4cgOHcGmnhR8MVw0hSjB7vhhUdozljmceBaPWk3LGP+SJE/utKUQFPFEItNSS/sp3aLbbKZgh7JN9bWwYlry/cXtGFkQHvyAyJZWlNi/AdIgPBp3lObipS0BTPpp+rwmXsIBXSJ2KREtb012x3ADkBpC4gtLnw=="
+     ]
+    },
+    {
+     "q": "Dans quelle ville, en plus de Molsheim, Bugatti veut-il assembler une partie de la Tourbillon ?",
+     "choix": [
+      "Zagreb",
+      "Stuttgart",
+      "Modène",
+      "Turin"
+     ],
+     "date": "2027-01-02",
+     "c": [
+      "S6ZGN5LZoObG5DnUUFkPwFzUn+hs0yR7xtfTKNiivBVsfYvqFuiD3OTJswECbaWun8Q40Yy6Zge+HraBjUW9oeLQTtBJnsJepuoLlZArv43URNUFuroUY7xz/UgnFOZJ7Ol+zoqQtmd0ipZqzqdBmNbwcdIs7ogelm8X8thaIg64Rj2Rc7xoKDSQ47WjsNzDdQvoo1fOkH3GrxrvuA/MgAT1Qfj8nokcoLOU1Fatz+BcZXTIvbOTsCnNWj+fE6ZJDjevFmIHT4g8iRMB/eVEgBE7Dd1EZc0piLqarDmdcNOblMZEo+d2zW2f/ejw83SoJEclYdQJz/M3AD/K8AU9/A=="
+     ]
+    },
+    {
+     "q": "À quelle entreprise Stellantis vend-il sa part de l'usine de batteries de Kokomo ?",
+     "choix": [
+      "Panasonic",
+      "LG",
+      "CATL",
+      "Samsung SDI"
+     ],
+     "date": "2027-01-02",
+     "c": [
+      "C/MdC2TIJ89dX0boSICogzgo6tap50Hn/tP1Wex+R38ghzwalp8a1IpAPnaT7+3ESYPEAZ1oQrR6X8HUmKaHLCZ2WQXhd5cfdnn+fTzOPj4Iy+JBP+RG+gY+J/25nhfi0WGy6OEQUGuWwIOxRzor2Ux8AP3xIH2z5hceodPlbdK8c9j4ZJkzHLJMaV5Al9hKrNZirGaSSsPR4znIuZAqEkjUgMeXDgz2WH+9j5ZtIJoAfmXriIdOxQf5OhHXDtoFO6j7hd527/pw1JZOtG+dZi6JBREMme6uka6YL/ju3by2GTth2f3SbOw1qry53jBJ9aX5JXLLs1Wr5Flls0ZhWA=="
+     ]
+    },
+    {
+     "q": "Vrai ou faux : Audi a déjà annoncé la date de commercialisation de sa conduite autonome de niveau 4 ?",
+     "choix": [
+      "Vrai",
+      "Faux"
+     ],
+     "date": "2027-01-02",
+     "c": [
+      "bOrrjC7mdwTbbiKgnV9gJRtpseD/09xqSZuk5pykwR1fcm64+OUd7gfeb2jzKqX7oItkONoSJrpBA6B/f8QfqeQueHNBv6eeov3wlc1qt+RWTK3gAMw7gH5QHnJyEBr8t1ufRiEwGwT3G77CapZaxPR+Lz1HnPErldEQGX/9sDIxLiA7kSeRc7GXk7BHQDVSTKPEfzKFtpiwAg13D7MKGvfGg+yx2jHNRaYKi4k0zIrpT9maBlqRhTjKw/6CfQrrj++13Ao8RYo89knmdJpWeyPZ2FmYsHBDhwHFzTAv8Q1LSFMc9ZH0llghz36vtVqnux4ZWBnemSTkwF2rXT3osQ=="
+     ]
+    },
+    {
+     "q": "Quelle marque rappelle le plus de voitures dans les campagnes annoncées en Chine ?",
+     "choix": [
+      "Toyota",
+      "BMW",
+      "Mercedes",
+      "Lexus"
+     ],
+     "date": "2027-01-02",
+     "c": [
+      "m5R1m54jXX4fP8mPiFOHNhMH2H+JJNAmkxFLyPA6V0uyL8n0eHTggXcS6InMgr1+uahNSKYl86vcJ4V6n6KnPuryn+jB1LVNzkOihEhID6i3K/xFmc3n6YD8tm2VcuPpVqxrPSA6NqsligMFIU/gjxwq5g3XQ1KP0ij6uFhiyDV6uchFnVruPWte8kM1EgRAOHe+IXUR8lGOBFF97GeBKtKS6dmzlftG31xP/5K4K1R26DB5JvgfFfcvmWOTDPvwf7rex5nnjslhDWX3P/r0Uh8bgy4ofatCm6DSvOdgkG7Z65dXa2AYe/x/KCE8p0e4yg2AprU5qHBVpPqg8pwx7w=="
+     ]
+    }
+   ]
+  },
+  {
    "id": "2027-01-01-b",
    "titre": "Quiz du 1er janvier · n°2",
    "questions": [
