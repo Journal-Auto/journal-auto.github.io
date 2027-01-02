@@ -30,7 +30,7 @@
   "nom": "Bugatti Mistral « Vincerò » par Mansory"
  },
  "bugatti-tourbillon": {
-  "maj": "2026-12-24",
+  "maj": "2027-01-02",
   "marque": "Bugatti",
   "nom": "Bugatti Tourbillon"
  },
@@ -63,6 +63,11 @@
   "maj": "2026-12-29",
   "marque": "Koenigsegg",
   "nom": "Koenigsegg Sadair's Spear (dont l'exemplaire « Ragnarok »)"
+ },
+ "lamborghini-diablo-gt2-reiter-engineering-seule-version-homologuee-route": {
+  "maj": "2027-01-02",
+  "marque": "Lamborghini",
+  "nom": "Lamborghini Diablo GT2 (REITER Engineering), seule version homologuée route"
  },
  "lamborghini-preparee-par-grail-automotive-revuelto-galahad-par-grail-automotive": {
   "maj": "2026-12-24",

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://journal-auto.github.io/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://journal-auto.github.io/editions/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://journal-auto.github.io/hypercars/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://journal-auto.github.io/sujets/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://journal-auto.github.io/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/editions/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/hypercars/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/sujets/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/articles/2026-12-13-bmw-et-ionity-testent-la-recharge-sans-badge-ni-abonnement.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://journal-auto.github.io/articles/2026-12-13-bugatti-la-tourbillon-tout-en-cuivre-avant-la-serie.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://journal-auto.github.io/articles/2026-12-13-malus-2027-la-facture-monte-au-1er-janvier.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -105,6 +105,12 @@
   <url><loc>https://journal-auto.github.io/articles/2027-01-01-denza-z-1-582-ch-et-un-record-au-nurburgring.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://journal-auto.github.io/articles/2027-01-01-mercedes-amg-g-63-icon-bleu-un-classe-g-retro-en-trois-exemplaires.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://journal-auto.github.io/articles/2027-01-01-recharge-en-france-208-000-points-mais-un-rythme-trop-lent.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-audi-autorisee-a-tester-la-conduite-autonome-de-niveau-4-en-allemagne.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-bugatti-visite-de-molsheim-et-plan-pour-accelerer-la-tourbillon.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-chine-plus-de-900-000-voitures-bmw-toyota-et-mercedes-rappelees.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-lamborghini-aventador-s-une-robe-de-cristaux-swarovski-reperee-a-londres.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-lamborghini-diablo-gt2-la-seule-version-de-course-homologuee-pour-la-route.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://journal-auto.github.io/articles/2027-01-02-stellantis-vend-sa-part-de-l-usine-de-batteries-de-kokomo-a-samsung-sdi.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/ces.html</loc></url>
   <url><loc>https://journal-auto.github.io/confidentialite.html</loc></url>
   <url><loc>https://journal-auto.github.io/contact.html</loc></url>
@@ -129,19 +135,21 @@
   <url><loc>https://journal-auto.github.io/editions/2026-12-30.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://journal-auto.github.io/editions/2026-12-31.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://journal-auto.github.io/editions/2027-01-01.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://journal-auto.github.io/editions/2027-01-02.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/aston-martin-db12-s-volante-admiral-edition-piece-unique.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/aston-martin-valhalla.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/bentley-continental-gtc-speed-par-brabus-900-elie-saab.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/bugatti-bolide.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/bugatti-eb110-super-sport-ex-michael-schumacher.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/bugatti-mistral-vincero-par-mansory.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://journal-auto.github.io/hypercars/bugatti-tourbillon.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://journal-auto.github.io/hypercars/bugatti-tourbillon.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/bugatti-w16-mistral-royale-sur-mesure-piece-unique.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/denza-byd-z-coupe-spider-et-racing.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/ferrari-296-speciale.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/ferrari-enzo-a-boite-manuelle-par-dk-engineering.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/koenigsegg-jesko-attack-chassis-7270-viola-thirty.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/koenigsegg-sadair-s-spear-dont-l-exemplaire-ragnarok.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://journal-auto.github.io/hypercars/lamborghini-diablo-gt2-reiter-engineering-seule-version-homologuee-route.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/lamborghini-preparee-par-grail-automotive-revuelto-galahad-par-grail-automotive.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/lamborghini-revuelto-initiate-par-mansory.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://journal-auto.github.io/hypercars/lamborghini-revuelto-sv.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -159,9 +167,10 @@
   <url><loc>https://journal-auto.github.io/rappels.html</loc></url>
   <url><loc>https://journal-auto.github.io/sujets/airbags-takata-indemnisation-stellantis.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/alpine-a390-rappel-pour-risque-d-incendie.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://journal-auto.github.io/sujets/audi-conduite-autonome-de-niveau-4.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/batterie-eve-energy-en-36-secondes.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/bmw-m3-electrique.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://journal-auto.github.io/sujets/bugatti-tourbillon-de-la-validation-a-la-production.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://journal-auto.github.io/sujets/bugatti-tourbillon-de-la-validation-a-la-production.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/byd-ti7-contre-jaguar-land-rover.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/citadines-electriques-sous-20-000-2027.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/conduite-assistee-tesla-en-europe.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -182,6 +191,7 @@
   <url><loc>https://journal-auto.github.io/sujets/stellantis-arret-de-l-usine-de-melfi.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/stellantis-arret-de-l-usine-de-rennes-c5-aircross.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/stellantis-reorganisation-du-design-europeen.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://journal-auto.github.io/sujets/stellantis-retrait-des-batteries-aux-etats-unis.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/tesla-cybercab-premieres-livraisons.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/tesla-wall-connector-et-la-norme-iso-15118-20.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://journal-auto.github.io/sujets/volkswagen-id-up-rivale-de-la-twingo.html</loc><lastmod>2026-12-30</lastmod></url>
